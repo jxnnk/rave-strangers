@@ -18,6 +18,7 @@ Startstadt: **Karlsruhe**, danach Berlin. Launch-Ziel: so bald wie möglich.
 
 Backend: Supabase-Projekt `wnmxloykrnbrpvzxhnsb`, RLS überall an.
 Nach Änderungen an `app/` den Cache in `app/sw.js` hochzählen (`rs-shell-vNN`).
+`app/index.html` hat eine Content-Security-Policy: Neue externe Dienste (z. B. PostHog) erst dort unter `connect-src`/`script-src` eintragen, sonst blockiert der Browser sie.
 
 ## Design
 - Farben: `#111113` (Hintergrund), `#19191C` (Flächen), `#EFECE6` (Text), `#FF2B1C` (Akzent)
