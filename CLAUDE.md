@@ -40,6 +40,19 @@ Nach Änderungen an `app/` den Cache in `app/sw.js` hochzählen (`rs-shell-vNN`)
 - `sw-cache-guard.js`: blockiert `git commit`/`git push`, wenn `app/` geändert, aber `rs-shell-vNN` nicht hochgezählt ist.
 - `strings-check.js`: meldet nach jeder Bearbeitung fehlende DE/EN-Keys und Dubletten (Regel 8). Von Hand: `node .claude/hooks/strings-check.js`.
 
+## Claude Code: Agents & Befehle (spart Tokens)
+Im Ordner `rave-strangers` `claude` starten. Supabase-Zugang kommt über `.mcp.json` (beim ersten Mal im Browser anmelden, kein Key im Repo).
+| Befehl | Was |
+|---|---|
+| `/start` | dev holen, zeigen was neu ist |
+| `/push <Nachricht>` | committen, `pull --rebase`, nach dev pushen |
+| `/bauen` | Flutter prüfen + Debug-APK |
+| `/sicherheit` | Sicherheits-Check (vor „bring live“) |
+| `/live` | dev → main, nur nach „bring live“ |
+
+Agents in `.claude/agents/`: `explorer` (Haiku, sucht Code, billig), `web-dev`, `flutter-dev`, `db-migration`, `event-scout`, `security-check` (Sonnet).
+Token sparen: Suchen immer an `explorer` geben statt große Dateien (`app.js`) ganz zu lesen; pro Aufgabe neue Sitzung oder `/clear`; lange Sitzungen mit `/compact` kürzen.
+
 ## Team
 | Wer | Rechner | Bereich |
 |---|---|---|

@@ -13,6 +13,13 @@ Bewusst zurückgestellt (Stand 14.11.2026). Vor dem öffentlichen Launch angehen
 - Supabase Pro (Backups) vor echten Nutzern
 - Eigener Mail-Dienst (Brevo/Resend) gegen Mail-Limit
 
+## Stand 29.11.2026 (Übergabe an Claude Code)
+- DB: 030 (Felix, Sicherheit) und 031 (Login-Pflicht für RPCs, Spam-Bremsen, Link-Prüfung) sind eingespielt. **029 (Promoter) noch nicht.**
+- Web-App hat jetzt eine Content-Security-Policy (`app/index.html`).
+- Jannik im Supabase-Dashboard: Auth → „Leaked password protection“ einschalten (braucht ggf. Pro-Plan), 2FA fürs Konto.
+- Wartet auf „bring live“: Mail-Link-Fix, Rechtstexte, Schreibweise RAVE STRNGRS, Sicherheits-Fixes 030/031.
+- Offen: Impressum als GbR (Name + Okay von Felix), PostHog (`phc_`-Key), Logo-Richtung wählen, Event-Update-Aufgabe neu aufsetzen (nur offizielle Club-Seiten), WDM CODEX + 15 unklare Venues entscheiden.
+
 ## Heute Abend (25.11.): Nutzungsanalyse mit PostHog
 - Jannik: Konto auf eu.posthog.com (EU!), Projekt „Rave Strngrs“, Project API Key (`phc_…`) schicken.
 - Claude: Einwilligungs-Dialog beim ersten Start (Ja/Nein gleich groß), PostHog erst nach „Ja“, in Flutter + Web.
