@@ -237,6 +237,14 @@ class _EventRatingsState extends State<EventRatings> {
                   style: body(12.5, color: C.muted)),
             ]),
           ),
+        const SizedBox(height: 10),
+        InkWell(
+          onTap: () => openUrl('$termsUrl#bewertungen'),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(t('er_how'), style: body(13, color: C.muted).copyWith(decoration: TextDecoration.underline)),
+          ),
+        ),
       ],
     ]);
   }
