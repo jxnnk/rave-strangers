@@ -45,6 +45,7 @@ class _FollowStatsState extends State<FollowStats> {
   }
 
   Future<void> _load() async {
+    if (store.user == null) return;
     final a = await _count('artist', widget.id);
     final b = await _count('follower', widget.id);
     if (mounted) {
@@ -71,6 +72,7 @@ class _FollowStatsState extends State<FollowStats> {
 
   @override
   Widget build(BuildContext context) {
+    if (store.user == null) return const SizedBox.shrink(); // DB 032: follows only with login
     return Container(
       decoration: const BoxDecoration(border: Border.symmetric(horizontal: BorderSide(color: C.line))),
       child: Row(children: [

@@ -110,3 +110,25 @@ Future<void> autoLocate(BuildContext context) async {
     store.setHere(_nearestCity(pos));
   } catch (_) {}
 }
+
+/// Own position for the map, only if location is already allowed (never asks, never stores).
+/// Returns null without permission, without GPS or after the timeout.
+Future<(double, double)?> currentLatLon() async {
+  try {
+    if (!await Geolocator.isLocationServiceEnabled()) return null;
+    final perm = await Geolocator.checkPermission();
+    if (perm != LocationPermission.whileInUse && perm != LocationPermission.always) return null;
+    Position? pos;
+    try {
+      // current position first: the last known one can be hours old
+      pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 8)),
+      );
+    } catch (_) {
+      pos = await Geolocator.getLastKnownPosition();
+    }
+    return pos == null ? null : (pos.latitude, pos.longitude);
+  } catch (_) {
+    return null;
+  }
+}

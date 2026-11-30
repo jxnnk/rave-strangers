@@ -144,6 +144,10 @@ Future<void> deleteAccount(BuildContext context) async {
   ctrl.dispose();
   if (yes != true) return;
   try {
+    // Profilbild zuerst löschen (public bucket, DSGVO Art. 17), Fehler ignorieren
+    try {
+      await sb.storage.from('avatars').remove(['${store.user!.id}/avatar.jpg']);
+    } catch (_) {}
     await sb.rpc('delete_my_account');
     await sb.auth.signOut();
     if (context.mounted) {

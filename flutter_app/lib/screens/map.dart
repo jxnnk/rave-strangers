@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../data.dart';
+import '../locate.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -43,6 +44,31 @@ class _MapScreenState extends State<MapScreen> {
   bool _onlyEvents = true; // ~1200 clubs: start with the ones that have events
   bool _names = false;
   int? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    tabIndex.addListener(_onTab);
+    if (tabIndex.value == 2) WidgetsBinding.instance.addPostFrameCallback((_) => _onTab());
+  }
+
+  @override
+  void dispose() {
+    tabIndex.removeListener(_onTab);
+    super.dispose();
+  }
+
+  /// Every time the map tab opens: jump to the own position (city zoom), if location is allowed.
+  /// Otherwise the map stays on Germany. Position is only used here, never stored (rule 7).
+  Future<void> _onTab() async {
+    if (tabIndex.value != 2) return;
+    final p = await currentLatLon();
+    if (p == null || !mounted || tabIndex.value != 2) return;
+    if (_useApple) return _apple.currentState?.moveTo(p.$1, p.$2, 11.5);
+    try {
+      _ctrl.move(LatLng(p.$1, p.$2), 11.5);
+    } catch (_) {} // map not rendered yet
+  }
 
   void _zoomBy(double delta) {
     if (_useApple) return _apple.currentState?.zoomBy(delta);

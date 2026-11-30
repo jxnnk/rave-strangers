@@ -75,23 +75,9 @@ begin
 end $$;
 revoke all on function private.set_event_status() from public, anon, authenticated;
 
--- Edits: trusted promoters (active + one event already published) may publish their own events;
--- everyone else keeps the status (only cancelling is allowed). Nobody changes creator / origin.
-create or replace function private.guard_event_update() returns trigger
-language plpgsql security definer set search_path = public, private as $$
-begin
-  if auth.uid() is null or private.is_admin() then return new; end if;
-  if private.is_promoter(auth.uid())
-     and exists (select 1 from events where created_by = auth.uid() and status = 'published') then
-    new.created_by := old.created_by; new.origin := old.origin; return new;
-  end if;
-  new.status := case when new.status = 'cancelled' then 'cancelled'::event_status else old.status end;
-  new.created_by := old.created_by;
-  new.origin := old.origin;
-  new.venue_id := old.venue_id;
-  return new;
-end $$;
-revoke all on function private.guard_event_update() from public, anon, authenticated;
+-- Edits: private.guard_event_update() is NOT replaced here. 029 was applied after 030, and the
+-- 030 version must stay: changing title / ticket link / source / banner / line-up of a published
+-- event sends it back to review, for promoters too (decision 30.11.2026).
 
 -- ---------- Functions for the apps ----------
 -- My tier: 'admin' | 'promoter' | 'raver', plus end of the subscription and an open request, if any.

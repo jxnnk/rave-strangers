@@ -7,3 +7,10 @@ cd "$(dirname "$0")/.."
 cp -R android_assets/res/. android/app/src/main/res/
 # Manifest muss auf @mipmap/ic_launcher zeigen (Flutter-Standard)
 grep -q '@mipmap/ic_launcher' android/app/src/main/AndroidManifest.xml && echo "App-Icon gesetzt."
+# Release-Build braucht INTERNET (steht sonst nur in den debug/profile-Manifesten) und groben Standort.
+M=android/app/src/main/AndroidManifest.xml
+for p in INTERNET ACCESS_COARSE_LOCATION; do
+  grep -q "android.permission.$p" "$M" || sed -i.bak "s#<application#<uses-permission android:name=\"android.permission.$p\"/><application#" "$M"
+done
+rm -f "$M.bak"
+grep -q 'android.permission.INTERNET' "$M" && echo "INTERNET-Recht gesetzt."

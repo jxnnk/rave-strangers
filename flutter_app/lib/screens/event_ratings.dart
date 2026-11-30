@@ -121,8 +121,9 @@ class _EventRatingsState extends State<EventRatings> {
         sb.from('event_ratings').select().eq('event_id', widget.e.id),
         sb
             .from('reviews')
-            .select('id,author,stars,sound,crowd,door,safety,lineup,awareness,body,verified,created_at,'
-                'profiles(handle,display_name,avatar_url,verified)')
+            // DB 032: without login reviews come without author
+            .select('id,stars,sound,crowd,door,safety,lineup,awareness,body,verified,created_at'
+                '${store.user != null ? ',author,profiles(handle,display_name,avatar_url,verified)' : ''}')
             .eq('event_id', widget.e.id)
             .order('created_at', ascending: false)
             .limit(50),

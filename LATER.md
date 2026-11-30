@@ -14,8 +14,12 @@ Bewusst zurückgestellt (Stand 14.11.2026). Vor dem öffentlichen Launch angehen
 - Eigener Mail-Dienst (Brevo/Resend) gegen Mail-Limit
 
 ## Stand 29.11.2026 (Übergabe an Claude Code)
-- DB: 030 (Felix, Sicherheit) und 031 (Login-Pflicht für RPCs, Spam-Bremsen, Link-Prüfung) sind eingespielt. **029 (Promoter) noch nicht.**
+- DB: 030 (Felix, Sicherheit) und 031 (Login-Pflicht für RPCs, Spam-Bremsen, Link-Prüfung) sind eingespielt. 029 (Promoter) seit 30.11. auch, ohne den guard_event_update-Teil (die Version aus 030 bleibt).
 - Web-App hat jetzt eine Content-Security-Policy (`app/index.html`).
+- 032 (Datenschutz ohne Login, Variante B, live seit 30.11.): Profile nur verifizierte Artists, Bewertungen ohne Autor, Follows nur mit Login. Web + Flutter sind angepasst. **Reihenfolge:** Die Live-Web-App (`main`) fragt ohne Login Bewertungen noch mit Autor ab, also 032 und „bring live“ zusammen machen, sonst fehlen ausgeloggt die Bewertungstexte.
+- Konto löschen entfernt jetzt vorher das Profilbild (`avatars/<uid>/avatar.jpg`), Web + Flutter.
+- Android-Release: `tool/prepare_android.sh` setzt jetzt das INTERNET-Recht (stand vorher nur im Debug-Manifest).
+- Kleinkram (niedrig): alte Funktion `check_in(bigint)` existiert noch, ist aber für niemanden ausführbar (kann bleiben, kein DROP). `track_ref` ist ohne Login aufrufbar (max. 5000/Ref/Tag), Ref-Statistiken sind also fälschbar.
 - Jannik im Supabase-Dashboard: Auth → „Leaked password protection“ einschalten (braucht ggf. Pro-Plan), 2FA fürs Konto.
 - Wartet auf „bring live“: Mail-Link-Fix, Rechtstexte, Schreibweise RAVE STRNGRS, Sicherheits-Fixes 030/031.
 - Offen: Impressum als GbR (Name + Okay von Felix), PostHog (`phc_`-Key), Logo-Richtung wählen, Event-Update-Aufgabe neu aufsetzen (nur offizielle Club-Seiten), WDM CODEX + 15 unklare Venues entscheiden.
@@ -30,7 +34,7 @@ Bewusst zurückgestellt (Stand 14.11.2026). Vor dem öffentlichen Launch angehen
 
 ## Promoter-Abo (Kontostufen, DB 029)
 Stand 26.11.: Raver (kostenlos) und Promoter (Abo) sind gebaut (Web + Flutter). Nur Promoter und Admins tragen Events ein; das erste Event eines Promoters wird geprüft, danach geht es sofort online.
-- Jannik: `supabase/migrations/029_promoter_tier.sql` im SQL-Editor ausführen (vorher sieht jeder „Raver“, Eintragen läuft noch nach alter Regel).
+- 029 ist live (30.11.2026).
 - Freischalten bis zur Online-Zahlung: Admin-Bereich → Promoter-Anfragen → „1 Monat“ / „12 Monate“, nach bezahlter Rechnung. Verlängern/Beenden unter „Aktive Promoter“.
 - Offen: Preis festlegen; Online-Zahlung (Stripe auf der Website, Freischaltung per Webhook in einer Edge Function). Vorher Gewerbe, AGB mit Abo-Bedingungen, Kündigungsbutton (§ 312k BGB) für Verbraucher.
 - iOS/Android: In der App keinen Preis und keinen Kauf-Link zeigen, solange nicht über Apple/Google abgerechnet wird (App Store 3.1.1 / 3.1.3, Google Play Payments). Die App zeigt deshalb nur „Anfrage stellen“.

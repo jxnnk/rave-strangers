@@ -37,6 +37,8 @@ class AppleMapLayerState extends State<AppleMapLayer> {
   void zoomBy(double d) =>
       _ctrl?.animateCamera(am.CameraUpdate.newLatLngZoom(_center, (_zoom + d).clamp(4.5, 17.0).toDouble()));
   void reset() => _ctrl?.animateCamera(am.CameraUpdate.newLatLngZoom(_home, _homeZoom));
+  void moveTo(double lat, double lon, double zoom) =>
+      _ctrl?.animateCamera(am.CameraUpdate.newLatLngZoom(am.LatLng(lat, lon), zoom));
 
   int _signature() => Object.hash(
         Object.hashAll(widget.venues.map((v) => v.id)),

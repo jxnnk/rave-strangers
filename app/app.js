@@ -382,7 +382,7 @@ function toggleAlarm(id){
   data(sb.from('bookmarks').upsert({event_id:id,profile_id:S.user.id,remind:!on})).catch(function(err){ loadMine().then(function(){ render(false); }); fail(err); });
 }
 
-function resetCaches(){ cache={att:{},profile:{},artists:null,connect:null,subs:null,admin:null,home:null,reviews:{},crew:{},rides:{},chats:null,chat:{}}; }
+function resetCaches(){ cache={att:{},profile:{},artists:null,connect:null,subs:null,admin:null,home:null,reviews:{},crew:{},rides:{},chats:null,chat:{}}; EVR={}; FSTATS={}; FLIST={}; }
 
 /* ---------- Shared pieces ---------- */
 function whenOptions(){ return [['all','when_all'],['week','when_week'],['month','when_month']].map(function(w){ return '<option value="'+w[0]+'"'+(S.when===w[0]?' selected':'')+'>'+t(w[1])+'</option>'; }).join(''); }
@@ -679,7 +679,8 @@ function revStars(name,val,label,req){
 }
 function loadReviews(id){
   cache.reviews[id]='loading';
-  data(sb.from('reviews').select('id,author,stars,sound,crowd,door,safety,body,created_at,profiles(handle,display_name,avatar_url,verified)').eq('venue_id',id).is('event_id',null).order('created_at',{ascending:false}).limit(30))
+  /* DB 032: without login reviews come without author */
+  data(sb.from('reviews').select('id,stars,sound,crowd,door,safety,body,created_at'+(S.user?',author,profiles(handle,display_name,avatar_url,verified)':'')).eq('venue_id',id).is('event_id',null).order('created_at',{ascending:false}).limit(30))
     .then(function(r){ cache.reviews[id]=r; if(location.hash==='#club-'+id) render(false); }).catch(function(err){ cache.reviews[id]=[]; fail(err); });
 }
 function bar(label,x){ return x?'<div class="rbar"><span>'+label+'</span><i><b style="width:'+(x/5*100)+'%"></b></i><em>'+String(x).replace('.',S.lang==='de'?',':'.')+'</em></div>':''; }
@@ -690,7 +691,7 @@ function evPhase(e){ var now=Date.now(), s=new Date(e.startsAt).getTime(), end=e
 function canRate(e){ return !!S.user&&has(S.going,e.id)&&evPhase(e)!=='future'&&Date.now()-new Date(e.startsAt).getTime()<21*864e5; }
 function loadEvReviews(id){ EVR[id]='loading';
   Promise.all([data(sb.from('event_ratings').select('*').eq('event_id',id)),
-    data(sb.from('reviews').select('id,author,stars,sound,crowd,door,safety,lineup,awareness,body,verified,created_at,profiles(handle,display_name,avatar_url,verified)').eq('event_id',id).order('created_at',{ascending:false}).limit(50))])
+    data(sb.from('reviews').select('id,stars,sound,crowd,door,safety,lineup,awareness,body,verified,created_at'+(S.user?',author,profiles(handle,display_name,avatar_url,verified)':'')).eq('event_id',id).order('created_at',{ascending:false}).limit(50))])
   .then(function(r){ EVR[id]={sum:r[0][0]||null,list:r[1]}; if(location.hash.indexOf('#event-'+id)===0){ render(false); jumpRate(); } })
   .catch(function(err){ EVR[id]={sum:null,list:[]}; fail(err); }); }
 function checkinHTML(e){
@@ -804,6 +805,7 @@ function viewProfile(handle){
 /* ---------- Followers / following ---------- */
 var FSTATS={};
 function fstatsHTML(id){
+  if(!S.user) return ''; /* DB 032: follows only with login */
   var st=FSTATS[id];
   if(st===undefined){ FSTATS[id]=null;
     Promise.all([sb.from('follows').select('artist',{count:'exact',head:true}).eq('artist',id),sb.from('follows').select('follower',{count:'exact',head:true}).eq('follower',id)])
@@ -813,6 +815,7 @@ function fstatsHTML(id){
 }
 var FLIST={};
 function viewFollowList(id,followers){
+  if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
   var key=(followers?'a':'b')+id, rows=FLIST[key];
   if(rows===undefined){ FLIST[key]='loading';
     var q=followers?sb.from('follows').select('follower,profiles!follows_follower_fkey(id,handle,display_name,avatar_url,verified)').eq('artist',id):sb.from('follows').select('artist,profiles!follows_artist_fkey(id,handle,display_name,avatar_url,verified)').eq('follower',id);
@@ -1552,7 +1555,10 @@ document.addEventListener('click',function(ev){
   else if(act==='forgot'){ S.resetMail=((document.getElementById('a-mail')||{}).value||'').trim(); S.resetErr=''; location.hash='#reset'; }
   else if(act==='delacct'){
     var w=window.prompt(t('del_q')); if(w===null||w.trim().toUpperCase()!==t('del_word')) return;
-    sb.rpc('delete_my_account').then(function(r){ if(r.error) throw r.error; return sb.auth.signOut(); })
+    /* Profilbild zuerst löschen (public bucket, DSGVO Art. 17), Fehler ignorieren */
+    sb.storage.from('avatars').remove([S.user.id+'/avatar.jpg']).catch(function(){})
+      .then(function(){ return sb.rpc('delete_my_account'); })
+      .then(function(r){ if(r.error) throw r.error; return sb.auth.signOut(); })
       .then(function(){ lsSet('rs-ref',null); resetCaches(); toast(t('del_done')); location.hash='#home'; }).catch(fail);
   }
   else if(act==='install'){ if(INSTALL_EVT){ INSTALL_EVT.prompt(); INSTALL_EVT.userChoice.then(function(){ INSTALL_EVT=null; render(false); }); } }
