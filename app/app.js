@@ -58,7 +58,7 @@ var T={
     map_title:'Karte',map_sub:'Alle Clubs und Events auf einen Blick. Mit der Maus über einen Punkt fahren oder auf dem Handy antippen zeigt die Vorschau.',
     only_events:'Nur Orte mit Events',venues_t:'Alle Orte',ev_one:'1 Event',ev_many:'{n} Events',pick_marker:'Tippe auf einen Marker, um Events und Details zu sehen.',
     summary_map:'{v} Orte mit {e} Events im gewählten Zeitraum.',no_ev_here:'Keine Events an diesem Ort im gewählten Zeitraum.',
-    approx:'Position ungefähr',zoom_in:'Vergrößern',zoom_out:'Verkleinern',zoom_reset:'Ganz Deutschland',leg_ev:'Mit Events',leg_none:'Ohne Events',zero:'keine Events',
+    approx:'Position ungefähr',zoom_in:'Vergrößern',zoom_out:'Verkleinern',zoom_reset:'Ganz Deutschland',loc_me:'Mein Standort',leg_ev:'Mit Events',leg_none:'Ohne Events',zero:'keine Events',
     artists_title:'Artists',artists_sub:'DJs und Live-Acts mit verifiziertem Profil. Das rote Häkchen bedeutet: Identität geprüft.',
     no_artists:'Noch keine verifizierten Artists. Du legst auf? Beantrage die Verifizierung in deinem Profil.',verified:'Verifizierter Artist',
     connect_title:'Connect',connect_sub:'Leute, die zu denselben Events gehen wie du.',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
@@ -125,7 +125,7 @@ var T={
     map_title:'Map',map_sub:'All clubs and events at a glance. Hover a dot with the mouse or tap it on your phone for a preview.',
     only_events:'Only places with events',venues_t:'All places',ev_one:'1 event',ev_many:'{n} events',pick_marker:'Tap a marker to see events and details.',
     summary_map:'{v} places with {e} events in the chosen period.',no_ev_here:'No events at this place in the chosen period.',
-    approx:'Approximate position',zoom_in:'Zoom in',zoom_out:'Zoom out',zoom_reset:'All of Germany',leg_ev:'With events',leg_none:'No events',zero:'no events',
+    approx:'Approximate position',zoom_in:'Zoom in',zoom_out:'Zoom out',zoom_reset:'All of Germany',loc_me:'My location',leg_ev:'With events',leg_none:'No events',zero:'no events',
     artists_title:'Artists',artists_sub:'DJs and live acts with a verified profile. The red tick means identity checked.',
     no_artists:'No verified artists yet. You play? Request verification in your profile.',verified:'Verified artist',
     connect_title:'Connect',connect_sub:'People going to the same events as you.',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
@@ -1323,6 +1323,7 @@ function viewMap(){
         '<button type="button" data-act="zin" aria-label="'+esc(t('zoom_in'))+'">+</button>'+
         '<button type="button" data-act="zout" aria-label="'+esc(t('zoom_out'))+'">−</button>'+
         '<button type="button" data-act="zfit" aria-label="'+esc(t('zoom_reset'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>'+
+        '<button type="button" data-act="mylocate" aria-label="'+esc(t('loc_me'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg></button>'+
       '</div>'+
       '<div class="maplegend"><span><i></i>'+t('leg_ev')+'</span><span><i class="off"></i>'+t('leg_none')+'</span></div>'+
       
@@ -1396,7 +1397,9 @@ function createMap(){
     try{
       ML=new maplibregl.Map({container:MLDIV,style:style,bounds:DE_BOUNDS,fitBoundsOptions:{padding:20},maxBounds:[[1.5,45],[19.5,57]],minZoom:4.5,maxZoom:17,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,touchPitch:false});
       ML.touchZoomRotate.disableRotation();
-      ML.on('load',function(){ ML.resize(); addVenueLayers(); });
+      ML.on('load',function(){ ML.resize(); addVenueLayers(); mapLocate(false); });
+      /* once the user moves the map, the start position must not jump anymore */
+      ['pointerdown','wheel','touchstart','keydown'].forEach(function(n){ MLDIV.addEventListener(n,function(){ MLTOUCHED=true; },{passive:true}); });
     }catch(err){ MLFAIL=true; ML=null; mountMap(); }
   };
   fetch(MAPSTYLE).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(st){ go(greyStyle(st)); }).catch(function(){ go(FALLBACK_STYLE); });
@@ -1411,6 +1414,35 @@ function mountMap(){
   if(MLWANT&&MLREADY){ var w=MLWANT; MLWANT=null; flyToVenue(w); }
 }
 window.__rsMap=function(){ return ML; }; // debug/test hook
+/* Own position on the map (like Google Maps): start zoomed in on the user when location is already allowed.
+   Without permission nothing is asked on open; only the button asks. Position stays in the browser, never saved or sent. */
+var MLTOUCHED=false;
+function showMe(lon,lat){
+  if(!ML) return;
+  if(!MLREADY){ ML.once('load',function(){ showMe(lon,lat); }); return; } /* style not ready yet: draw the dot after load */
+  var d={type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties:{}};
+  var src=ML.getSource('me');
+  if(src){ src.setData(d); return; }
+  ML.addSource('me',{type:'geojson',data:d});
+  ML.addLayer({id:'me-halo',type:'circle',source:'me',paint:{'circle-radius':18,'circle-color':'rgba(61,139,255,.22)'}});
+  ML.addLayer({id:'me-dot',type:'circle',source:'me',paint:{'circle-radius':7,'circle-color':'#3d8bff','circle-stroke-color':'#efece6','circle-stroke-width':2.5}});
+}
+function inMapBox(lon,lat){ return lon>1.5&&lon<19.5&&lat>45&&lat<57; }
+function mapLocate(manual){
+  if(!navigator.geolocation){ if(manual) toast(t('loc_none')); return; }
+  var get=function(){ navigator.geolocation.getCurrentPosition(function(pos){
+      if(!ML) return;
+      var lon=pos.coords.longitude, lat=pos.coords.latitude;
+      if(!inMapBox(lon,lat)){ if(manual) toast(t('loc_fail')); return; }
+      showMe(lon,lat);
+      if(manual){ S.mapSel=null; closePop(); markSel(); var cam={center:[lon,lat],zoom:Math.max(ML.getZoom(),14)}; if(MLREADY) ML.flyTo(Object.assign({speed:1.8},cam)); else ML.jumpTo(cam); }
+      else if(!MLTOUCHED&&!MLWANT&&!S.mapSel) ML.jumpTo({center:[lon,lat],zoom:14});
+    },function(err){ if(manual) toast(err&&err.code===1?t('loc_denied'):t('loc_fail')); },
+    {enableHighAccuracy:true,timeout:manual?15000:8000,maximumAge:manual?30000:300000}); };
+  if(manual) return get();
+  if(navigator.permissions&&navigator.permissions.query)
+    navigator.permissions.query({name:'geolocation'}).then(function(st){ if(st.state==='granted') get(); }).catch(function(){});
+}
 function markSel(){ if(ML&&MLREADY){ try{ ML.setFilter('pt-sel',['==',['get','id'],S.mapSel||-1]); }catch(e){} } }
 function flyToVenue(id){
   var v=venue(id); if(!v) return;
@@ -1586,6 +1618,7 @@ document.addEventListener('click',function(ev){
   else if(act==='reload'){ location.reload(); }
   else if(act==='zin'){ if(ML) ML.zoomIn(); }
   else if(act==='zout'){ if(ML) ML.zoomOut(); }
+  else if(act==='mylocate'){ mapLocate(true); }
   else if(act==='zfit'){ S.mapSel=null; closePop(); markSel(); if(ML) ML.fitBounds(DE_BOUNDS,{padding:20}); }
   
   else if(act==='mapvenue'){ var b=document.getElementById('mapbox'); if(b&&b.scrollIntoView) b.scrollIntoView({block:'center',behavior:'smooth'}); selectVenue(+id,true); }
