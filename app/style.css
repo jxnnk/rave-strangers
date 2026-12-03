@@ -453,3 +453,15 @@ body.gated .brand,body.gated #banner{visibility:hidden}
 .checkin b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.01em;text-transform:uppercase}
 .vtick{color:#3ddc84;font-family:var(--mono);font-size:12px;font-weight:600;margin-left:10px}
 .torate .ev{display:flex;gap:12px;align-items:center}
+
+/* Club-Suche im Event-Formular */
+.vpick{position:relative}
+.vlist{list-style:none;margin:0;padding:0;border:1px solid var(--line-2);border-top:0;background:var(--surface);max-height:300px;overflow-y:auto}
+.vlist[hidden]{display:none}
+.vlist li{padding:11px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.vlist li:last-child{border-bottom:0}
+.vlist li span{color:var(--muted);font-size:13px;margin-left:6px}
+.vlist li:hover,.vlist li[aria-selected=true]{background:var(--text);color:var(--bg)}
+.vlist li:hover span,.vlist li[aria-selected=true] span{color:var(--bg)}
+.vlist li.none{cursor:default;color:var(--muted)}
+.vlist li.none:hover{background:none;color:var(--muted)}

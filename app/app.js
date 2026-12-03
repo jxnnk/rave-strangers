@@ -81,7 +81,7 @@ var T={
     rr1:'Belästigung',rr2:'Spam oder Fake-Profil',rr3:'Gefährliches Verhalten',rr4:'Falsche Angaben',rr5:'Sonstiges',report_txt:'Was ist passiert? (optional)',report_send:'Meldung senden',report_sent:'Danke. Unser Team prüft die Meldung vertraulich.',
     safety_note:'Melden und Blockieren bleibt anonym.',upcoming_going:'Geht zu',
     add_event:'Event eintragen',new_title:'Event eintragen',new_sub:'Dein erstes Event prüfen wir kurz, danach gehen deine Events sofort online.',new_sub_live:'Als Promoter gehen deine Events sofort online.',tier_t:'Dein Konto',tier_raver:'Raver · kostenlos',tier_promoter:'Promoter · aktiv bis {d}',tier_admin:'Admin',tier_ended:'Dein Promoter-Abo ist am {d} abgelaufen.',pro_t:'Promoter werden',pro_lead:'Events eintragen geht mit einem Promoter-Konto. Als Raver bleibt alles andere kostenlos: Events finden, Crew suchen, chatten.',pro_b1:'Deine Events erscheinen für alle Raver in Liste, Karte und Suche.',pro_b2:'Dein erstes Event prüfen wir kurz, danach gehen neue Events sofort online.',pro_b3:'Kostenpflichtiges Abo. Preis und Rechnung bekommst du nach deiner Anfrage per E-Mail.',pro_org:'Name von Kollektiv, Label oder Veranstaltung',pro_web:'Website oder Social-Link (optional)',pro_note:'Nachricht an uns (optional)',pro_send:'Promoter-Konto anfragen',pro_sent:'Anfrage gesendet. Wir melden uns per E-Mail.',pro_pending:'Deine Anfrage ist eingegangen. Wir melden uns per E-Mail mit Preis und Rechnung.',pro_rejected:'Deine letzte Anfrage wurde abgelehnt. Du kannst eine neue stellen.',pro_need:'Events eintragen geht nur mit einem Promoter-Konto.',adm_pro:'Promoter-Anfragen',adm_pro_act:'Aktive Promoter',adm_m1:'1 Monat',adm_m12:'12 Monate',adm_plus1:'+1 Monat',adm_end:'Beenden',adm_until:'bis {d}',
-    f_title:'Name des Events',f_venue:'Club',f_venue_pick:'Club wählen',f_venue_missing:'Dein Club fehlt? Schreib es in den Namen, wir legen ihn an.',f_date:'Datum',f_time:'Beginn',f_genres:'Genres',
+    f_title:'Name des Events',f_venue:'Club',f_venue_missing:'Dein Club fehlt? Schreib es in den Namen, wir legen ihn an.',f_venue_search:'Club oder Stadt tippen …',f_venue_none:'Kein Club gefunden.',f_venue_n:'{n} Treffer, mit Pfeiltasten wählen',f_venue_sel:'Gewählt: {v}',f_date:'Datum',f_time:'Beginn',f_genres:'Genres',
     f_lineup:'Line-up (Namen mit Komma trennen)',f_link:'Link zu Tickets oder Flyer',f_nophone:'Auf dem Event gilt ein Foto- und Videoverbot',f_kind:'Art',f_submit:'Event einreichen',
     f_err:'Bitte Name, Club und Datum ausfüllen.',sub_ok_pub:'Event ist online.',sub_ok_pend:'Danke! Dein Event wird geprüft und erscheint danach.',
     footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.'
@@ -148,7 +148,7 @@ var T={
     rr1:'Harassment',rr2:'Spam or fake profile',rr3:'Dangerous behaviour',rr4:'Wrong details',rr5:'Other',report_txt:'What happened? (optional)',report_send:'Send report',report_sent:'Thanks. Our team reviews the report confidentially.',
     safety_note:'Reporting and blocking are anonymous.',upcoming_going:'Going to',
     add_event:'Add event',new_title:'Add an event',new_sub:'We quickly check your first event, after that your events go live right away.',new_sub_live:'As a promoter, your events go live right away.',tier_t:'Your account',tier_raver:'Raver · free',tier_promoter:'Promoter · active until {d}',tier_admin:'Admin',tier_ended:'Your promoter subscription ended on {d}.',pro_t:'Become a promoter',pro_lead:'Adding events needs a promoter account. Everything else stays free for ravers: finding events, finding a crew, chatting.',pro_b1:'Your events show up for all ravers in the list, on the map and in search.',pro_b2:'We quickly check your first event, after that new events go live right away.',pro_b3:'Paid subscription. You get the price and an invoice by email after your request.',pro_org:'Name of your collective, label or event',pro_web:'Website or social link (optional)',pro_note:'Message to us (optional)',pro_send:'Request promoter account',pro_sent:'Request sent. We will get back to you by email.',pro_pending:'We got your request. We will email you the price and an invoice.',pro_rejected:'Your last request was declined. You can send a new one.',pro_need:'Adding events needs a promoter account.',adm_pro:'Promoter requests',adm_pro_act:'Active promoters',adm_m1:'1 month',adm_m12:'12 months',adm_plus1:'+1 month',adm_end:'End',adm_until:'until {d}',
-    f_title:'Event name',f_venue:'Club',f_venue_pick:'Pick a club',f_venue_missing:'Your club is missing? Put it in the name, we will add it.',f_date:'Date',f_time:'Start',f_genres:'Genres',
+    f_title:'Event name',f_venue:'Club',f_venue_missing:'Your club is missing? Put it in the name, we will add it.',f_venue_search:'Type a club or city …',f_venue_none:'No club found.',f_venue_n:'{n} results, use the arrow keys to pick',f_venue_sel:'Selected: {v}',f_date:'Date',f_time:'Start',f_genres:'Genres',
     f_lineup:'Line-up (separate names with commas)',f_link:'Link to tickets or flyer',f_nophone:'This event has a no-photo, no-video rule',f_kind:'Type',f_submit:'Submit event',
     f_err:'Please fill in name, club and date.',sub_ok_pub:'Event is live.',sub_ok_pend:'Thanks! Your event will be checked and then appear.',
     footer:'Rave Strngrs · Beta · Event data from public sources, no guarantee. Club addresses and positions: © OpenStreetMap contributors.'
@@ -1145,12 +1145,13 @@ function viewNew(){
   if(!S.user) return '<a class="back" href="#events">← '+t('back')+'</a><h1>'+t('new_title')+'</h1><div class="empty">'+t('login_need')+'<div class="row" style="justify-content:center;margin-top:12px"><a class="btn primary" href="#login" data-act="loginhere">'+t('to_login')+'</a></div></div>';
   if(!S.tier) return '<a class="back" href="#events">← '+t('back')+'</a><h1>'+t('new_title')+'</h1>'+loadingBox();
   if(!canAddEvents()) return '<a class="back" href="#events">← '+t('back')+'</a><h1>'+t('new_title')+'</h1><div class="card"><p><b style="color:var(--text)">'+t('pro_need')+'</b></p><p>'+t('pro_b1')+'</p><div class="row"><a class="btn primary" href="#promoter">'+t('pro_t')+'</a></div></div>';
-  var vopts='<option value="">'+t('f_venue_pick')+'</option>'+VENUES.slice().sort(function(a,b){ return a.city.localeCompare(b.city,'de')||a.name.localeCompare(b.name,'de'); }).map(function(v){ return '<option value="'+v.id+'">'+esc(v.city)+' · '+esc(v.name)+'</option>'; }).join('');
   var g=GENRES.map(function(x){ return '<label class="chipcheck"><input type="checkbox" name="genre" value="'+esc(x)+'"><span>'+esc(x)+'</span></label>'; }).join('');
   return '<a class="back" href="#events">← '+t('back')+'</a><h1>'+t('new_title')+'</h1><p class="sub">'+t(S.tier.tier==='admin'||S.tier.trusted?'new_sub_live':'new_sub')+'</p>'+
     '<form class="form" data-form="event" novalidate>'+
     '<div class="field"><label for="n-title">'+t('f_title')+'</label><input id="n-title" name="title" type="text" maxlength="140"></div>'+
-    '<div class="field"><label for="n-venue">'+t('f_venue')+'</label><select id="n-venue" name="venue">'+vopts+'</select><p class="sub" style="margin:4px 0 0;font-size:13px">'+t('f_venue_missing')+'</p></div>'+
+    '<div class="field vpick"><label for="n-venue-q">'+t('f_venue')+'</label><input id="n-venue-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="n-venue-list" aria-describedby="n-venue-hint" autocomplete="off" placeholder="'+esc(t('f_venue_search'))+'">'+
+      '<input type="hidden" id="n-venue" name="venue"><ul id="n-venue-list" class="vlist" role="listbox" aria-label="'+esc(t('f_venue'))+'" hidden></ul><span id="n-venue-st" class="sr" role="status" aria-live="polite"></span>'+
+      '<p id="n-venue-hint" class="sub" style="margin:4px 0 0;font-size:13px">'+t('f_venue_missing')+'</p></div>'+
     '<div class="form2"><div class="field"><label for="n-date">'+t('f_date')+'</label><input id="n-date" name="date" type="date" min="'+TODAY+'"></div>'+
     '<div class="field"><label for="n-time">'+t('f_time')+'</label><input id="n-time" name="time" type="time" value="23:00"></div></div>'+
     '<div class="field"><label for="n-end">'+t('f_end')+'</label><input id="n-end" name="end" type="date" min="'+TODAY+'"></div>'+
@@ -1162,6 +1163,37 @@ function viewNew(){
     '<div class="field"><label for="n-ts">'+t('f_tstatus')+'</label><select id="n-ts" name="tstatus"><option value="">'+t('tix_unknown')+'</option><option value="available">'+t('tix_available')+'</option><option value="few">'+t('tix_few')+'</option><option value="sold_out">'+t('tix_sold_out')+'</option></select></div></div>'+
     '<label class="row" style="gap:10px"><input type="checkbox" name="nophone" style="width:20px;height:20px;accent-color:#e4262e"> '+t('f_nophone')+'</label>'+
     '<div id="form-err" class="sub" style="color:var(--accent);margin:0" role="alert"></div><div><button class="btn primary" type="submit">'+t('f_submit')+'</button></div></form>';
+}
+/* Club-Suche im Event-Formular (Combobox nach WAI-ARIA): tippen filtert VENUES nach Name/Stadt,
+   Pfeiltasten + Enter oder Klick wählen, Escape schließt. Die ID landet im versteckten Feld "venue". */
+function normQ(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function venueHits(q){
+  q=normQ(q).trim(); if(!q) return [];
+  return VENUES.filter(function(v){ return normQ(v.name+' '+v.city).indexOf(q)>=0; }).sort(function(a,b){
+    var an=normQ(a.name).indexOf(q)===0?0:1, bn=normQ(b.name).indexOf(q)===0?0:1;
+    return an-bn||a.name.localeCompare(b.name,'de'); }).slice(0,8);
+}
+function vpickClose(inp){ var list=document.getElementById('n-venue-list'); if(list) list.hidden=true; inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); }
+function vpickRender(inp){
+  var list=document.getElementById('n-venue-list'), st=document.getElementById('n-venue-st'), hits=venueHits(inp.value);
+  if(!list) return;
+  inp.removeAttribute('aria-activedescendant');
+  if(!inp.value.trim()){ list.innerHTML=''; vpickClose(inp); st.textContent=''; return; }
+  list.innerHTML=hits.length?hits.map(function(v,i){ return '<li role="option" id="vopt-'+i+'" data-act="vpick" data-id="'+v.id+'" aria-selected="false">'+esc(v.name)+' <span>'+esc(v.city)+'</span></li>'; }).join(''):'<li class="none">'+t('f_venue_none')+'</li>';
+  list.hidden=false; inp.setAttribute('aria-expanded','true');
+  st.textContent=hits.length?t('f_venue_n',{n:hits.length}):t('f_venue_none');
+}
+function vpickSet(id){
+  var v=venue(+id), inp=document.getElementById('n-venue-q'), hid=document.getElementById('n-venue'); if(!v||!inp||!hid) return;
+  hid.value=v.id; inp.value=v.name+' · '+v.city; vpickClose(inp);
+  document.getElementById('n-venue-st').textContent=t('f_venue_sel',{v:v.name}); inp.focus();
+}
+function vpickMove(inp,d){
+  var opts=document.querySelectorAll('#n-venue-list [role=option]'); if(!opts.length) return;
+  var cur=-1; for(var i=0;i<opts.length;i++){ if(opts[i].getAttribute('aria-selected')==='true') cur=i; }
+  var n=cur<0?(d>0?0:opts.length-1):(cur+d+opts.length)%opts.length;
+  for(var j=0;j<opts.length;j++) opts[j].setAttribute('aria-selected',j===n?'true':'false');
+  inp.setAttribute('aria-activedescendant',opts[n].id); if(opts[n].scrollIntoView) opts[n].scrollIntoView({block:'nearest'});
 }
 
 function resetLeft(){ var u=0; try{ u=+sessionStorage.getItem('rs-reset-until')||0; }catch(e){} return Math.max(0,Math.ceil((u-Date.now())/1000)); }
@@ -1533,6 +1565,7 @@ document.addEventListener('click',function(ev){
   var el=ev.target.closest('[data-act]'); if(!el) return;
   var act=el.getAttribute('data-act'), id=el.getAttribute('data-id');
   if(act==='alarm'){ toggleAlarm(+id); return; }
+  if(act==='vpick'){ vpickSet(id); return; }
   if(act==='orgfollow'){ if(needLogin()) return; var oid=+id, on2=has(S.orgFollow,oid); buzz();
     if(on2) S.orgFollow.splice(S.orgFollow.indexOf(oid),1); else { S.orgFollow.push(oid); toast(t('org_follow_toast')); } render(false);
     data(on2?sb.from('organizer_follows').delete().eq('profile_id',S.user.id).eq('organizer_id',oid):sb.from('organizer_follows').insert({profile_id:S.user.id,organizer_id:oid})).catch(fail); return; }
@@ -1638,9 +1671,20 @@ document.addEventListener('change',function(ev){
   if(ev.target.id==='av-file'&&ev.target.files&&ev.target.files[0]){ uploadAvatar(ev.target.files[0]); ev.target.value=''; }
 });
 document.addEventListener('input',function(ev){
+  if(ev.target.id==='n-venue-q'){ document.getElementById('n-venue').value=''; vpickRender(ev.target); }
   if(ev.target.id==='f-q'){ S.q=ev.target.value; var l=document.getElementById('evlist'); if(l) l.innerHTML=eventsListHTML(); }
   if(ev.target.id==='org-q'){ S.orgQ=ev.target.value; var tmp=document.createElement('div'); tmp.innerHTML=viewOrgs(); var nl=tmp.querySelector('.orglist'), ol=document.querySelector('.orglist'); if(nl&&ol) ol.innerHTML=nl.innerHTML; }
 });
+document.addEventListener('keydown',function(ev){
+  if(ev.target.id!=='n-venue-q') return;
+  var list=document.getElementById('n-venue-list'); if(!list) return;
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ ev.preventDefault(); if(list.hidden) vpickRender(ev.target); vpickMove(ev.target,ev.key==='ArrowDown'?1:-1); }
+  else if(ev.key==='Enter'&&!list.hidden){ ev.preventDefault(); var opts=list.querySelectorAll('[role=option]'), sel=list.querySelector('[aria-selected=true]')||(opts.length===1?opts[0]:null); if(sel) vpickSet(sel.getAttribute('data-id')); }
+  else if(ev.key==='Escape'&&!list.hidden){ ev.preventDefault(); vpickClose(ev.target); }
+});
+/* Klick in die Trefferliste soll den Fokus im Suchfeld lassen; Fokus woanders hin schließt die Liste */
+document.addEventListener('mousedown',function(ev){ if(ev.target.closest&&ev.target.closest('#n-venue-list')) ev.preventDefault(); });
+document.addEventListener('focusout',function(ev){ if(ev.target.id==='n-venue-q') vpickClose(ev.target); });
 document.addEventListener('submit',function(ev){
   var f=ev.target.closest('form[data-form]'); if(!f) return;
   ev.preventDefault();
