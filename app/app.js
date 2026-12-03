@@ -38,7 +38,7 @@ var T={
     no_posts:'Noch keine Beiträge.',post_write:'Beitrag schreiben',post_title:'Überschrift',post_body:'Text',post_link:'Link (optional)',post_publish:'Veröffentlichen',post_done:'Beitrag ist online',
     kind_news:'Redaktion',kind_artist:'Artist',kind_club:'Club',home_artists:'Verifizierte Artists entdecken',ago_now:'gerade eben',ago_min:'vor {n} Min.',ago_h:'vor {n} Std.',ago_d:'vor {n} Tagen',ago_1d:'gestern',
     banner:'Beta: Events aus öffentlichen Kalendern (ohne Gewähr). Konten sind echt.',
-    loading:'Lädt …',load_err:'Die Daten konnten nicht geladen werden. Prüf deine Verbindung und lade neu.',retry:'Neu laden',
+    upd_new:'Neue Version da.',upd_reload:'Neu laden',loading:'Lädt …',load_err:'Die Daten konnten nicht geladen werden. Prüf deine Verbindung und lade neu.',retry:'Neu laden',
     events_title:'Raves in Deutschland',events_sub:'Finde Nächte, DJs und Leute, die auch hinwollen.',
     search:'Suche',search_ph:'Event, Club oder DJ',city:'Stadt',all_cities:'Alle Städte',when:'Zeitraum',
     when_all:'Alle Termine',when_week:'Nächste 7 Tage',when_month:'Nächste 30 Tage',genre_all:'Alle Genres',
@@ -105,7 +105,7 @@ var T={
     no_posts:'No posts yet.',post_write:'Write a post',post_title:'Headline',post_body:'Text',post_link:'Link (optional)',post_publish:'Publish',post_done:'Post is live',
     kind_news:'Editorial',kind_artist:'Artist',kind_club:'Club',home_artists:'Discover verified artists',ago_now:'just now',ago_min:'{n} min ago',ago_h:'{n} h ago',ago_d:'{n} days ago',ago_1d:'yesterday',
     banner:'Beta: events from public calendars (no guarantee). Accounts are real.',
-    loading:'Loading …',load_err:'Could not load the data. Check your connection and reload.',retry:'Reload',
+    upd_new:'New version available.',upd_reload:'Reload',loading:'Loading …',load_err:'Could not load the data. Check your connection and reload.',retry:'Reload',
     events_title:'Raves in Germany',events_sub:'Find nights, DJs and people who are heading there too.',
     search:'Search',search_ph:'Event, club or DJ',city:'City',all_cities:'All cities',when:'When',
     when_all:'Any date',when_week:'Next 7 days',when_month:'Next 30 days',genre_all:'All genres',
@@ -399,7 +399,23 @@ function isStandalone(){ return (window.matchMedia&&matchMedia('(display-mode: s
 function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream; }
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); INSTALL_EVT=e; if(location.hash===''||location.hash==='#home') render(false); });
 window.addEventListener('appinstalled',function(){ INSTALL_EVT=null; lsSet('rs-inst','done'); render(false); });
-if('serviceWorker' in navigator&&location.protocol==='https:'){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+/* Neue App-Version: sw.js übernimmt sofort (skipWaiting + clients.claim). Wechselt der Service Worker,
+   während die Seite offen ist, läuft hier noch der alte Code -> Banner "Neue Version da – neu laden". */
+function updBar(){
+  if(!S.updAvail) return;
+  var el=document.getElementById('upd');
+  if(!el){ el=document.createElement('div'); el.id='upd'; el.className='upd'; el.setAttribute('role','status'); document.body.appendChild(el); }
+  el.innerHTML='<span>'+t('upd_new')+'</span><button type="button" class="btn small primary" data-act="reload">'+t('upd_reload')+'</button>';
+}
+if('serviceWorker' in navigator&&location.protocol==='https:'){ window.addEventListener('load',function(){
+  var hadCtrl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){ if(hadCtrl){ S.updAvail=true; updBar(); } hadCtrl=true; });
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+    var check=function(){ reg.update().catch(function(){}); };
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') check(); });
+    setInterval(check,30*60*1000);
+  }).catch(function(){});
+}); }
 function installHTML(){
   if(isStandalone()||lsGet('rs-inst')) return '';
   if(!INSTALL_EVT&&!isIOS()) return '';
@@ -1540,6 +1556,7 @@ function route(){
 function render(scroll){
   document.documentElement.lang=S.lang;
   document.getElementById('banner').textContent=t('banner');
+  updBar();
   var langBtns=document.querySelectorAll('.lang button');
   for(var i=0;i<langBtns.length;i++) langBtns[i].setAttribute('aria-pressed',langBtns[i].getAttribute('data-id')===S.lang?'true':'false');
   var view=document.getElementById('view');

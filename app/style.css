@@ -465,3 +465,6 @@ body.gated .brand,body.gated #banner{visibility:hidden}
 .vlist li:hover span,.vlist li[aria-selected=true] span{color:var(--bg)}
 .vlist li.none{cursor:default;color:var(--muted)}
 .vlist li.none:hover{background:none;color:var(--muted)}
+
+/* Hinweis auf neue App-Version */
+.upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(72px + env(safe-area-inset-top));z-index:60;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line-2);padding:10px 12px 10px 16px;font-size:14px;max-width:calc(100% - 24px);box-shadow:0 8px 24px rgba(0,0,0,.5)}
