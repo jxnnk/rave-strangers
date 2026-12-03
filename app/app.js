@@ -83,7 +83,7 @@ var T={
     add_event:'Event eintragen',new_title:'Event eintragen',new_sub:'Dein erstes Event prüfen wir kurz, danach gehen deine Events sofort online.',new_sub_live:'Als Promoter gehen deine Events sofort online.',tier_t:'Dein Konto',tier_raver:'Raver · kostenlos',tier_promoter:'Promoter · aktiv bis {d}',tier_admin:'Admin',tier_ended:'Dein Promoter-Abo ist am {d} abgelaufen.',pro_t:'Promoter werden',pro_lead:'Events eintragen geht mit einem Promoter-Konto. Als Raver bleibt alles andere kostenlos: Events finden, Crew suchen, chatten.',pro_b1:'Deine Events erscheinen für alle Raver in Liste, Karte und Suche.',pro_b2:'Dein erstes Event prüfen wir kurz, danach gehen neue Events sofort online.',pro_b3:'Kostenpflichtiges Abo. Preis und Rechnung bekommst du nach deiner Anfrage per E-Mail.',pro_org:'Name von Kollektiv, Label oder Veranstaltung',pro_web:'Website oder Social-Link (optional)',pro_note:'Nachricht an uns (optional)',pro_send:'Promoter-Konto anfragen',pro_sent:'Anfrage gesendet. Wir melden uns per E-Mail.',pro_pending:'Deine Anfrage ist eingegangen. Wir melden uns per E-Mail mit Preis und Rechnung.',pro_rejected:'Deine letzte Anfrage wurde abgelehnt. Du kannst eine neue stellen.',pro_need:'Events eintragen geht nur mit einem Promoter-Konto.',adm_pro:'Promoter-Anfragen',adm_pro_act:'Aktive Promoter',adm_m1:'1 Monat',adm_m12:'12 Monate',adm_plus1:'+1 Monat',adm_end:'Beenden',adm_until:'bis {d}',
     f_title:'Name des Events',f_venue:'Club',f_venue_missing:'Dein Club fehlt? Schreib es in den Namen, wir legen ihn an.',f_venue_search:'Club oder Stadt tippen …',f_venue_none:'Kein Club gefunden.',f_venue_n:'{n} Treffer, mit Pfeiltasten wählen',f_venue_sel:'Gewählt: {v}',f_date:'Datum',f_time:'Beginn',f_genres:'Genres',
     f_lineup:'Line-up (Namen mit Komma trennen)',f_link:'Link zu Tickets oder Flyer',f_nophone:'Auf dem Event gilt ein Foto- und Videoverbot',f_kind:'Art',f_submit:'Event einreichen',
-    f_err:'Bitte Name, Club und Datum ausfüllen.',sub_ok_pub:'Event ist online.',sub_ok_pend:'Danke! Dein Event wird geprüft und erscheint danach.',
+    f_err:'Bitte Name, Club und Datum ausfüllen.',sub_ok_pub:'Event ist online.',sub_ok_pend:'Danke! Dein Event wird geprüft und erscheint danach.',f_review_hint:'Dein Event wird vor der Veröffentlichung kurz von uns geprüft. Danach ist es für alle sichtbar.',adm_by:'Eingetragen von {u}',
     footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.'
   },
   en:{
@@ -150,7 +150,7 @@ var T={
     add_event:'Add event',new_title:'Add an event',new_sub:'We quickly check your first event, after that your events go live right away.',new_sub_live:'As a promoter, your events go live right away.',tier_t:'Your account',tier_raver:'Raver · free',tier_promoter:'Promoter · active until {d}',tier_admin:'Admin',tier_ended:'Your promoter subscription ended on {d}.',pro_t:'Become a promoter',pro_lead:'Adding events needs a promoter account. Everything else stays free for ravers: finding events, finding a crew, chatting.',pro_b1:'Your events show up for all ravers in the list, on the map and in search.',pro_b2:'We quickly check your first event, after that new events go live right away.',pro_b3:'Paid subscription. You get the price and an invoice by email after your request.',pro_org:'Name of your collective, label or event',pro_web:'Website or social link (optional)',pro_note:'Message to us (optional)',pro_send:'Request promoter account',pro_sent:'Request sent. We will get back to you by email.',pro_pending:'We got your request. We will email you the price and an invoice.',pro_rejected:'Your last request was declined. You can send a new one.',pro_need:'Adding events needs a promoter account.',adm_pro:'Promoter requests',adm_pro_act:'Active promoters',adm_m1:'1 month',adm_m12:'12 months',adm_plus1:'+1 month',adm_end:'End',adm_until:'until {d}',
     f_title:'Event name',f_venue:'Club',f_venue_missing:'Your club is missing? Put it in the name, we will add it.',f_venue_search:'Type a club or city …',f_venue_none:'No club found.',f_venue_n:'{n} results, use the arrow keys to pick',f_venue_sel:'Selected: {v}',f_date:'Date',f_time:'Start',f_genres:'Genres',
     f_lineup:'Line-up (separate names with commas)',f_link:'Link to tickets or flyer',f_nophone:'This event has a no-photo, no-video rule',f_kind:'Type',f_submit:'Submit event',
-    f_err:'Please fill in name, club and date.',sub_ok_pub:'Event is live.',sub_ok_pend:'Thanks! Your event will be checked and then appear.',
+    f_err:'Please fill in name, club and date.',sub_ok_pub:'Event is live.',sub_ok_pend:'Thanks! Your event will be checked and then appear.',f_review_hint:'We quickly check your event before it goes live. After that everyone can see it.',adm_by:'Added by {u}',
     footer:'Rave Strngrs · Beta · Event data from public sources, no guarantee. Club addresses and positions: © OpenStreetMap contributors.'
   }
 };
@@ -1162,7 +1162,9 @@ function viewNew(){
     '<div class="form2"><div class="field"><label for="n-price">'+t('f_price')+'</label><input id="n-price" name="price" type="text" maxlength="40"></div>'+
     '<div class="field"><label for="n-ts">'+t('f_tstatus')+'</label><select id="n-ts" name="tstatus"><option value="">'+t('tix_unknown')+'</option><option value="available">'+t('tix_available')+'</option><option value="few">'+t('tix_few')+'</option><option value="sold_out">'+t('tix_sold_out')+'</option></select></div></div>'+
     '<label class="row" style="gap:10px"><input type="checkbox" name="nophone" style="width:20px;height:20px;accent-color:#e4262e"> '+t('f_nophone')+'</label>'+
-    '<div id="form-err" class="sub" style="color:var(--accent);margin:0" role="alert"></div><div><button class="btn primary" type="submit">'+t('f_submit')+'</button></div></form>';
+    '<div id="form-err" class="sub" style="color:var(--accent);margin:0" role="alert"></div>'+
+    (S.tier.tier==='admin'||S.tier.trusted?'':'<p class="sub" id="n-review" style="margin:0;font-size:13px">'+t('f_review_hint')+'</p>')+
+    '<div><button class="btn primary" type="submit"'+(S.tier.tier==='admin'||S.tier.trusted?'':' aria-describedby="n-review"')+'>'+t('f_submit')+'</button></div></form>';
 }
 /* Club-Suche im Event-Formular (Combobox nach WAI-ARIA): tippen filtert VENUES nach Name/Stadt,
    Pfeiltasten + Enter oder Klick wählen, Escape schließt. Die ID landet im versteckten Feld "venue". */
@@ -1232,7 +1234,11 @@ function viewAdmin(){
     cache.admin='loading';
     Promise.all([
       data(sb.from('artist_verifications').select('id,artist_name,proof_links,note,created_at,profile_id,profiles!artist_verifications_profile_id_fkey(handle,display_name,avatar_url)').eq('status','pending').order('created_at',{ascending:true})),
-      data(sb.from('events').select('id,title,starts_at,venue_id,source_url,created_by,status,review_state,review_note').or('status.eq.pending,review_state.eq.unclear').neq('status','cancelled').order('starts_at',{ascending:true})),
+      data(sb.from('events').select('id,title,starts_at,venue_id,source_url,created_by,status,review_state,review_note').or('status.eq.pending,review_state.eq.unclear').neq('status','cancelled').order('starts_at',{ascending:true}))
+        .then(function(evs){ /* wer hat eingetragen (created_by setzt der DB-Trigger): Handles nachladen */
+          var ids=evs.map(function(e){ return e.created_by; }).filter(function(x,i,arr){ return x&&arr.indexOf(x)===i; });
+          if(!ids.length) return evs;
+          return data(sb.from('profiles').select('id,handle').in('id',ids)).then(function(ps){ var m={}; ps.forEach(function(p){ m[p.id]=p; }); evs.forEach(function(e){ e.creator=m[e.created_by]||null; }); return evs; },function(){ return evs; }); }),
       data(sb.from('reports').select('id,reason,kind,ref_id,target_user,note,snippet,details,created_at,target_profile,target_event').eq('status','open').order('created_at',{ascending:true})),
       sb.rpc('admin_ref_stats',{p_days:30}).then(function(x){ return (x&&x.data)||[]; },function(){ return []; }),
       data(sb.from('promoter_requests').select('id,org_name,website,note,created_at,profiles!promoter_requests_profile_id_fkey(handle,display_name)').eq('status','pending').order('created_at',{ascending:true})).catch(function(){ return []; }),
@@ -1249,6 +1255,7 @@ function viewAdmin(){
   var evs=a.events.length?a.events.map(function(x){ var v=venue(x.venue_id), p=berlinParts(new Date(x.starts_at)), s=safeUrl(x.source_url);
     var badge=x.review_state==='unclear'?' <span class="tag hot">'+t('rev_unclear')+'</span>':(x.status==='pending'?' <span class="tag">'+t('rev_waiting')+'</span>':'');
     return '<div class="card" style="margin-bottom:8px"><p><a class="link" href="#event-'+x.id+'"><b style="color:var(--text)">'+esc(x.title)+'</b></a>'+badge+(x.status==='published'?' <span class="tag">'+t('rev_live')+'</span>':'')+'</p><p>'+esc(p.date)+' '+esc(p.time)+' · '+esc(v?v.name+', '+v.city:'?')+(s?' · <a class="link" href="'+esc(s)+'" target="_blank" rel="noopener nofollow">'+esc(host(s))+'</a>':'')+'</p>'+
+      (x.created_by?'<p class="sub" style="margin:4px 0 8px">'+t('adm_by',{u:x.creator?'<a class="link" href="#u-'+esc(x.creator.handle)+'">@'+esc(x.creator.handle)+'</a>':esc(String(x.created_by).slice(0,8))})+'</p>':'')+
       (x.review_note?'<p class="sub" style="margin:4px 0 8px">'+t('rev_note')+': '+esc(x.review_note)+'</p>':'')+
       '<div class="row"><button type="button" class="btn small primary" data-act="adm-publish" data-id="'+x.id+'">'+t('publish')+'</button><button type="button" class="btn small" data-act="adm-cancel" data-id="'+x.id+'">'+t('reject')+'</button></div></div>'; }).join(''):emptyBox(t('none_yet'));
   var reps=a.reports.length?a.reports.map(function(x){
