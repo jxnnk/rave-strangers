@@ -38,7 +38,7 @@ var T={
     no_posts:'Noch keine Beiträge.',post_write:'Beitrag schreiben',post_title:'Überschrift',post_body:'Text',post_link:'Link (optional)',post_publish:'Veröffentlichen',post_done:'Beitrag ist online',
     kind_news:'Redaktion',kind_artist:'Artist',kind_club:'Club',home_artists:'Verifizierte Artists entdecken',ago_now:'gerade eben',ago_min:'vor {n} Min.',ago_h:'vor {n} Std.',ago_d:'vor {n} Tagen',ago_1d:'gestern',
     banner:'Beta: Events aus öffentlichen Kalendern (ohne Gewähr). Konten sind echt.',
-    upd_new:'Neue Version da.',upd_reload:'Neu laden',loading:'Lädt …',load_err:'Die Daten konnten nicht geladen werden. Prüf deine Verbindung und lade neu.',retry:'Neu laden',
+    verified_a:'verifiziert',nav_aria:'Hauptmenü',lang_aria:'Sprache',upd_new:'Neue Version da.',upd_reload:'Neu laden',loading:'Lädt …',load_err:'Die Daten konnten nicht geladen werden. Prüf deine Verbindung und lade neu.',retry:'Neu laden',
     events_title:'Raves in Deutschland',events_sub:'Finde Nächte, DJs und Leute, die auch hinwollen.',
     search:'Suche',search_ph:'Event, Club oder DJ',city:'Stadt',all_cities:'Alle Städte',when:'Zeitraum',
     when_all:'Alle Termine',when_week:'Nächste 7 Tage',when_month:'Nächste 30 Tage',genre_all:'Alle Genres',
@@ -105,7 +105,7 @@ var T={
     no_posts:'No posts yet.',post_write:'Write a post',post_title:'Headline',post_body:'Text',post_link:'Link (optional)',post_publish:'Publish',post_done:'Post is live',
     kind_news:'Editorial',kind_artist:'Artist',kind_club:'Club',home_artists:'Discover verified artists',ago_now:'just now',ago_min:'{n} min ago',ago_h:'{n} h ago',ago_d:'{n} days ago',ago_1d:'yesterday',
     banner:'Beta: events from public calendars (no guarantee). Accounts are real.',
-    upd_new:'New version available.',upd_reload:'Reload',loading:'Loading …',load_err:'Could not load the data. Check your connection and reload.',retry:'Reload',
+    verified_a:'verified',nav_aria:'Main menu',lang_aria:'Language',upd_new:'New version available.',upd_reload:'Reload',loading:'Loading …',load_err:'Could not load the data. Check your connection and reload.',retry:'Reload',
     events_title:'Raves in Germany',events_sub:'Find nights, DJs and people who are heading there too.',
     search:'Search',search_ph:'Event, club or DJ',city:'City',all_cities:'All cities',when:'When',
     when_all:'Any date',when_week:'Next 7 days',when_month:'Next 30 days',genre_all:'All genres',
@@ -1563,6 +1563,9 @@ function render(scroll){
   document.documentElement.lang=S.lang;
   document.getElementById('banner').textContent=t('banner');
   updBar();
+  VB=VB.replace(/aria-label="[^"]*"/,'aria-label="'+t('verified_a')+'"');
+  document.getElementById('tabs').setAttribute('aria-label',t('nav_aria'));
+  var langGrp=document.querySelector('.lang'); if(langGrp) langGrp.setAttribute('aria-label',t('lang_aria'));
   var langBtns=document.querySelectorAll('.lang button');
   for(var i=0;i<langBtns.length;i++) langBtns[i].setAttribute('aria-pressed',langBtns[i].getAttribute('data-id')===S.lang?'true':'false');
   var view=document.getElementById('view');

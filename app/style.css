@@ -17,7 +17,7 @@
   --line-2:#424248;
   --text:#efece6;
   --muted:#8b8881;
-  --dim:#5c5a55;
+  --dim:#807d76; /* 4.6:1 auf --bg (vorher #5c5a55 = 2.7:1, zu schwach) */
   --accent:#ff2b1c;
   --accent-ink:#0b0b0c;
   --display:'Anton','Impact','Arial Narrow',sans-serif;
@@ -80,7 +80,9 @@ h3{font-family:var(--body);font-weight:700;font-size:18px;line-height:1.2;letter
 @media (max-width:640px){.filters.two{grid-template-columns:1fr}}
 .field label{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0;color:var(--muted);margin-bottom:6px}
 input[type=text],input[type=email],input[type=password],input[type=date],input[type=time],input[type=url],select,textarea{width:100%;background:var(--surface);border:1px solid var(--line-2);border-radius:0;padding:10px 12px;min-height:46px}
-input:focus,select:focus,textarea:focus{border-color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--text);outline:none;box-shadow:0 0 0 1px var(--text)}
+input[type=checkbox]:focus,input[type=radio]:focus{box-shadow:none}
+input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:none}
 textarea{min-height:96px;resize:vertical}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
 input::placeholder,textarea::placeholder{color:var(--dim)}
@@ -421,7 +423,7 @@ nav.tabs a[aria-current="page"]{color:var(--accent)}
 .welcome .wi{animation:wup .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.55s + var(--i) * .07s);margin-bottom:12px;text-align:left}
 .wform{margin:0;display:block}
 .wform input[type=email],.wform input[type=password],.wform input[type=text]{width:100%;box-sizing:border-box;height:54px;padding:0 16px;font-size:16px;background:var(--surface);border:1px solid var(--line-2);color:var(--text)}
-.wform input:focus{outline:none;border-color:var(--text)}
+.wform input:focus{outline:none;border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
 .wbig{width:100%;height:54px;justify-content:center;font-family:var(--display);font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.03em}
 .wbig2{width:100%;height:50px;justify-content:center;border:1.5px solid var(--text);font-weight:700}
 .wrow{display:flex;justify-content:space-between;align-items:center}
