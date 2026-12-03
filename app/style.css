@@ -466,3 +466,25 @@ body.gated .brand,body.gated #banner{visibility:hidden}
 
 /* Hinweis auf neue App-Version */
 .upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(72px + env(safe-area-inset-top));z-index:60;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line-2);padding:10px 12px 10px 16px;font-size:14px;max-width:calc(100% - 24px);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+
+/* Connection: Personenzeile mit Nachricht-Knopf, Reaktionen, Gesehen, Eisbrecher, Gruppen */
+.person .pl{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:inherit}
+.person .btn.small{flex:none}
+.tdot{position:absolute;top:2px;right:6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:700 10px/17px var(--body);text-align:center;letter-spacing:0}
+.msg .reacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
+.rchip{border:1px solid var(--line-2);background:var(--bg);color:var(--text);padding:1px 7px;font-size:13px;line-height:20px;cursor:pointer;border-radius:11px}
+.rchip.on{border-color:var(--accent)}
+.radd{border:0;background:none;color:var(--muted);font-size:15px;padding:0 4px;cursor:pointer;opacity:.45;line-height:22px}
+.msg:hover .radd,.radd:focus-visible,.radd[aria-expanded=true]{opacity:1}
+.rpick{display:inline-flex;gap:2px;background:var(--bg);border:1px solid var(--line-2);padding:2px 4px;border-radius:14px}
+.rpick button{border:0;background:none;font-size:18px;padding:2px 4px;cursor:pointer;border-radius:50%}
+.rpick button:hover{background:var(--surface-2)}
+.msg .seen{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px;text-align:right}
+.common{margin:4px 0 8px;font-size:14px;color:var(--muted)}
+.ice{margin:6px 0 10px}
+.ice .chips{flex-wrap:wrap}
+.ice .chip{text-align:left;white-space:normal}
+.pickp .tick{flex:none;width:28px;height:28px;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-weight:700}
+.pickp.on .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grpmem{margin:6px 0 10px}
+.chip.on{background:var(--text);border-color:var(--text);color:var(--bg)}

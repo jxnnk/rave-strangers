@@ -38,7 +38,7 @@ var T={
     no_posts:'Noch keine Beiträge.',post_write:'Beitrag schreiben',post_title:'Überschrift',post_body:'Text',post_link:'Link (optional)',post_publish:'Veröffentlichen',post_done:'Beitrag ist online',
     kind_news:'Redaktion',kind_artist:'Artist',kind_club:'Club',home_artists:'Verifizierte Artists entdecken',ago_now:'gerade eben',ago_min:'vor {n} Min.',ago_h:'vor {n} Std.',ago_d:'vor {n} Tagen',ago_1d:'gestern',
     banner:'Beta: Events aus öffentlichen Kalendern (ohne Gewähr). Konten sind echt.',
-    verified_a:'verifiziert',nav_aria:'Hauptmenü',lang_aria:'Sprache',upd_new:'Neue Version da.',upd_reload:'Neu laden',loading:'Lädt …',load_err:'Die Daten konnten nicht geladen werden. Prüf deine Verbindung und lade neu.',retry:'Neu laden',
+    grp_tag:'Gruppe',rv_t:'Raver finden',rv_ph:'Name oder @handle',rv_none:'Niemand gefunden.',rv_min:'Tipp mindestens 2 Zeichen.',grp_new:'Neue Gruppe',grp_name:'Name der Gruppe',grp_pick:'Leute auswählen',grp_create:'Gruppe erstellen',grp_need:'Gib der Gruppe einen Namen und wähl mindestens eine Person.',grp_add:'Leute hinzufügen',grp_added:'{n} hinzugefügt',grp_rename:'Umbenennen',grp_rename_q:'Neuer Name der Gruppe',grp_members:'Mitglieder',grp_fol:'Leute, denen du folgst',grp_sel:'Ausgewählt',remove_x:'{n} entfernen',seen:'Gesehen',seen_n:'Gesehen von {n}',react:'Reagieren',react_with:'Mit {e} reagieren',ice_t:'Eisbrecher',ice_1:'Welcher Club ist gerade dein Favorit?',ice_2:'Wen willst du unbedingt noch live sehen?',ice_3:'Peaktime oder Afterhour?',ice_4:'Mit wem gehst du hin? Ist in eurer Crew noch Platz?',ice_ev:'Du gehst auch zu {e}? Lass uns zusammen hin!',common_t:'Ihr geht beide zu',dm_closed:'Diese Person nimmt gerade keine neuen Nachrichten an.',conn_say:'Geht auch hin. Sag Hallo!',new_msg_from:'Neue Nachricht von {n}',verified_a:'verifiziert',nav_aria:'Hauptmenü',lang_aria:'Sprache',upd_new:'Neue Version da.',upd_reload:'Neu laden',loading:'Lädt …',load_err:'Die Daten konnten nicht geladen werden. Prüf deine Verbindung und lade neu.',retry:'Neu laden',
     events_title:'Raves in Deutschland',events_sub:'Finde Nächte, DJs und Leute, die auch hinwollen.',
     search:'Suche',search_ph:'Event, Club oder DJ',city:'Stadt',all_cities:'Alle Städte',when:'Zeitraum',
     when_all:'Alle Termine',when_week:'Nächste 7 Tage',when_month:'Nächste 30 Tage',genre_all:'Alle Genres',
@@ -105,7 +105,7 @@ var T={
     no_posts:'No posts yet.',post_write:'Write a post',post_title:'Headline',post_body:'Text',post_link:'Link (optional)',post_publish:'Publish',post_done:'Post is live',
     kind_news:'Editorial',kind_artist:'Artist',kind_club:'Club',home_artists:'Discover verified artists',ago_now:'just now',ago_min:'{n} min ago',ago_h:'{n} h ago',ago_d:'{n} days ago',ago_1d:'yesterday',
     banner:'Beta: events from public calendars (no guarantee). Accounts are real.',
-    verified_a:'verified',nav_aria:'Main menu',lang_aria:'Language',upd_new:'New version available.',upd_reload:'Reload',loading:'Loading …',load_err:'Could not load the data. Check your connection and reload.',retry:'Reload',
+    grp_tag:'Group',rv_t:'Find ravers',rv_ph:'Name or @handle',rv_none:'Nobody found.',rv_min:'Type at least 2 characters.',grp_new:'New group',grp_name:'Group name',grp_pick:'Pick people',grp_create:'Create group',grp_need:'Give the group a name and pick at least one person.',grp_add:'Add people',grp_added:'{n} added',grp_rename:'Rename',grp_rename_q:'New group name',grp_members:'Members',grp_fol:'People you follow',grp_sel:'Selected',remove_x:'Remove {n}',seen:'Seen',seen_n:'Seen by {n}',react:'React',react_with:'React with {e}',ice_t:'Icebreakers',ice_1:'Which club is your favourite right now?',ice_2:'Who do you really want to see live?',ice_3:'Peak time or afterhours?',ice_4:'Who are you going with? Room in your crew?',ice_ev:'You are going to {e} too? Let’s go together!',common_t:'You are both going to',dm_closed:'This person is not taking new messages right now.',conn_say:'Going too. Say hi!',new_msg_from:'New message from {n}',verified_a:'verified',nav_aria:'Main menu',lang_aria:'Language',upd_new:'New version available.',upd_reload:'Reload',loading:'Loading …',load_err:'Could not load the data. Check your connection and reload.',retry:'Reload',
     events_title:'Raves in Germany',events_sub:'Find nights, DJs and people who are heading there too.',
     search:'Search',search_ph:'Event, club or DJ',city:'City',all_cities:'All cities',when:'When',
     when_all:'Any date',when_week:'Next 7 days',when_month:'Next 30 days',genre_all:'All genres',
@@ -580,7 +580,7 @@ function viewEvent(id){
   var who;
   if(!S.user) who=emptyBox('<a class="link" href="#login" data-act="loginhere">'+t('login_to_see')+'</a>');
   else if(cache.att[e.id]===undefined){ who=loadingBox(); loadAttendees(e.id); }
-  else who=cache.att[e.id].length?cache.att[e.id].map(function(p){ return '<a class="person" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name)+(p.verified?VB:'')+'</strong><p>@'+esc(p.handle)+(p.city?' · '+esc(p.city):'')+'</p></div></a>'; }).join(''):emptyBox(t('nobody'));
+  else who=cache.att[e.id].length?cache.att[e.id].map(function(p){ return personRow(p,'@'+esc(p.handle)+(p.city?' · '+esc(p.city):'')+(p.id!==S.user.id?' · '+t('conn_say'):''),true); }).join(''):emptyBox(t('nobody'));
   var fr=friendsAt(e.id), cdx=cdHTML(e);
   var hero=e.img?'<figure class="evbanner"><img src="'+esc(e.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.evbanner\').remove()"><figcaption>'+t('banner_by')+': '+esc(e.imgCredit||host(e.src||e.img))+'</figcaption></figure>':'';
   return '<a class="back" href="#events">← '+t('back')+'</a>'+hero+(cdx?'<p class="kicker">'+cdx+'</p>':'')+'<h1>'+esc(e.title)+'</h1>'+
@@ -608,7 +608,7 @@ function viewEvent(id){
     (S.user?reportForm('event',e.id):'');
 }
 function loadAttendees(id){
-  data(sb.from('attendance').select('profile_id,profiles(handle,display_name,avatar_url,city,verified)').eq('event_id',id)).then(function(rows){
+  data(sb.from('attendance').select('profile_id,profiles(id,handle,display_name,avatar_url,city,verified)').eq('event_id',id)).then(function(rows){
     cache.att[id]=rows.filter(function(r){ return r.profiles; }).map(function(r){ return r.profiles; });
     if(location.hash==='#event-'+id) render(false);
   }).catch(function(err){ cache.att[id]=[]; fail(err); });
@@ -853,7 +853,7 @@ function viewConnect(){
     var p=mine.length?data(sb.from('attendance').select('event_id,profile_id,profiles(handle,display_name,avatar_url,city,verified)').in('event_id',mine)):Promise.resolve([]);
     p.then(function(rows){
       var by={};
-      rows.forEach(function(r){ if(!r.profiles||r.profile_id===S.user.id) return; var k=r.profile_id; (by[k]=by[k]||{p:r.profiles,ev:[]}).ev.push(r.event_id); });
+      rows.forEach(function(r){ if(!r.profiles||r.profile_id===S.user.id) return; var k=r.profile_id; (by[k]=by[k]||{p:r.profiles,ev:[],id:k}).ev.push(r.event_id); });
       cache.connect=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return b.ev.length-a.ev.length; });
       if(location.hash==='#connect') render(false);
     }).catch(function(err){ cache.connect='error'; if(location.hash==='#connect') render(false); fail(err); });
@@ -861,9 +861,10 @@ function viewConnect(){
   var c=cache.connect;
   var body=c==='loading'?loadingBox():c==='error'?errBox():(c.length?'<div class="people">'+c.map(function(x){
     var names=x.ev.map(evt).filter(Boolean).map(function(e){ return e.title; }).join(', ');
-    return '<a class="person" href="#u-'+esc(x.p.handle)+'">'+av(x.p)+'<div class="grow"><strong>'+esc(x.p.display_name)+(x.p.verified?VB:'')+'</strong><p>'+(x.p.city?esc(x.p.city)+' · ':'')+t('goes_to')+' '+esc(names)+'</p></div></a>'; }).join('')+'</div>':'<div class="empty">'+t('connect_none')+'</div>');
-  var chatsBox='<div class="sec"><h2>'+t('chats')+'</h2>'+chatsHTML()+'</div>';
-  return head+chatsBox+'<div class="sec"><h2>'+t('connect_title')+'</h2>'+body+'</div>'+soon;
+    return personRow(Object.assign({id:x.id},x.p),(x.p.city?esc(x.p.city)+' · ':'')+t('goes_to')+' '+esc(names)+' · '+t('conn_say'),true); }).join('')+'</div>':'<div class="empty">'+t('connect_none')+'</div>');
+  var chatsBox='<div class="sec"><h2>'+t('chats')+'</h2><div class="row" style="margin-bottom:6px"><a class="btn small primary" href="#newgroup">+ '+t('grp_new')+'</a></div>'+chatsHTML()+'</div>';
+  var findBox='<div class="sec"><h2>'+t('rv_t')+'</h2>'+peopleSearchBox('rv-q','dm',S.rvQ||'')+'</div>';
+  return head+chatsBox+'<div class="sec"><h2>'+t('connect_title')+'</h2>'+body+'</div>'+findBox+soon;
 }
 
 
@@ -951,7 +952,7 @@ function chatsHTML(){
   return '<div class="people">'+c.map(function(x){
     var nm=chatName(x), lb=x.last_body&&/^\[\[event:\d+\]\]$/.test(x.last_body)?t('event_msg'):x.last_body;
     var last=lb?((x.last_sender===S.user.id?t('you_')+': ':(x.is_group&&x.last_sender_name?x.last_sender_name+': ':''))+lb):(x.is_group?t('members_n',{n:x.members||1}):'');
-    return '<a class="person" href="#chat-'+x.conversation_id+'">'+chatAv(x,nm)+'<div class="grow"><strong>'+esc(nm)+(x.other_verified?VB:'')+(x.is_group?' <span class="tag">'+t('crew_group')+'</span>':'')+'</strong><p>'+esc(last.slice(0,80))+'</p></div>'+
+    return '<a class="person" href="#chat-'+x.conversation_id+'">'+chatAv(x,nm)+'<div class="grow"><strong>'+esc(nm)+(x.other_verified?VB:'')+(x.is_group?' <span class="tag">'+t(x.event_id?'crew_group':'grp_tag')+'</span>':'')+'</strong><p>'+esc(last.slice(0,80))+'</p></div>'+
       (x.unread?'<span class="tag hot">'+t('unread_n',{n:x.unread})+'</span>':(x.last_at?'<span class="meta">'+esc(ago(x.last_at))+'</span>':''))+'</a>';
   }).join('')+'</div>';
 }
@@ -961,38 +962,190 @@ function msgHTML(body){ var m=/^\[\[event:(\d+)\]\]$/.exec((body||'').trim()); i
   return '<a class="evmsg" href="#event-'+e.id+'"><small>'+esc(fmtShort(new Date(e.date+'T12:00:00')))+(e.time?' · '+esc(e.time):'')+'</small><strong>'+esc(e.title)+'</strong><span>'+esc(v.name)+'</span></a>'+
     (e.ticket?'<a class="btn small" href="'+esc(e.ticket)+'" target="_blank" rel="noopener">'+t('get_tix')+' ↗</a>':''); }
 var CHATPOLL=null;
+function chatCid(){ var m=/^#chat-(\d+)$/.exec(location.hash); return m?+m[1]:0; }
+/* Ein Chat: Nachrichten (neueste 300), Mitglieder mit last_read_at (für „Gesehen“) und Emoji-Reaktionen (DB 033).
+   Mitglieder und Reaktionen sind optional: fehlen sie, läuft der Chat trotzdem. */
 function loadChat(cid,quiet){
   if(!quiet) cache.chat[cid]=cache.chat[cid]||'loading';
-  return data(sb.from('messages').select('id,sender,body,created_at,profiles(display_name,avatar_url,handle)').eq('conversation_id',cid).order('created_at',{ascending:true}).limit(300)).then(function(msgs){
-    var prev=cache.chat[cid], changed=!prev||typeof prev!=='object'||prev.msgs.length!==msgs.length;
-    var other=(cache.chats||[]).filter&&(cache.chats||[]).filter(function(x){ return x.conversation_id===cid; })[0];
-    cache.chat[cid]={msgs:msgs,other:other||(prev&&prev.other)||null};
-    sb.from('conversation_members').update({last_read_at:new Date().toISOString()}).eq('conversation_id',cid).eq('profile_id',S.user.id).then(function(){},function(){});
-    if(location.hash==='#chat-'+cid&&changed){ render(false); var box=document.getElementById('msgs'); if(box) box.scrollTop=box.scrollHeight; }
+  return Promise.all([
+    data(sb.from('messages').select('id,sender,body,created_at,profiles(display_name,avatar_url,handle)').eq('conversation_id',cid).order('created_at',{ascending:false}).limit(300)),
+    data(sb.from('conversation_members').select('profile_id,last_read_at,profiles(id,handle,display_name,avatar_url,verified)').eq('conversation_id',cid)).catch(function(){ return null; })
+  ]).then(function(r){
+    var msgs=r[0].slice().reverse(), mem=r[1]||[], ids=msgs.slice(-150).map(function(m){ return m.id; });
+    var rp=ids.length?data(sb.from('message_reactions').select('message_id,profile_id,emoji').in('message_id',ids)).catch(function(){ return []; }):Promise.resolve([]);
+    return rp.then(function(reac){
+      var by={}; reac.forEach(function(x){ (by[x.message_id]=by[x.message_id]||[]).push(x); });
+      var prev=cache.chat[cid];
+      var sig=msgs.length+':'+(msgs.length?msgs[msgs.length-1].id:0)+':'+JSON.stringify(reac)+':'+mem.map(function(m){ return m.profile_id+m.last_read_at; }).join(',');
+      var changed=!prev||typeof prev!=='object'||prev.sig!==sig;
+      var other=(cache.chats||[]).filter&&(cache.chats||[]).filter(function(x){ return x.conversation_id===cid; })[0];
+      cache.chat[cid]={msgs:msgs,mem:mem,reac:by,sig:sig,other:other||(prev&&prev.other)||null};
+      if(location.hash==='#chat-'+cid&&document.visibilityState!=='hidden'){
+        var lastIn=msgs.filter(function(m){ return m.sender!==S.user.id; }).pop(), myRow=mem.filter(function(m){ return m.profile_id===S.user.id; })[0];
+        if(!myRow||!lastIn||new Date(lastIn.created_at)>new Date(myRow.last_read_at))
+          sb.from('conversation_members').update({last_read_at:new Date().toISOString()}).eq('conversation_id',cid).eq('profile_id',S.user.id).then(function(){},function(){});
+        if(other&&other.unread){ other.unread=0; S.unread=(cache.chats||[]).reduce(function(a,x){ return a+(x.unread||0); },0); updateTabDot(); }
+      }
+      if(location.hash==='#chat-'+cid&&changed){
+        var box0=document.getElementById('msgs'), atEnd=!box0||box0.scrollHeight-box0.scrollTop-box0.clientHeight<80;
+        render(false); var box=document.getElementById('msgs'); if(box&&atEnd) box.scrollTop=box.scrollHeight;
+      }
+    });
   });
+}
+/* Gemeinsame Events im 1:1-Chat: wohin geht die andere Person auch? */
+var COMMON={};
+function commonEvents(uid){
+  if(COMMON[uid]===undefined){ COMMON[uid]=[];
+    data(sb.from('attendance').select('event_id').eq('profile_id',uid)).then(function(r){
+      COMMON[uid]=r.map(function(x){ return x.event_id; }).filter(function(id){ return has(S.going,id)&&evt(id); });
+      if(COMMON[uid].length&&/^#chat-/.test(location.hash)) render(false); }).catch(function(){}); }
+  return COMMON[uid].map(evt).filter(Boolean).sort(function(a,b){ return a.off-b.off; });
+}
+/* Live: neue Nachrichten und Reaktionen kommen über Supabase Realtime (DB 033, beachtet RLS).
+   Ohne 033 kommt hier nichts an, dann übernimmt das Nachladen alle paar Sekunden. */
+var RT=null;
+function refreshUnread(){
+  if(!S.user) return;
+  sb.rpc('my_chats2').then(function(r){ if(r.error) return; var onList=location.hash==='#chats'||location.hash==='#connect';
+    cache.chats=r.data||[]; S.unread=cache.chats.reduce(function(a,c){ return a+(c.unread||0); },0);
+    if(onList) render(false); else updateTabDot(); },function(){});
+}
+function rtStart(){
+  if(RT||!S.user||!sb.channel) return;
+  RT=sb.channel('rs-chat-'+S.user.id)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},function(p){
+      var m=(p&&p.new)||{}, cid=m.conversation_id;
+      if(location.hash==='#chat-'+cid){ loadChat(cid,true).catch(function(){}); return; }
+      if(m.sender!==S.user.id){
+        var c=(cache.chats&&cache.chats.filter?cache.chats:[]).filter(function(x){ return x.conversation_id===cid; })[0];
+        if(c&&location.hash!=='#chats'&&location.hash!=='#connect') toast(t('new_msg_from',{n:chatName(c)}));
+      }
+      refreshUnread();
+    })
+    .on('postgres_changes',{event:'*',schema:'public',table:'message_reactions'},function(){
+      var mm=/^#chat-(\d+)$/.exec(location.hash); if(mm) loadChat(+mm[1],true).catch(function(){}); })
+    .subscribe();
+  refreshUnread();
+}
+function rtStop(){ if(RT){ try{ sb.removeChannel(RT); }catch(e){} RT=null; } S.unread=0; }
+function updateTabDot(){ var a=document.querySelector('#tabs a[href="#connect"]'); if(!a) return; var d=a.querySelector('.tdot');
+  if(S.unread&&!d){ d=document.createElement('b'); d.className='tdot'; a.appendChild(d); }
+  if(d){ if(S.unread){ d.textContent=S.unread>9?'9+':String(S.unread); d.setAttribute('aria-label',t('unread_n',{n:S.unread})); } else d.remove(); } }
+/* Emoji-Reaktionen: eine pro Person und Nachricht (wie bei Instagram), Doppelklick = ❤️ */
+var REACTS=['❤️','🔥','😂','😮','🙌','👍'];
+function reactHTML(m,rs){
+  var counts={}, order=[], mine=null;
+  (rs||[]).forEach(function(r){ if(!counts[r.emoji]){ counts[r.emoji]=0; order.push(r.emoji); } counts[r.emoji]++; if(r.profile_id===S.user.id) mine=r.emoji; });
+  var chips=order.map(function(e){ return '<button type="button" class="rchip'+(mine===e?' on':'')+'" data-act="react" data-id="'+m.id+'" data-e="'+e+'" aria-pressed="'+(mine===e)+'" aria-label="'+esc(t('react_with',{e:e}))+' ('+counts[e]+')">'+e+(counts[e]>1?' '+counts[e]:'')+'</button>'; }).join('');
+  var open=S.reactPick===m.id;
+  return '<div class="reacts">'+chips+'<button type="button" class="radd" data-act="reactpick" data-id="'+m.id+'" aria-label="'+esc(t('react'))+'" aria-expanded="'+open+'">☺</button>'+
+    (open?'<span class="rpick">'+REACTS.map(function(e){ return '<button type="button" data-act="react" data-id="'+m.id+'" data-e="'+e+'" aria-label="'+esc(t('react_with',{e:e}))+'">'+e+'</button>'; }).join('')+'</span>':'')+'</div>';
+}
+function toggleReact(cid,mid,e){
+  var c=cache.chat[cid]; if(!c||typeof c!=='object') return;
+  var rs=c.reac[mid]=c.reac[mid]||[], mine=rs.filter(function(r){ return r.profile_id===S.user.id; })[0], q;
+  if(mine&&mine.emoji===e){ rs.splice(rs.indexOf(mine),1); q=sb.from('message_reactions').delete().eq('message_id',mid).eq('profile_id',S.user.id); }
+  else if(mine){ mine.emoji=e; q=sb.from('message_reactions').update({emoji:e}).eq('message_id',mid).eq('profile_id',S.user.id); }
+  else { rs.push({message_id:mid,profile_id:S.user.id,emoji:e}); q=sb.from('message_reactions').insert({message_id:mid,profile_id:S.user.id,emoji:e}); }
+  S.reactPick=null; c.sig=''; render(false);
+  data(q).then(function(){ return loadChat(cid,true); }).catch(function(err){ loadChat(cid,true).catch(function(){}); fail(err); });
 }
 function viewChat(cid){
   if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
   if(cache.chats===null) loadChats();
   var c=cache.chat[cid];
   if(!c){ loadChat(cid).catch(function(err){ if(cache.chat[cid]==='loading'){ cache.chat[cid]='error'; if(location.hash==='#chat-'+cid) render(false); } fail(err); }); c='loading'; }
-  clearInterval(CHATPOLL); CHATPOLL=setInterval(function(){ if(location.hash!=='#chat-'+cid){ clearInterval(CHATPOLL); return; } loadChat(cid,true).catch(function(){}); },5000);
+  clearInterval(CHATPOLL); CHATPOLL=setInterval(function(){ if(location.hash!=='#chat-'+cid){ clearInterval(CHATPOLL); return; } if(document.visibilityState!=='hidden') loadChat(cid,true).catch(function(){}); },RT?15000:5000);
   if(c==='loading') return '<a class="back" href="#chats">← '+t('chats')+'</a>'+loadingBox();
   if(c==='error') return '<a class="back" href="#chats">← '+t('chats')+'</a>'+errBox();
   var o=c.other||((cache.chats||[]).filter?(cache.chats||[]).filter(function(x){ return x.conversation_id===cid; })[0]:null);
-  var name=o?chatName(o):'Chat', grp=!!(o&&o.is_group);
-  var msgs=c.msgs.map(function(m){ var me=m.sender===S.user.id, who=grp&&!me&&m.profiles?'<b class="who">'+esc(m.profiles.display_name||('@'+m.profiles.handle))+'</b>':'';
-    return '<div class="msg'+(me?' me':'')+'">'+who+msgHTML(m.body)+'<span>'+esc(ago(m.created_at))+'</span></div>'; }).join('');
+  var name=o?chatName(o):'Chat', grp=!!(o&&o.is_group), own=grp&&!o.event_id;
+  var mem=c.mem||[], others=mem.filter(function(m){ return m.profile_id!==S.user.id; });
+  /* „Gesehen“ unter meiner letzten Nachricht, wenn sie die neueste ist */
+  var last=c.msgs[c.msgs.length-1], seenTxt='';
+  if(last&&last.sender===S.user.id&&others.length){
+    var seenBy=others.filter(function(m){ return new Date(m.last_read_at)>=new Date(last.created_at); }).length;
+    if(seenBy) seenTxt=grp?t('seen_n',{n:seenBy}):t('seen');
+  }
+  var msgs=c.msgs.map(function(m,i){ var me=m.sender===S.user.id, who=grp&&!me&&m.profiles?'<b class="who">'+esc(m.profiles.display_name||('@'+m.profiles.handle))+'</b>':'';
+    return '<div class="msg'+(me?' me':'')+'" data-mid="'+m.id+'">'+who+msgHTML(m.body)+'<span>'+esc(ago(m.created_at))+'</span>'+reactHTML(m,c.reac&&c.reac[m.id])+
+      (i===c.msgs.length-1&&seenTxt?'<em class="seen">'+seenTxt+'</em>':'')+'</div>'; }).join('');
+  /* Gemeinsamkeiten + Eisbrecher machen den Anfang leichter */
+  var common=(!grp&&o&&o.other_id)?commonEvents(o.other_id):[];
+  var commonBox=common.length?'<p class="common">'+t('common_t')+' '+common.slice(0,3).map(function(e){ return '<a class="link" href="#event-'+e.id+'">'+esc(e.title)+'</a>'; }).join(', ')+'</p>':'';
+  var ices=(common.length?[t('ice_ev',{e:common[0].title})]:[]).concat([t('ice_1'),t('ice_2'),t('ice_3'),t('ice_4')]).slice(0,4);
+  var iceBox=c.msgs.length<2?'<div class="ice"><p class="kicker">'+t('ice_t')+'</p><div class="chips">'+ices.map(function(x){ return '<button type="button" class="chip" data-act="ice" data-t="'+esc(x)+'">'+esc(x)+'</button>'; }).join('')+'</div></div>':'';
+  var memBox=grp&&mem.length?'<details class="more grpmem"><summary>'+t('grp_members')+' ('+mem.length+')</summary><div class="people">'+mem.map(function(m){ var p=m.profiles||{}; return p.handle?'<a class="person" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+(p.verified?VB:'')+'</strong><p>@'+esc(p.handle)+'</p></div></a>':''; }).join('')+'</div></details>':'';
   return '<a class="back" href="#chats">← '+t('chats')+'</a><h1 class="chath">'+(o&&o.other_handle?'<a href="#u-'+esc(o.other_handle)+'">'+esc(name)+'</a>':esc(name))+(o&&o.other_verified?VB:'')+'</h1>'+
-    '<p class="sub">'+t('chat_safety')+'</p><div class="msgs" id="msgs">'+(msgs||emptyBox('👋'))+'</div>'+
-    '<form class="sendbar" data-form="msg" data-id="'+cid+'"><label class="sr" for="msg-b">'+t('chat_ph')+'</label><input id="msg-b" name="body" maxlength="2000" autocomplete="off" placeholder="'+esc(t('chat_ph'))+'" required><button class="btn primary" type="submit">'+t('send')+'</button></form>'+
-    (grp?'<div class="sec"><div class="row">'+(o.event_id?'<a class="btn small" href="#event-'+o.event_id+'">'+t('open')+'</a>':'')+'<button type="button" class="btn small" data-act="leavegrp" data-id="'+cid+'">'+t('leave_group')+'</button></div></div>':'')+
+    (grp?'<p class="sub">'+t('members_n',{n:mem.length||o.members||1})+'</p>':'')+commonBox+memBox+
+    '<p class="sub">'+t('chat_safety')+'</p><div class="msgs" id="msgs">'+(msgs||emptyBox('👋'))+'</div>'+iceBox+
+    '<form class="sendbar" data-form="msg" data-id="'+cid+'"><label class="sr" for="msg-b">'+t('chat_ph')+'</label><input id="msg-b" name="body" maxlength="2000" autocomplete="off" placeholder="'+esc(t('chat_ph'))+'" value="'+esc((S.draft&&S.draft[cid])||'')+'" required><button class="btn primary" type="submit">'+t('send')+'</button></form>'+
+    (grp?'<div class="sec"><div class="row">'+(o.event_id?'<a class="btn small" href="#event-'+o.event_id+'">'+t('open')+'</a>':'')+
+      (own?'<a class="btn small" href="#addgrp-'+cid+'">+ '+t('grp_add')+'</a><button type="button" class="btn small" data-act="grprename" data-id="'+cid+'">'+t('grp_rename')+'</button>':'')+
+      '<button type="button" class="btn small" data-act="leavegrp" data-id="'+cid+'">'+t('leave_group')+'</button></div><p class="sub">'+t('safety_note')+'</p></div>':'')+
     (o&&!grp?'<div class="sec"><div class="row"><button type="button" class="btn small" data-act="blockq" data-id="'+esc(o.other_id)+'" data-name="'+esc(name)+'">'+t('block')+'</button></div>'+reportForm('profile',o.other_id)+'</div>':'');
 }
 function viewChats(){
   if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
-  return '<a class="back" href="#connect">← '+t('connect_title')+'</a><h1>'+t('chats')+'</h1><div class="sec">'+chatsHTML()+'</div>';
+  return '<a class="back" href="#connect">← '+t('connect_title')+'</a><h1>'+t('chats')+'</h1><div class="row"><a class="btn small primary" href="#newgroup">+ '+t('grp_new')+'</a></div><div class="sec">'+chatsHTML()+'</div>';
 }
+
+/* ---------- Raver suchen, Gruppen anlegen ---------- */
+/* Personenzeile mit Profil-Link und optional „Nachricht“-Knopf (Knopf nicht im Link, sonst ungültiges HTML) */
+function personRow(p,sub,dm){
+  return '<div class="person"><a class="pl" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+(p.verified?VB:'')+'</strong><p>'+(sub||'@'+esc(p.handle))+'</p></div></a>'+
+    (dm&&S.user&&p.id&&p.id!==S.user.id?'<button type="button" class="btn small" data-act="dm" data-id="'+esc(p.id)+'">'+t('msg_btn')+'</button>':'')+'</div>';
+}
+var PEOPLEQ={}, PQT=null;
+function cleanQ(q){ return String(q||'').trim().replace(/^@/,'').replace(/[%_,()*\\:."'`]/g,'').slice(0,40); }
+function searchPeople(q,cb){
+  var s=cleanQ(q); if(s.length<2){ cb(null); return; }
+  if(PEOPLEQ[s]){ cb(PEOPLEQ[s]); return; }
+  data(sb.from('profiles').select('id,handle,display_name,avatar_url,verified,city').or('handle.ilike.%'+s+'%,display_name.ilike.%'+s+'%').neq('id',S.user.id).order('verified',{ascending:false}).limit(20))
+    .then(function(r){ PEOPLEQ[s]=r; cb(r); }).catch(function(err){ if(window.console) console.error(err); cb('error'); });
+}
+function peopleResHTML(list,mode){
+  if(list===null) return '<p class="sub" style="font-size:13px">'+t('rv_min')+'</p>';
+  if(list==='error') return errBox();
+  if(!list.length) return emptyBox(t('rv_none'));
+  return '<div class="people">'+list.map(function(p){
+    if(mode==='pick'){ var on=S.pick&&S.pick.ids.indexOf(p.id)>=0;
+      return '<button type="button" class="person pickp'+(on?' on':'')+'" data-act="pick" data-id="'+esc(p.id)+'" data-n="'+esc(p.display_name||p.handle)+'" aria-pressed="'+on+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+(p.verified?VB:'')+'</strong><p>@'+esc(p.handle)+'</p></div><span class="tick" aria-hidden="true">'+(on?'✓':'+')+'</span></button>'; }
+    return personRow(p,'@'+esc(p.handle)+(p.city?' · '+esc(p.city):''),true); }).join('')+'</div>';
+}
+function runPeopleSearch(inp){
+  var mode=inp.getAttribute('data-mode'), out=document.getElementById(inp.getAttribute('aria-controls')); if(!out) return;
+  S[mode==='pick'?'pkQ':'rvQ']=inp.value;
+  clearTimeout(PQT); PQT=setTimeout(function(){ searchPeople(inp.value,function(r){ if(document.getElementById(out.id)) out.innerHTML=peopleResHTML(r,mode); }); },250);
+}
+function peopleSearchBox(id,mode,val){
+  var s=cleanQ(val), res=s.length<2?null:(PEOPLEQ[s]||null);
+  if(s.length>=2&&!PEOPLEQ[s]) setTimeout(function(){ var i=document.getElementById(id); if(i) runPeopleSearch(i); },0);
+  return '<div class="field"><label for="'+id+'">'+t('rv_t')+'</label><input id="'+id+'" type="search" data-mode="'+mode+'" aria-controls="'+id+'-res" autocomplete="off" placeholder="'+esc(t('rv_ph'))+'" value="'+esc(val||'')+'"></div>'+
+    '<div id="'+id+'-res" aria-live="polite">'+(s.length<2?'':(res?peopleResHTML(res,mode):loadingBox()))+'</div>';
+}
+/* Auswahl für Gruppe: Suche + Leute, denen ich folge */
+function pickerHTML(){
+  S.pick=S.pick||{ids:[],names:{}};
+  var sel=S.pick.ids.length?'<div class="chips" aria-label="'+esc(t('grp_sel'))+'">'+S.pick.ids.map(function(id){ var n=S.pick.names[id]||'?'; return '<button type="button" class="chip on" data-act="pick" data-id="'+esc(id)+'" data-n="'+esc(n)+'" aria-label="'+esc(t('remove_x',{n:n}))+'">'+esc(n)+' ✕</button>'; }).join('')+'</div>':'';
+  var fol=(S.follow||[]).filter(function(p){ return p.id&&p.handle; });
+  return '<div class="sec"><h2>'+t('grp_pick')+'</h2>'+sel+peopleSearchBox('pk-q','pick',S.pkQ||'')+
+    (fol.length?'<p class="kicker" style="margin-top:16px">'+t('grp_fol')+'</p>'+peopleResHTML(fol,'pick'):'')+'</div>';
+}
+function viewNewGroup(){
+  if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
+  return '<a class="back" href="#chats">← '+t('chats')+'</a><h1>'+t('grp_new')+'</h1>'+
+    '<div class="field"><label for="grp-name">'+t('grp_name')+'</label><input id="grp-name" type="text" maxlength="60" value="'+esc(S.grpName||'')+'"></div>'+
+    pickerHTML()+'<div id="grp-err" class="sub" style="color:var(--accent)" role="alert"></div>'+
+    '<div class="row"><button type="button" class="btn primary" data-act="grpcreate">'+t('grp_create')+(S.pick&&S.pick.ids.length?' ('+(S.pick.ids.length+1)+')':'')+'</button></div>';
+}
+function viewAddGroup(cid){
+  if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
+  return '<a class="back" href="#chat-'+cid+'">← '+t('back')+'</a><h1>'+t('grp_add')+'</h1>'+pickerHTML()+
+    '<div class="row"><button type="button" class="btn primary" data-act="grpadd" data-id="'+cid+'"'+(S.pick&&S.pick.ids.length?'':' disabled')+'>'+t('grp_add')+(S.pick&&S.pick.ids.length?' ('+S.pick.ids.length+')':'')+'</button></div>';
+}
+function rpcErr(err){ var m=(err&&err.message)||''; toast(/rate_limited/.test(m)?t('rate_limited'):/dm_closed/.test(m)?t('dm_closed'):t('err_generic')); if(window.console) console.error(err); }
 
 function viewSendEv(id){
   if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
@@ -1545,6 +1698,8 @@ function route(){
     case 'following': return {tab:'me',html:viewFollowList(arg,false)};
     case 'connect': return {tab:'connect',html:viewConnect()};
     case 'chats': return {tab:'connect',html:viewChats()};
+    case 'newgroup': return {tab:'connect',html:viewNewGroup()};
+    case 'addgrp': return {tab:'connect',html:viewAddGroup(+arg)};
     case 'chat': return {tab:'connect',html:viewChat(+arg)};
     case 'sendev': return {tab:'connect',html:viewSendEv(+arg)};
     case 'me': return {tab:'me',html:viewMe()};
@@ -1567,6 +1722,7 @@ function render(scroll){
   var langGrp=document.querySelector('.lang'); if(langGrp) langGrp.setAttribute('aria-label',t('lang_aria'));
   var langBtns=document.querySelectorAll('.lang button');
   for(var i=0;i<langBtns.length;i++) langBtns[i].setAttribute('aria-pressed',langBtns[i].getAttribute('data-id')===S.lang?'true':'false');
+  var ae=document.activeElement, aid=ae&&ae.id, asel=null; try{ asel=ae&&ae.selectionStart; }catch(e){}
   var view=document.getElementById('view');
   if(S.loadErr){ view.innerHTML='<div class="empty">'+t('load_err')+'<div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn primary" data-act="reload">'+t('retry')+'</button></div></div>'; return; }
   if(!S.ready){ view.innerHTML=loadingBox(); return; }
@@ -1577,6 +1733,9 @@ function render(scroll){
     return '<a href="#'+k+'"'+(r.tab===k?' aria-current="page"':'')+'>'+ICONS[k]+'<span>'+t('nav_'+k)+'</span></a>'; }).join('');
   view.innerHTML=r.html+'<footer>'+t('footer')+'</footer>';
   updateBell();
+  updateTabDot();
+  /* Fokus in Such-/Chatfeldern über Neuzeichnen behalten */
+  if(aid&&/^(msg-b|pk-q|rv-q|grp-name)$/.test(aid)){ var ne=document.getElementById(aid); if(ne){ ne.focus(); try{ if(asel!=null) ne.setSelectionRange(asel,asel); }catch(e){} } }
   if(r.map) mountMap();
   if(scroll) window.scrollTo(0,0);
   jumpRate();
@@ -1598,6 +1757,14 @@ document.addEventListener('click',function(ev){
   var act=el.getAttribute('data-act'), id=el.getAttribute('data-id');
   if(act==='alarm'){ toggleAlarm(+id); return; }
   if(act==='vpick'){ vpickSet(id); return; }
+  if(act==='react'){ if(chatCid()) toggleReact(chatCid(),+id,el.getAttribute('data-e')); return; }
+  if(act==='reactpick'){ S.reactPick=S.reactPick===+id?null:+id; render(false); var pb=document.querySelector('.rpick button'); if(pb) pb.focus(); return; }
+  if(act==='ice'){ var mi=document.getElementById('msg-b'); if(mi){ mi.value=el.getAttribute('data-t'); mi.focus(); if(chatCid()){ S.draft=S.draft||{}; S.draft[chatCid()]=mi.value; } } return; }
+  if(act==='pick'){ S.pick=S.pick||{ids:[],names:{}}; var pi=S.pick.ids.indexOf(id); if(pi>=0) S.pick.ids.splice(pi,1); else if(S.pick.ids.length<31){ S.pick.ids.push(id); S.pick.names[id]=el.getAttribute('data-n'); } render(false); return; }
+  if(act==='grpcreate'){ var gn=(S.grpName||'').trim(), ge=document.getElementById('grp-err'); if(!gn||!S.pick||!S.pick.ids.length){ if(ge) ge.textContent=t('grp_need'); return; }
+    el.disabled=true; sb.rpc('create_group',{p_title:gn.slice(0,60),p_members:S.pick.ids}).then(function(r){ el.disabled=false; if(r.error) throw r.error; S.pick=null; S.pkQ=''; S.grpName=''; cache.chats=null; location.hash='#chat-'+r.data; }).catch(function(err){ el.disabled=false; rpcErr(err); }); return; }
+  if(act==='grpadd'){ if(!S.pick||!S.pick.ids.length) return; el.disabled=true; sb.rpc('add_to_group',{p_conv:+id,p_members:S.pick.ids}).then(function(r){ el.disabled=false; if(r.error) throw r.error; toast(t('grp_added',{n:+r.data||0})); S.pick=null; S.pkQ=''; delete cache.chat[+id]; cache.chats=null; location.hash='#chat-'+id; }).catch(function(err){ el.disabled=false; rpcErr(err); }); return; }
+  if(act==='grprename'){ var nn=window.prompt(t('grp_rename_q')); if(!nn||!nn.trim()) return; sb.rpc('rename_group',{p_conv:+id,p_title:nn.trim().slice(0,60)}).then(function(r){ if(r.error) throw r.error; cache.chats=null; loadChats(); }).catch(rpcErr); return; }
   if(act==='retry'){ /* nur Fehlgeschlagenes zurücksetzen, die View lädt es dann neu */
     ['artists','connect','subs'].forEach(function(k){ if(cache[k]==='error') cache[k]=null; });
     ['profile','crew','rides','chat'].forEach(function(k){ for(var x in cache[k]){ if(cache[k][x]==='error') delete cache[k][x]; } });
@@ -1668,7 +1835,7 @@ document.addEventListener('click',function(ev){
   else if(act==='dm'){
     if(needLogin()) return;
     sb.rpc('start_chat',{other:id}).then(function(r){ if(r.error) throw r.error; cache.chats=null; location.hash='#chat-'+r.data; })
-      .catch(function(err){ toast(/rate_limited/.test(err&&err.message||'')?t('rate_limited'):t('err_generic')); });
+      .catch(rpcErr);
   }
   else if(act==='ridedel'){ var rev=+el.getAttribute('data-ev');
     data(sb.from('rides').delete().eq('id',+id)).then(function(){ delete cache.rides[rev]; render(false); }).catch(fail);
@@ -1707,11 +1874,21 @@ document.addEventListener('change',function(ev){
   if(ev.target.id==='av-file'&&ev.target.files&&ev.target.files[0]){ uploadAvatar(ev.target.files[0]); ev.target.value=''; }
 });
 document.addEventListener('input',function(ev){
+  if(ev.target.id==='msg-b'&&chatCid()){ S.draft=S.draft||{}; S.draft[chatCid()]=ev.target.value; }
+  if(ev.target.id==='grp-name') S.grpName=ev.target.value;
+  if(ev.target.id==='pk-q'||ev.target.id==='rv-q') runPeopleSearch(ev.target);
   if(ev.target.id==='n-venue-q'){ document.getElementById('n-venue').value=''; vpickRender(ev.target); }
   if(ev.target.id==='f-q'){ S.q=ev.target.value; var l=document.getElementById('evlist'); if(l) l.innerHTML=eventsListHTML(); }
   if(ev.target.id==='org-q'){ S.orgQ=ev.target.value; var tmp=document.createElement('div'); tmp.innerHTML=viewOrgs(); var nl=tmp.querySelector('.orglist'), ol=document.querySelector('.orglist'); if(nl&&ol) ol.innerHTML=nl.innerHTML; }
 });
+/* Doppelklick/-tipp auf eine Nachricht = ❤️ (wie bei Instagram) */
+document.addEventListener('dblclick',function(ev){
+  var m=ev.target.closest&&ev.target.closest('.msg[data-mid]'); if(!m||ev.target.closest('a,button')||!chatCid()) return;
+  var c=cache.chat[chatCid()], mid=+m.getAttribute('data-mid'), mine=c&&c.reac&&(c.reac[mid]||[]).filter(function(r){ return r.profile_id===S.user.id; })[0];
+  if(!mine||mine.emoji!=='❤️') toggleReact(chatCid(),mid,'❤️');
+});
 document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape'&&S.reactPick){ S.reactPick=null; render(false); return; }
   if(ev.target.id!=='n-venue-q') return;
   var list=document.getElementById('n-venue-list'); if(!list) return;
   if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ ev.preventDefault(); if(list.hidden) vpickRender(ev.target); vpickMove(ev.target,ev.key==='ArrowDown'?1:-1); }
@@ -1828,7 +2005,7 @@ document.addEventListener('submit',function(ev){
   } else if(kind==='msg'){
     var mb=String(fd.get('body')||'').trim(), mcid=+f.getAttribute('data-id');
     if(!mb) return;
-    var inp=f.querySelector('input'); if(inp) inp.value='';
+    var inp=f.querySelector('input'); if(inp) inp.value=''; if(S.draft) delete S.draft[mcid];
     data(sb.from('messages').insert({conversation_id:mcid,sender:S.user.id,body:mb.slice(0,2000)})).then(function(){ return loadChat(mcid,true); })
       .then(function(){ var i2=document.getElementById('msg-b'); if(i2) i2.focus(); })
       .catch(function(err){ if(inp) inp.value=mb; toast(/rate_limited/.test(err&&err.message||'')?t('rate_limited'):t('err_generic')); });
@@ -1862,7 +2039,11 @@ document.addEventListener('submit',function(ev){
 try{ var savedLang=localStorage.getItem('rs-lang'); if(savedLang==='de'||savedLang==='en') S.lang=savedLang; }catch(e){}
 try{ S.lastSeen=localStorage.getItem('rs-seen'); localStorage.setItem('rs-seen',new Date().toISOString()); }catch(e){}
 setInterval(function(){ var els=document.querySelectorAll('[data-cd]'); for(var i=0;i<els.length;i++){ var ce=evt(+els[i].getAttribute('data-cd')); if(ce) els[i].textContent=cdText(ce); } },30000);
-window.addEventListener('hashchange',function(){ if(location.hash==='#chats'||location.hash==='#connect') cache.chats=null; render(true); });
+window.addEventListener('hashchange',function(ev){
+  var oldH=ev&&ev.oldURL?ev.oldURL.split('#')[1]||'':'', nh=location.hash.slice(1);
+  if(/^(newgroup|addgrp-)/.test(nh)&&oldH!==nh){ S.pick=null; S.pkQ=''; if(nh==='newgroup') S.grpName=''; }
+  S.reactPick=null;
+  if(location.hash==='#chats'||location.hash==='#connect') cache.chats=null; render(true); });
 
 render(false);
 var first=true;
@@ -1874,8 +2055,9 @@ sb.auth.onAuthStateChange(function(evName,session){
   if(uid===prev&&!first) return;
   first=false;
   resetCaches();
+  rtStop(); COMMON={}; PEOPLEQ={}; S.draft={};
   /* supabase-js: do not call the client synchronously inside this callback */
-  setTimeout(function(){ loadMine().then(function(){ if(S.user&&location.hash==='#login'){ var a=after(); try{ sessionStorage.removeItem('rs-after'); }catch(e){} location.hash=a&&a!=='#login'?a:'#me'; } else render(false); }); },0);
+  setTimeout(function(){ loadMine().then(function(){ if(S.user) rtStart(); if(S.user&&location.hash==='#login'){ var a=after(); try{ sessionStorage.removeItem('rs-after'); }catch(e){} location.hash=a&&a!=='#login'?a:'#me'; } else render(false); }); },0);
 });
 loadBase().then(function(){ render(false); });
 })();
