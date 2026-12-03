@@ -521,7 +521,6 @@ function swapUrl(e){
   var v=venue(e.v); return 'https://www.ticketswap.com/search?query='+encodeURIComponent(v?v.name:e.title);
 }
 function scamHTML(){ return '<div class="warn" role="note"><b>⚠ '+t('scam_t')+'</b><ul><li>'+t('scam_1')+'</li><li>'+t('scam_2')+'</li><li>'+t('scam_3')+'</li><li>'+t('scam_4')+'</li></ul></div>'; }
-function eur(x){ return x==null?'':Number(x).toLocaleString(locale(),{style:'currency',currency:'EUR'}); }
 function ticketsHTML(e){
   var st=e.tstatus||'unknown', off=e.ticket||e.src;
   if(st==='unknown'&&e.ticket) st='shop'; /* Shop-Link da, Status unbekannt */

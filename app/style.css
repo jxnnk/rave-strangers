@@ -5,9 +5,9 @@
 @font-face{font-family:'Space Grotesk';src:url(fonts/SpaceGrotesk-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
 @font-face{font-family:'Space Grotesk';src:url(fonts/SpaceGrotesk-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
 /* RAVE//STRANGERS — design system "NACHTSCHICHT"
-   Ink-black canvas, bone-white type, one signal red. Square edges and hairlines like a timetable,
-   monospace for all data (dates, times, labels), a wide industrial display face for headlines,
-   grain over everything. Red is a signal, never decoration: live, primary action, selection on the map. */
+   Dark canvas, bone-white type, one signal red. Square edges and hairlines like a timetable,
+   Anton for headlines and navigation, Space Grotesk for everything else (see DESIGN.md).
+   Red is a signal, never decoration: live, primary action, selection on the map. */
 
 :root{
   --bg:#111113;
@@ -29,7 +29,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 html{overflow-x:clip}
-body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45;padding-bottom:84px;-webkit-font-smoothing:antialiased;counter-reset:sec}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45;padding-bottom:84px;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -71,7 +71,6 @@ h3{font-family:var(--body);font-weight:700;font-size:18px;line-height:1.2;letter
 .sub{color:var(--muted);margin:10px 0 0;max-width:62ch}
 .sec{margin-top:36px}
 .sec>h2{margin-bottom:14px;display:flex;align-items:baseline;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
-.sec>h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:0}
 
 /* ---------- Forms ---------- */
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:22px}
@@ -97,7 +96,6 @@ input[type=checkbox]{accent-color:var(--accent)}
 .chipcheck span{display:inline-block;border:1px solid var(--line-2);color:var(--muted);padding:7px 12px;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:0}
 .chipcheck input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .tag{display:inline-block;color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0}
-.tag::before{content:"[ "}.tag::after{content:" ]"}
 .tag.hot{color:var(--accent)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid var(--line-2);border-radius:0;background:transparent;font-family:var(--mono);font-size:13.5px;font-weight:600;letter-spacing:0;cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease),border-color .15s}
@@ -382,8 +380,6 @@ h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .swrow .grow{flex:1;min-width:0}
 
 /* Mix A+C: no section numbers, no [brackets], poster type for headings and nav */
-.sec>h2::before{content:none}
-.tag::before,.tag::after{content:none}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 h1{line-height:.92}
 nav.tabs a{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:15px}
