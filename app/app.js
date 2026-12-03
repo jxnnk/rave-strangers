@@ -252,6 +252,8 @@ function cdHTML(e){ var x=e.time?cdText(e):''; return x?'<span class="cd" data-c
 function tixTag(e){ return e.tstatus==='sold_out'?' <span class="tag hot">'+t('tix_sold_out')+'</span>':(e.tstatus==='few'?' <span class="tag hot">'+t('tix_few')+'</span>':''); }
 function emptyBox(txt){ return '<div class="empty" style="margin-top:0">'+txt+'</div>'; }
 function loadingBox(){ return '<p class="sub" aria-busy="true">'+t('loading')+'</p>'; }
+/* Laden fehlgeschlagen: Hinweis + Knopf, der nur die fehlgeschlagenen Teile neu lädt */
+function errBox(){ return '<div class="empty" role="alert">'+t('load_err')+'<div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn small" data-act="retry">'+t('retry')+'</button></div></div>'; }
 
 /* ---------- Data loading ---------- */
 function mapEvent(r){
@@ -786,9 +788,9 @@ function viewArtists(){
   if(cache.artists===null){
     cache.artists='loading';
     data(sb.from('profiles').select('handle,display_name,avatar_url,city,verified').eq('role','artist').eq('verified',true).order('display_name',{ascending:true}))
-      .then(function(r){ cache.artists=r; if(location.hash==='#artists') render(false); }).catch(function(err){ cache.artists=[]; fail(err); });
+      .then(function(r){ cache.artists=r; if(location.hash==='#artists') render(false); }).catch(function(err){ cache.artists='error'; if(location.hash==='#artists') render(false); fail(err); });
   }
-  var body=cache.artists==='loading'?loadingBox():(cache.artists.length?'<div class="grid">'+cache.artists.map(function(a){ return '<a class="acard" href="#u-'+esc(a.handle)+'">'+av(a,52)+'<div><strong>'+esc(a.display_name)+VB+'</strong><p>'+esc(a.city||'')+'</p></div></a>'; }).join('')+'</div>':'<div class="empty">'+t('no_artists')+'</div>');
+  var body=cache.artists==='loading'?loadingBox():cache.artists==='error'?errBox():(cache.artists.length?'<div class="grid">'+cache.artists.map(function(a){ return '<a class="acard" href="#u-'+esc(a.handle)+'">'+av(a,52)+'<div><strong>'+esc(a.display_name)+VB+'</strong><p>'+esc(a.city||'')+'</p></div></a>'; }).join('')+'</div>':'<div class="empty">'+t('no_artists')+'</div>');
   return '<h1>'+t('artists_title')+'</h1><p class="sub">'+t('artists_sub')+'</p>'+body;
 }
 function viewProfile(handle){
@@ -800,11 +802,12 @@ function viewProfile(handle){
       if(!S.user){ p.goes=[]; return p; }
       return data(sb.from('attendance').select('event_id').eq('profile_id',p.id)).then(function(a){ p.goes=a.map(function(x){ return x.event_id; }); return p; });
     }).then(function(p){ if(p) cache.profile[key]=p; if(location.hash.toLowerCase()==='#u-'+key) render(false); })
-      .catch(function(err){ cache.profile[key]=null; fail(err); });
+      .catch(function(err){ cache.profile[key]='error'; if(location.hash.toLowerCase()==='#u-'+key) render(false); fail(err); });
   }
   var p=cache.profile[key];
   var back='<a class="back" href="javascript:history.back()">← '+t('back')+'</a>';
   if(p==='loading') return back+loadingBox();
+  if(p==='error') return back+errBox();
   if(!p) return back+'<div class="empty">'+t('profile_nf')+'</div>';
   var mine=S.user&&S.user.id===p.id, fo=!!followsP(p.id);
   var evs=(p.goes||[]).map(evt).filter(Boolean).sort(function(a,b){ return a.off-b.off; });
@@ -854,10 +857,10 @@ function viewConnect(){
       rows.forEach(function(r){ if(!r.profiles||r.profile_id===S.user.id) return; var k=r.profile_id; (by[k]=by[k]||{p:r.profiles,ev:[]}).ev.push(r.event_id); });
       cache.connect=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return b.ev.length-a.ev.length; });
       if(location.hash==='#connect') render(false);
-    }).catch(function(err){ cache.connect=[]; fail(err); });
+    }).catch(function(err){ cache.connect='error'; if(location.hash==='#connect') render(false); fail(err); });
   }
   var c=cache.connect;
-  var body=c==='loading'?loadingBox():(c.length?'<div class="people">'+c.map(function(x){
+  var body=c==='loading'?loadingBox():c==='error'?errBox():(c.length?'<div class="people">'+c.map(function(x){
     var names=x.ev.map(evt).filter(Boolean).map(function(e){ return e.title; }).join(', ');
     return '<a class="person" href="#u-'+esc(x.p.handle)+'">'+av(x.p)+'<div class="grow"><strong>'+esc(x.p.display_name)+(x.p.verified?VB:'')+'</strong><p>'+(x.p.city?esc(x.p.city)+' · ':'')+t('goes_to')+' '+esc(names)+'</p></div></a>'; }).join('')+'</div>':'<div class="empty">'+t('connect_none')+'</div>');
   var chatsBox='<div class="sec"><h2>'+t('chats')+'</h2>'+chatsHTML()+'</div>';
@@ -877,7 +880,7 @@ function loadCrew(id){
   cache.crew[id]='loading';
   data(sb.from('crew_posts').select('id,author,body,created_at,profiles(handle,display_name,avatar_url,city,verified)').eq('event_id',id).order('created_at',{ascending:false}).limit(60))
     .then(function(r){ cache.crew[id]=r||[]; if(location.hash==='#event-'+id) render(false); })
-    .catch(function(err){ cache.crew[id]=[]; fail(err); });
+    .catch(function(err){ cache.crew[id]='error'; if(location.hash==='#event-'+id) render(false); fail(err); });
 }
 function crewHTML(e){
   var head='<div class="sec crew"><h2>'+t('crew_find')+'</h2><p class="sub">'+t('crew_find_sub')+'</p>'+
@@ -886,6 +889,7 @@ function crewHTML(e){
   var list=cache.crew[e.id];
   if(list===undefined){ loadCrew(e.id); list='loading'; }
   if(list==='loading') return head+loadingBox()+'</div>';
+  if(list==='error') return head+errBox()+'</div>';
   var mine=list.filter(function(x){ return x.author===S.user.id; })[0];
   var form=mine?'':'<form class="form" data-form="crew" data-id="'+e.id+'" style="margin:10px 0 14px"><label class="sr" for="crew-b">'+t('crew_find')+'</label><textarea id="crew-b" name="body" maxlength="280" minlength="2" required placeholder="'+esc(t('crew_ph'))+'"></textarea><div><button class="btn primary" type="submit">'+t('crew_post')+'</button></div></form>';
   var items=list.length?'<div class="people">'+list.map(function(x){
@@ -902,7 +906,7 @@ function loadRides(id){
   cache.rides[id]='loading';
   data(sb.from('rides').select('id,driver,from_city,departs_at,seats,note,profiles(handle,display_name,avatar_url,verified)').eq('event_id',id).order('departs_at',{ascending:true}).limit(50))
     .then(function(r){ cache.rides[id]=r||[]; if(location.hash==='#event-'+id) render(false); })
-    .catch(function(err){ cache.rides[id]=[]; fail(err); });
+    .catch(function(err){ cache.rides[id]='error'; if(location.hash==='#event-'+id) render(false); fail(err); });
 }
 function ridesHTML(e){
   var v=venue(e.v);
@@ -911,6 +915,7 @@ function ridesHTML(e){
   var list=cache.rides[e.id];
   if(list===undefined){ loadRides(e.id); list='loading'; }
   if(list==='loading') return head+loadingBox()+'</div>';
+  if(list==='error') return head+errBox()+'</div>';
   var mine=list.filter(function(x){ return x.driver===S.user.id; })[0];
   var d=dayOf(e.off), dd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   var form=mine?'':'<details class="more"><summary>'+t('ride_open')+'</summary><form class="form" data-form="ride" data-id="'+e.id+'" style="margin-top:8px">'+
@@ -960,7 +965,7 @@ var CHATPOLL=null;
 function loadChat(cid,quiet){
   if(!quiet) cache.chat[cid]=cache.chat[cid]||'loading';
   return data(sb.from('messages').select('id,sender,body,created_at,profiles(display_name,avatar_url,handle)').eq('conversation_id',cid).order('created_at',{ascending:true}).limit(300)).then(function(msgs){
-    var prev=cache.chat[cid], changed=!prev||prev==='loading'||prev.msgs.length!==msgs.length;
+    var prev=cache.chat[cid], changed=!prev||typeof prev!=='object'||prev.msgs.length!==msgs.length;
     var other=(cache.chats||[]).filter&&(cache.chats||[]).filter(function(x){ return x.conversation_id===cid; })[0];
     cache.chat[cid]={msgs:msgs,other:other||(prev&&prev.other)||null};
     sb.from('conversation_members').update({last_read_at:new Date().toISOString()}).eq('conversation_id',cid).eq('profile_id',S.user.id).then(function(){},function(){});
@@ -971,9 +976,10 @@ function viewChat(cid){
   if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
   if(cache.chats===null) loadChats();
   var c=cache.chat[cid];
-  if(!c){ loadChat(cid).catch(fail); c='loading'; }
+  if(!c){ loadChat(cid).catch(function(err){ if(cache.chat[cid]==='loading'){ cache.chat[cid]='error'; if(location.hash==='#chat-'+cid) render(false); } fail(err); }); c='loading'; }
   clearInterval(CHATPOLL); CHATPOLL=setInterval(function(){ if(location.hash!=='#chat-'+cid){ clearInterval(CHATPOLL); return; } loadChat(cid,true).catch(function(){}); },5000);
   if(c==='loading') return '<a class="back" href="#chats">← '+t('chats')+'</a>'+loadingBox();
+  if(c==='error') return '<a class="back" href="#chats">← '+t('chats')+'</a>'+errBox();
   var o=c.other||((cache.chats||[]).filter?(cache.chats||[]).filter(function(x){ return x.conversation_id===cid; })[0]:null);
   var name=o?chatName(o):'Chat', grp=!!(o&&o.is_group);
   var msgs=c.msgs.map(function(m){ var me=m.sender===S.user.id, who=grp&&!me&&m.profiles?'<b class="who">'+esc(m.profiles.display_name||('@'+m.profiles.handle))+'</b>':'';
@@ -1057,9 +1063,9 @@ function viewMe(){
   if(cache.subs===null){
     cache.subs='loading';
     data(sb.from('events').select('id,title,starts_at,status').eq('created_by',S.user.id).order('created_at',{ascending:false}).limit(20))
-      .then(function(r){ cache.subs=r; if(location.hash==='#me') render(false); }).catch(function(err){ cache.subs=[]; fail(err); });
+      .then(function(r){ cache.subs=r; if(location.hash==='#me') render(false); }).catch(function(err){ cache.subs='error'; if(location.hash==='#me') render(false); fail(err); });
   }
-  var subs=cache.subs==='loading'?loadingBox():(cache.subs.length?'<div class="people">'+cache.subs.map(function(s){ var p=berlinParts(new Date(s.starts_at));
+  var subs=cache.subs==='loading'?loadingBox():cache.subs==='error'?errBox():(cache.subs.length?'<div class="people">'+cache.subs.map(function(s){ var p=berlinParts(new Date(s.starts_at));
     return '<div class="person"><div class="grow"><strong>'+esc(s.title)+'</strong><p>'+esc(p.date)+'</p></div><span class="tag'+(s.status==='pending'?' hot':'')+'">'+(s.status==='pending'?t('pending'):esc(s.status))+'</span></div>'; }).join('')+'</div>':emptyBox(t('none_yet')));
   return '<div class="row" style="justify-content:space-between"><h1>'+t('me_title')+'</h1><div class="row"><a class="btn small" href="#settings">⚙ '+t('settings')+'</a></div></div>'+
     '<div class="hero" style="margin-top:16px"><a href="#settings" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,72)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+'<div><h2 style="font-size:30px">'+esc(m.display_name)+(m.verified?VB:'')+'</h2><p class="sub" style="margin:2px 0 0"><a class="link" href="#u-'+esc(m.handle)+'">@'+esc(m.handle)+'</a>'+(m.city?' · '+esc(m.city):'')+'</p></div></div>'+
@@ -1590,6 +1596,10 @@ document.addEventListener('click',function(ev){
   var act=el.getAttribute('data-act'), id=el.getAttribute('data-id');
   if(act==='alarm'){ toggleAlarm(+id); return; }
   if(act==='vpick'){ vpickSet(id); return; }
+  if(act==='retry'){ /* nur Fehlgeschlagenes zurücksetzen, die View lädt es dann neu */
+    ['artists','connect','subs'].forEach(function(k){ if(cache[k]==='error') cache[k]=null; });
+    ['profile','crew','rides','chat'].forEach(function(k){ for(var x in cache[k]){ if(cache[k][x]==='error') delete cache[k][x]; } });
+    render(false); return; }
   if(act==='orgfollow'){ if(needLogin()) return; var oid=+id, on2=has(S.orgFollow,oid); buzz();
     if(on2) S.orgFollow.splice(S.orgFollow.indexOf(oid),1); else { S.orgFollow.push(oid); toast(t('org_follow_toast')); } render(false);
     data(on2?sb.from('organizer_follows').delete().eq('profile_id',S.user.id).eq('organizer_id',oid):sb.from('organizer_follows').insert({profile_id:S.user.id,organizer_id:oid})).catch(fail); return; }
