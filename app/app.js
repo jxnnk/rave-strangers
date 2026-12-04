@@ -61,7 +61,7 @@ var T={
     approx:'Position ungefähr',zoom_in:'Vergrößern',zoom_out:'Verkleinern',zoom_reset:'Ganz Deutschland',loc_me:'Mein Standort',leg_ev:'Mit Events',leg_none:'Ohne Events',zero:'keine Events',
     artists_title:'Artists',artists_sub:'DJs und Live-Acts mit verifiziertem Profil. Das rote Häkchen bedeutet: Identität geprüft.',
     no_artists:'Noch keine verifizierten Artists. Du legst auf? Beantrage die Verifizierung in deinem Profil.',verified:'Verifizierter Artist',
-    connect_title:'Connect',connect_sub:'Finde Raver, folge ihnen und schreib ihnen.',conn_ev_t:'Gehen zu deinen Events',conn_fol_t:'Du folgst',conn_fol_none:'Du folgst noch niemandem. Such oben nach Leuten oder folge Leuten von deinen Events.',conn_all:'Alle ansehen',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
+    connect_title:'Connect',connect_sub:'Finde Raver, folge ihnen und schreib ihnen.',conn_ev_t:'Gehen zu deinen Events',conn_fol_t:'Du folgst',conn_fol_none:'Du folgst noch niemandem. Such oben nach Leuten oder folge Leuten von deinen Events.',conn_all:'Alle ansehen',conn_next_t:'Deine nächsten Events',conn_n:'{n} Leute gehen auch hin. Sag Hallo!',conn_n1:'{n} geht auch hin. Sag Hallo!',conn_n0:'Noch niemand sonst. Starte die Event-Gruppe und lad Leute ein!',conn_grp:'Event-Gruppe',conn_noev:'Markier Events mit „Ich gehe hin“. Dann siehst du hier, wer noch hingeht, und kannst direkt Hallo sagen.',conn_toev:'Events entdecken',msg_hi:'👋 Hey sagen',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
     connect_none:'Noch niemand sonst bei deinen Events. Markier mehr Events oder lad Freunde ein.',goes_to:'geht zu',
     chat_soon:'Mitfahrgelegenheiten findest du direkt beim jeweiligen Event.',
     login_t:'Anmelden',signup_t:'Registrieren',email:'E-Mail',password:'Passwort',pw_hint:'Mindestens 8 Zeichen',display_name:'Anzeigename',
@@ -128,7 +128,7 @@ var T={
     approx:'Approximate position',zoom_in:'Zoom in',zoom_out:'Zoom out',zoom_reset:'All of Germany',loc_me:'My location',leg_ev:'With events',leg_none:'No events',zero:'no events',
     artists_title:'Artists',artists_sub:'DJs and live acts with a verified profile. The red tick means identity checked.',
     no_artists:'No verified artists yet. You play? Request verification in your profile.',verified:'Verified artist',
-    connect_title:'Connect',connect_sub:'Find ravers, follow them and message them.',conn_ev_t:'Going to your events',conn_fol_t:'You follow',conn_fol_none:'You are not following anyone yet. Search above or follow people from your events.',conn_all:'See all',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
+    connect_title:'Connect',connect_sub:'Find ravers, follow them and message them.',conn_ev_t:'Going to your events',conn_fol_t:'You follow',conn_fol_none:'You are not following anyone yet. Search above or follow people from your events.',conn_all:'See all',conn_next_t:'Your next events',conn_n:'{n} others are going. Say hi!',conn_n1:'{n} is going too. Say hi!',conn_n0:'Nobody else yet. Start the event group and invite people!',conn_grp:'Event group',conn_noev:'Mark events with “I am going”. Then you will see who else is going and can say hi right away.',conn_toev:'Discover events',msg_hi:'👋 Say hi',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
     connect_none:'Nobody else at your events yet. Mark more events or invite friends.',goes_to:'going to',
     chat_soon:'Ride shares are listed on each event.',
     login_t:'Log in',signup_t:'Sign up',email:'Email',password:'Password',pw_hint:'At least 8 characters',display_name:'Display name',
@@ -860,15 +860,31 @@ function viewConnect(){
   }
   var c=cache.connect;
   var body=c==='loading'?loadingBox():c==='error'?errBox():(c.length?'<div class="people">'+c.map(function(x){
-    var names=x.ev.map(evt).filter(Boolean).map(function(e){ return e.title; }).join(', ');
-    return personRow(Object.assign({id:x.id},x.p),(x.p.city?esc(x.p.city)+' · ':'')+t('goes_to')+' '+esc(names)+' · '+t('conn_say'),true); }).join('')+'</div>':'<div class="empty">'+t('connect_none')+'</div>');
+    var evs=x.ev.map(evt).filter(Boolean).sort(function(a,b){ return a.off-b.off; }), names=evs.map(function(e){ return e.title; }).join(', ');
+    /* „Hey sagen“ öffnet den Chat mit einem fertigen Satz zum gemeinsamen Event */
+    return personRow(Object.assign({id:x.id},x.p),(x.p.city?esc(x.p.city)+' · ':'')+t('goes_to')+' '+esc(names),true,evs.length?t('ice_ev',{e:evs[0].title}):null); }).join('')+'</div>':'<div class="empty">'+t('connect_none')+'</div>');
+  var nextBox=connectNextHTML(c);
   var chatsBox='<div class="sec"><h2>'+t('chats')+'</h2><div class="row" style="margin-bottom:6px"><a class="btn small primary" href="#newgroup">+ '+t('grp_new')+'</a></div>'+chatsHTML()+'</div>';
   var findBox='<div class="sec"><h2>'+t('rv_t')+'</h2>'+peopleSearchBox('rv-q','dm',S.rvQ||'')+'</div>';
   /* wie bei Insta: Suche oben, dann Chats, Leute von deinen Events, Leute, denen du folgst */
   var fol=S.follow||[];
   var folBox='<div class="sec"><h2>'+t('conn_fol_t')+(fol.length?' ('+fol.length+')':'')+'</h2>'+(fol.length?'<div class="people">'+fol.slice(0,8).map(function(p){ return personRow(p,'@'+esc(p.handle),true); }).join('')+'</div>'+
     (fol.length>8?'<div class="row" style="margin-top:8px"><a class="btn small" href="#following-'+esc(S.user.id)+'">'+t('conn_all')+'</a></div>':''):'<div class="empty">'+t('conn_fol_none')+'</div>')+'</div>';
-  return head+findBox+chatsBox+'<div class="sec"><h2>'+t('conn_ev_t')+'</h2>'+body+'</div>'+folBox+soon;
+  return head+nextBox+findBox+chatsBox+'<div class="sec"><h2>'+t('conn_ev_t')+'</h2>'+body+'</div>'+folBox+soon;
+}
+var CONNY=0;
+function backLink(){ var h=S.backH||'#connect'; return '<a class="back" href="'+esc(h)+'">← '+(h==='#connect'?t('connect_title'):h==='#chats'?t('chats'):t('back'))+'</a>'; }
+/* Deine nächsten Events: wer geht noch hin (Gesichter), direkt in die Event-Gruppe */
+function connectNextHTML(c){
+  var evs=S.going.map(evt).filter(function(e){ return e&&upcoming(e); }).sort(function(a,b){ return a.off-b.off; }).slice(0,4);
+  if(!evs.length) return '<div class="card nextev empty-cta"><p>'+t('conn_noev')+'</p><div class="row"><a class="btn primary" href="#events">'+t('conn_toev')+'</a></div></div>';
+  var ppl=Array.isArray(c)?c:[];
+  return '<div class="sec"><h2>'+t('conn_next_t')+'</h2><div class="nextevs">'+evs.map(function(e){
+    var who=ppl.filter(function(x){ return x.ev.indexOf(e.id)>=0; }), v=venue(e.v), d=dayOf(e.off), cd=cdText(e);
+    var stack=who.length?'<div class="avstack">'+who.slice(0,5).map(function(x){ return '<a href="#u-'+esc(x.p.handle)+'" title="'+esc(x.p.display_name||x.p.handle)+'">'+av(x.p,34)+'</a>'; }).join('')+(who.length>5?'<span class="more">+'+(who.length-5)+'</span>':'')+'</div>':'';
+    var line=c==='loading'?'':who.length>1?t('conn_n',{n:who.length}):who.length===1?t('conn_n1',{n:esc(who[0].p.display_name||who[0].p.handle)}):t('conn_n0');
+    return '<div class="card nextev"><a class="nxh" href="#event-'+e.id+'"><span class="nxd">'+esc(fmtDow(d))+' '+d.getDate()+'. '+esc(fmtMonth(d))+'</span>'+(cd?'<span class="nxcd">'+esc(cd)+'</span>':'')+'<strong>'+esc(e.title)+'</strong><span class="nxv">'+esc(v?v.name+' · '+v.city:'')+'</span></a>'+
+      stack+'<p class="nxl">'+line+'</p><div class="row"><button type="button" class="btn small primary" data-act="joingrp" data-id="'+e.id+'">💬 '+t('conn_grp')+'</button></div></div>'; }).join('')+'</div></div>';
 }
 
 
@@ -1061,8 +1077,8 @@ function viewChat(cid){
   var c=cache.chat[cid];
   if(!c){ loadChat(cid).catch(function(err){ if(cache.chat[cid]==='loading'){ cache.chat[cid]='error'; if(location.hash==='#chat-'+cid) render(false); } fail(err); }); c='loading'; }
   clearInterval(CHATPOLL); CHATPOLL=setInterval(function(){ if(location.hash!=='#chat-'+cid){ clearInterval(CHATPOLL); return; } if(document.visibilityState!=='hidden') loadChat(cid,true).catch(function(){}); },RT?15000:5000);
-  if(c==='loading') return '<a class="back" href="#chats">← '+t('chats')+'</a>'+loadingBox();
-  if(c==='error') return '<a class="back" href="#chats">← '+t('chats')+'</a>'+errBox();
+  if(c==='loading') return ''+backLink()+''+loadingBox();
+  if(c==='error') return ''+backLink()+''+errBox();
   var o=c.other||((cache.chats||[]).filter?(cache.chats||[]).filter(function(x){ return x.conversation_id===cid; })[0]:null);
   var name=o?chatName(o):'Chat', grp=!!(o&&o.is_group), own=grp&&!o.event_id;
   var mem=c.mem||[], others=mem.filter(function(m){ return m.profile_id!==S.user.id; });
@@ -1081,7 +1097,7 @@ function viewChat(cid){
   var ices=(common.length?[t('ice_ev',{e:common[0].title})]:[]).concat([t('ice_1'),t('ice_2'),t('ice_3'),t('ice_4')]).slice(0,4);
   var iceBox=c.msgs.length<2?'<div class="ice"><p class="kicker">'+t('ice_t')+'</p><div class="chips">'+ices.map(function(x){ return '<button type="button" class="chip" data-act="ice" data-t="'+esc(x)+'">'+esc(x)+'</button>'; }).join('')+'</div></div>':'';
   var memBox=grp&&mem.length?'<details class="more grpmem"><summary>'+t('grp_members')+' ('+mem.length+')</summary><div class="people">'+mem.map(function(m){ var p=m.profiles||{}; return p.handle?'<a class="person" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+(p.verified?VB:'')+'</strong><p>@'+esc(p.handle)+'</p></div></a>':''; }).join('')+'</div></details>':'';
-  return '<a class="back" href="#chats">← '+t('chats')+'</a><h1 class="chath">'+(o&&o.other_handle?'<a href="#u-'+esc(o.other_handle)+'">'+esc(name)+'</a>':esc(name))+(o&&o.other_verified?VB:'')+'</h1>'+
+  return ''+backLink()+'<h1 class="chath">'+(o&&o.other_handle?'<a href="#u-'+esc(o.other_handle)+'">'+esc(name)+'</a>':esc(name))+(o&&o.other_verified?VB:'')+'</h1>'+
     (grp?'<p class="sub">'+t('members_n',{n:mem.length||o.members||1})+'</p>':'')+commonBox+memBox+
     '<p class="sub">'+t('chat_safety')+'</p><div class="msgs" id="msgs">'+(msgs||emptyBox('👋'))+'</div>'+iceBox+
     '<form class="sendbar" data-form="msg" data-id="'+cid+'"><label class="sr" for="msg-b">'+t('chat_ph')+'</label><input id="msg-b" name="body" maxlength="2000" autocomplete="off" placeholder="'+esc(t('chat_ph'))+'" value="'+esc((S.draft&&S.draft[cid])||'')+'" required><button class="btn primary" type="submit">'+t('send')+'</button></form>'+
@@ -1097,11 +1113,11 @@ function viewChats(){
 
 /* ---------- Raver suchen, Gruppen anlegen ---------- */
 /* Personenzeile mit Profil-Link und optional „Nachricht“-Knopf (Knopf nicht im Link, sonst ungültiges HTML) */
-function personRow(p,sub,dm){
+function personRow(p,sub,dm,hi){
   return '<div class="person"><a class="pl" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+(p.verified?VB:'')+'</strong><p>'+(sub||'@'+esc(p.handle))+'</p></div></a>'+
     (dm&&S.user&&p.id&&p.id!==S.user.id?(function(){ var fo=!!followsP(p.id);
       return '<button type="button" class="btn small '+(fo?'on':'primary')+'" data-act="follow" data-id="'+esc(p.id)+'" data-h="'+esc(p.handle)+'" data-n="'+esc(p.display_name||p.handle)+'" aria-pressed="'+fo+'">'+(fo?'✓ '+t('following'):'+ '+t('follow'))+'</button>'+
-        '<button type="button" class="btn small" data-act="dm" data-id="'+esc(p.id)+'">'+t('msg_btn')+'</button>'; })():'')+'</div>';
+        '<button type="button" class="btn small" data-act="dm" data-id="'+esc(p.id)+'"'+(hi?' data-t="'+esc(hi)+'"':'')+'>'+(hi?t('msg_hi'):t('msg_btn'))+'</button>'; })():'')+'</div>';
 }
 var PEOPLEQ={}, PQT=null;
 function cleanQ(q){ return String(q||'').trim().replace(/^@/,'').replace(/[%_,()*\\:."'`]/g,'').slice(0,40); }
@@ -1141,7 +1157,7 @@ function pickerHTML(){
 }
 function viewNewGroup(){
   if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
-  return '<a class="back" href="#chats">← '+t('chats')+'</a><h1>'+t('grp_new')+'</h1>'+
+  return ''+backLink()+'<h1>'+t('grp_new')+'</h1>'+
     '<div class="field"><label for="grp-name">'+t('grp_name')+'</label><input id="grp-name" type="text" maxlength="60" value="'+esc(S.grpName||'')+'"></div>'+
     pickerHTML()+'<div id="grp-err" class="sub" style="color:var(--accent)" role="alert"></div>'+
     '<div class="row"><button type="button" class="btn primary" data-act="grpcreate">'+t('grp_create')+(S.pick&&S.pick.ids.length?' ('+(S.pick.ids.length+1)+')':'')+'</button></div>';
@@ -1840,7 +1856,9 @@ document.addEventListener('click',function(ev){
   else if(act==='logout'){ sb.auth.signOut().then(function(){ location.hash='#home'; }); }
   else if(act==='dm'){
     if(needLogin()) return;
-    sb.rpc('start_chat',{other:id}).then(function(r){ if(r.error) throw r.error; cache.chats=null; location.hash='#chat-'+r.data; })
+    var hiT=el.getAttribute('data-t');
+    sb.rpc('start_chat',{other:id}).then(function(r){ if(r.error) throw r.error; cache.chats=null;
+      if(hiT){ S.draft=S.draft||{}; if(!S.draft[r.data]) S.draft[r.data]=hiT; } location.hash='#chat-'+r.data; })
       .catch(rpcErr);
   }
   else if(act==='ridedel'){ var rev=+el.getAttribute('data-ev');
@@ -2048,8 +2066,13 @@ setInterval(function(){ var els=document.querySelectorAll('[data-cd]'); for(var 
 window.addEventListener('hashchange',function(ev){
   var oldH=ev&&ev.oldURL?ev.oldURL.split('#')[1]||'':'', nh=location.hash.slice(1);
   if(/^(newgroup|addgrp-)/.test(nh)&&oldH!==nh){ S.pick=null; S.pkQ=''; if(nh==='newgroup') S.grpName=''; }
+  /* Zurück-Links führen dahin, wo man herkam (Connect, Chats, Profil, Event …), nicht immer auf #chats */
+  if(/^(newgroup|chat-)/.test(nh)&&oldH&&!/^(newgroup|addgrp-|chat-)/.test(oldH)) S.backH='#'+oldH;
+  if(oldH==='connect') CONNY=window.scrollY;
   S.reactPick=null;
-  if(location.hash==='#chats'||location.hash==='#connect') cache.chats=null; render(true); });
+  if(location.hash==='#chats'||location.hash==='#connect') cache.chats=null;
+  render(true);
+  if(nh==='connect'&&/^(newgroup|chat-|chats|u-|following-|followers-)/.test(oldH)&&CONNY) window.scrollTo(0,CONNY); });
 
 render(false);
 var first=true;
