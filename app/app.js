@@ -61,7 +61,7 @@ var T={
     approx:'Position ungefähr',zoom_in:'Vergrößern',zoom_out:'Verkleinern',zoom_reset:'Ganz Deutschland',loc_me:'Mein Standort',leg_ev:'Mit Events',leg_none:'Ohne Events',zero:'keine Events',
     artists_title:'Artists',artists_sub:'DJs und Live-Acts mit verifiziertem Profil. Das rote Häkchen bedeutet: Identität geprüft.',
     no_artists:'Noch keine verifizierten Artists. Du legst auf? Beantrage die Verifizierung in deinem Profil.',verified:'Verifizierter Artist',
-    connect_title:'Connect',connect_sub:'Leute, die zu denselben Events gehen wie du.',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
+    connect_title:'Connect',connect_sub:'Finde Raver, folge ihnen und schreib ihnen.',conn_ev_t:'Gehen zu deinen Events',conn_fol_t:'Du folgst',conn_fol_none:'Du folgst noch niemandem. Such oben nach Leuten oder folge Leuten von deinen Events.',conn_all:'Alle ansehen',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
     connect_none:'Noch niemand sonst bei deinen Events. Markier mehr Events oder lad Freunde ein.',goes_to:'geht zu',
     chat_soon:'Mitfahrgelegenheiten findest du direkt beim jeweiligen Event.',
     login_t:'Anmelden',signup_t:'Registrieren',email:'E-Mail',password:'Passwort',pw_hint:'Mindestens 8 Zeichen',display_name:'Anzeigename',
@@ -128,7 +128,7 @@ var T={
     approx:'Approximate position',zoom_in:'Zoom in',zoom_out:'Zoom out',zoom_reset:'All of Germany',loc_me:'My location',leg_ev:'With events',leg_none:'No events',zero:'no events',
     artists_title:'Artists',artists_sub:'DJs and live acts with a verified profile. The red tick means identity checked.',
     no_artists:'No verified artists yet. You play? Request verification in your profile.',verified:'Verified artist',
-    connect_title:'Connect',connect_sub:'People going to the same events as you.',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
+    connect_title:'Connect',connect_sub:'Find ravers, follow them and message them.',conn_ev_t:'Going to your events',conn_fol_t:'You follow',conn_fol_none:'You are not following anyone yet. Search above or follow people from your events.',conn_all:'See all',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
     connect_none:'Nobody else at your events yet. Mark more events or invite friends.',goes_to:'going to',
     chat_soon:'Ride shares are listed on each event.',
     login_t:'Log in',signup_t:'Sign up',email:'Email',password:'Password',pw_hint:'At least 8 characters',display_name:'Display name',
@@ -864,7 +864,11 @@ function viewConnect(){
     return personRow(Object.assign({id:x.id},x.p),(x.p.city?esc(x.p.city)+' · ':'')+t('goes_to')+' '+esc(names)+' · '+t('conn_say'),true); }).join('')+'</div>':'<div class="empty">'+t('connect_none')+'</div>');
   var chatsBox='<div class="sec"><h2>'+t('chats')+'</h2><div class="row" style="margin-bottom:6px"><a class="btn small primary" href="#newgroup">+ '+t('grp_new')+'</a></div>'+chatsHTML()+'</div>';
   var findBox='<div class="sec"><h2>'+t('rv_t')+'</h2>'+peopleSearchBox('rv-q','dm',S.rvQ||'')+'</div>';
-  return head+chatsBox+'<div class="sec"><h2>'+t('connect_title')+'</h2>'+body+'</div>'+findBox+soon;
+  /* wie bei Insta: Suche oben, dann Chats, Leute von deinen Events, Leute, denen du folgst */
+  var fol=S.follow||[];
+  var folBox='<div class="sec"><h2>'+t('conn_fol_t')+(fol.length?' ('+fol.length+')':'')+'</h2>'+(fol.length?'<div class="people">'+fol.slice(0,8).map(function(p){ return personRow(p,'@'+esc(p.handle),true); }).join('')+'</div>'+
+    (fol.length>8?'<div class="row" style="margin-top:8px"><a class="btn small" href="#following-'+esc(S.user.id)+'">'+t('conn_all')+'</a></div>':''):'<div class="empty">'+t('conn_fol_none')+'</div>')+'</div>';
+  return head+findBox+chatsBox+'<div class="sec"><h2>'+t('conn_ev_t')+'</h2>'+body+'</div>'+folBox+soon;
 }
 
 
@@ -1095,7 +1099,9 @@ function viewChats(){
 /* Personenzeile mit Profil-Link und optional „Nachricht“-Knopf (Knopf nicht im Link, sonst ungültiges HTML) */
 function personRow(p,sub,dm){
   return '<div class="person"><a class="pl" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+(p.verified?VB:'')+'</strong><p>'+(sub||'@'+esc(p.handle))+'</p></div></a>'+
-    (dm&&S.user&&p.id&&p.id!==S.user.id?'<button type="button" class="btn small" data-act="dm" data-id="'+esc(p.id)+'">'+t('msg_btn')+'</button>':'')+'</div>';
+    (dm&&S.user&&p.id&&p.id!==S.user.id?(function(){ var fo=!!followsP(p.id);
+      return '<button type="button" class="btn small '+(fo?'on':'primary')+'" data-act="follow" data-id="'+esc(p.id)+'" data-h="'+esc(p.handle)+'" data-n="'+esc(p.display_name||p.handle)+'" aria-pressed="'+fo+'">'+(fo?'✓ '+t('following'):'+ '+t('follow'))+'</button>'+
+        '<button type="button" class="btn small" data-act="dm" data-id="'+esc(p.id)+'">'+t('msg_btn')+'</button>'; })():'')+'</div>';
 }
 var PEOPLEQ={}, PQT=null;
 function cleanQ(q){ return String(q||'').trim().replace(/^@/,'').replace(/[%_,()*\\:."'`]/g,'').slice(0,40); }
@@ -1810,7 +1816,7 @@ document.addEventListener('click',function(ev){
   else if(act==='go'){ if(S.user) buzz(); toggleRow('attendance',+id,S.going,{visible:setOn('going_visible')}); if(S.user) S.attRows=S.attRows.filter(function(a){ return !(a.event_id===+id&&a.profile_id===S.user.id); }).concat(has(S.going,+id)?[{event_id:+id,profile_id:S.user.id}]:[]); }
   else if(act==='follow'){ if(needLogin()) return; buzz(); var fp=followsP(id), hk=el.getAttribute('data-h'); delete FSTATS[id]; FLIST={};
     var pq=fp?data(sb.from('follows').delete().eq('follower',S.user.id).eq('artist',id)):data(sb.from('follows').insert({follower:S.user.id,artist:id}));
-    if(fp) S.follow=S.follow.filter(function(x){ return x.id!==id; }); else { var cp=cache.profile[String(hk).toLowerCase()]; S.follow.push({id:id,handle:hk,display_name:cp&&cp.display_name||hk,verified:cp&&cp.verified,role:cp&&cp.role}); }
+    if(fp) S.follow=S.follow.filter(function(x){ return x.id!==id; }); else { var cp=cache.profile[String(hk).toLowerCase()], pr=el.closest('.person'), im=pr&&pr.querySelector('img'); S.follow.push({id:id,handle:hk,display_name:cp&&cp.display_name||el.getAttribute('data-n')||hk,verified:cp&&cp.verified,role:cp&&cp.role,avatar_url:cp&&cp.avatar_url||(im&&im.getAttribute('src'))||null}); }
     render(false); pq.catch(function(err){ loadMine().then(function(){ render(false); }); fail(err); }); }
   else if(act==='vfollow'){ if(needLogin()) return; buzz(); var vid2=+id, on2=has(S.vfollow,vid2);
     var vq=on2?data(sb.from('venue_follows').delete().eq('profile_id',S.user.id).eq('venue_id',vid2)):data(sb.from('venue_follows').insert({profile_id:S.user.id,venue_id:vid2}));
