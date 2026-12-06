@@ -517,3 +517,36 @@ body.gated .brand,body.gated #banner{visibility:hidden}
 .notes .note .nsub{font:400 13px var(--mono);color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notes .note .grow{min-width:0;flex:1}
 .notes .note .udot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+
+/* ---------- Verzeichnis (Veranstalter, Clubs, Agenturen, Labels) + Artists ---------- */
+.dirtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:18px 0 0;padding-bottom:2px}
+.dirtabs::-webkit-scrollbar{display:none}
+.dirtabs .chip{white-space:nowrap;flex:0 0 auto}
+.filters.dirf{grid-template-columns:2fr 1fr 1fr 1fr}
+@media (max-width:640px){.filters.dirf{grid-template-columns:1fr 1fr}.filters.dirf .field:first-child{grid-column:1/-1}}
+.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.carousel::-webkit-scrollbar{display:none}
+.ccard{flex:0 0 220px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s var(--ease)}
+.ccard:hover{border-color:var(--accent)}
+.ccard strong{font-family:var(--display);font-size:22px;font-weight:400;line-height:1.05;text-transform:uppercase}
+.ckind{font-size:12px;font-weight:600;color:var(--accent)}
+.cnext{font-size:13px;color:var(--muted)}
+.azbar{display:flex;flex-wrap:wrap;gap:2px;margin:12px 0 0;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)}
+.azbar a{min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--muted)}
+.azbar a:hover{color:var(--accent)}
+.dletter{font-family:var(--display);font-size:28px;font-weight:400;color:var(--accent);margin:26px 0 8px;scroll-margin-top:52px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.dcard{display:flex;gap:12px;align-items:center;padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dcard:hover{background:var(--surface)}
+.dcard strong{font-size:16px}
+.dcard p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.dcard .dnext{color:var(--text);opacity:.8}
+.dcard .tag{flex:0 0 auto}
+.pastl{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:110px 1fr;gap:2px 12px;padding:10px 6px;border-bottom:1px solid var(--line)}
+a.prow:hover{background:var(--surface)}
+.prow .pd{grid-row:span 2;font-size:13px;font-weight:600;color:var(--muted)}
+.prow .pv{font-size:13px;color:var(--muted)}
+.plink .chev{color:var(--muted);font-size:22px;line-height:1}
+.plink:hover strong{color:var(--accent)}
+.dirf input{width:100%}

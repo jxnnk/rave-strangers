@@ -20,7 +20,7 @@ function authBack(){ return location.origin+location.pathname; }
 /* ---------- Texts ---------- */
 var T={
   de:{
-    org_label:'Label',org_collective:'Kollektiv',org_series:'Eventreihe',org_promoter:'Veranstalter',org_festival:'Festival',by_org:'Veranstaltet von',org_dates:'Nächste Termine',org_none:'Gerade keine Termine bei uns. Folge, dann sagen wir Bescheid.',org_next_n:'{n} Termine',org_follow_toast:'Du bekommst Bescheid, wenn neue Termine kommen.',orgs_t:'Kollektive & Labels',orgs_search:'z. B. UNREAL, 44 Label, Teletech',note_new_org:'Neu von {o}: {e}',follow:'Folgen',following_btn:'Du folgst',
+    org_label:'Label',org_collective:'Kollektiv',org_series:'Eventreihe',org_promoter:'Veranstalter',org_festival:'Festival',by_org:'Veranstaltet von',org_dates:'Nächste Termine',org_none:'Gerade keine Termine bei uns. Folge, dann sagen wir Bescheid.',org_next_n:'{n} Termine',org_follow_toast:'Du bekommst Bescheid, wenn neue Termine kommen.',orgs_t:'Veranstalter, Clubs & Agenturen',org_agency:'Booking-Agentur',org_ig:'Instagram vom Veranstalter',dir_sub:'Alle Veranstalter, Kollektive, Clubs, Agenturen und Labels aus unseren Events. Von A bis Z.',dir_tab_orgs:'Veranstalter & Kollektive',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking-Agenturen',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Hervorgehoben',dir_busy:'Gerade viele Termine',dir_search:'Suche',dir_search_ph:'Name oder Stadt',dir_country:'Land',dir_type:'Art',dir_all:'Alle',dir_count:'{n} Einträge',dir_next:'Nächstes Event: {d}, {c}',dir_no_next:'Gerade kein Termin bei uns',dir_agency_none:'Noch keine Booking-Agenturen eingetragen. Du bist eine? Schreib uns.',past_t:'Vergangene Events',past_none:'Noch keine vergangenen Events bei uns.',art_search_ph:'Name des Artists',art_genre:'Genre',art_plays_in:'Spielt in',art_saved_f:'Gemerkt ({n})',art_count:'{n} Artists',art_more:'Suche nutzen, um alle zu sehen',art_kicker:'Artist',art_no_genre:'Genre unbekannt',art_unclaimed:'Dieses Profil kommt aus den Line-ups unserer Events. Instagram und SoundCloud erscheinen, sobald der Artist sein Profil verifiziert.',art_save:'Merken',art_saved:'Gemerkt',art_profile:'Zum Profil',art_next:'Nächste Gigs',art_none:'Gerade keine Gigs bei uns.',orgs_search:'z. B. UNREAL, 44 Label, Teletech',note_new_org:'Neu von {o}: {e}',follow:'Folgen',following_btn:'Du folgst',
     tagline:'Nie mehr allein raven.',new_here:'Neu hier? Konto erstellen',have_account:'Schon dabei? Einloggen',skip:'Erst mal umschauen',legal_hint:'Mit der Anmeldung akzeptierst du Nutzungsbedingungen und Datenschutz.',
     loc_btn:'Meine Stadt finden',loc_wait:'Suche deine Stadt …',loc_ok:'Stadt: {c}',loc_far:'Nächste Stadt mit Events: {c}',loc_fail:'Standort nicht gefunden. Wähl deine Stadt einfach aus.',loc_denied:'Standort nicht erlaubt. Du kannst die Stadt auch auswählen.',loc_none:'Dein Gerät kann keinen Standort liefern.',
     followers_l:'Follower',following_l:'Folgt',write_dm:'Schreiben',
@@ -59,7 +59,7 @@ var T={
     only_events:'Nur Orte mit Events',venues_t:'Alle Orte',ev_one:'1 Event',ev_many:'{n} Events',pick_marker:'Tippe auf einen Marker, um Events und Details zu sehen.',
     summary_map:'{v} Orte mit {e} Events im gewählten Zeitraum.',no_ev_here:'Keine Events an diesem Ort im gewählten Zeitraum.',
     approx:'Position ungefähr',zoom_in:'Vergrößern',zoom_out:'Verkleinern',zoom_reset:'Ganz Deutschland',loc_me:'Mein Standort',leg_ev:'Mit Events',leg_none:'Ohne Events',zero:'keine Events',
-    artists_title:'Artists',artists_sub:'DJs und Live-Acts mit verifiziertem Profil. Das rote Häkchen bedeutet: Identität geprüft.',
+    artists_title:'Artists',artists_sub:'Alle DJs und Live-Acts aus den Line-ups unserer Events. Das rote Häkchen bedeutet: verifiziertes Profil.',
     no_artists:'Noch keine verifizierten Artists. Du legst auf? Beantrage die Verifizierung in deinem Profil.',verified:'Verifizierter Artist',
     connect_title:'Connect',connect_sub:'Finde Raver, folge ihnen und schreib ihnen.',conn_ev_t:'Gehen zu deinen Events',conn_fol_t:'Du folgst',conn_fol_none:'Du folgst noch niemandem. Such oben nach Leuten oder folge Leuten von deinen Events.',conn_all:'Alle ansehen',conn_next_t:'Deine nächsten Events',conn_n:'{n} Leute gehen auch hin. Sag Hallo!',conn_n1:'{n} geht auch hin. Sag Hallo!',conn_n0:'Noch niemand sonst. Starte die Event-Gruppe und lad Leute ein!',conn_grp:'Event-Gruppe',conn_noev:'Markier Events mit „Ich gehe hin“. Dann siehst du hier, wer noch hingeht, und kannst direkt Hallo sagen.',conn_toev:'Events entdecken',msg_hi:'👋 Hey sagen',news_t:'Neuigkeiten',read_all:'Alle als gelesen markieren',news_empty:'Noch nichts Neues. Hier landen neue Nachrichten, neue Follower und Hinweise zu deinen Events.',note_follow:'{n} folgt dir jetzt',news_dm:'{p} hat dir geschrieben',news_dm_n:'{p} hat dir {n} Nachrichten geschrieben',news_grp:'{n} neue Nachrichten in {g}',someone:'Jemand',unread:'Ungelesen',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
     connect_none:'Noch niemand sonst bei deinen Events. Markier mehr Events oder lad Freunde ein.',goes_to:'geht zu',
@@ -87,7 +87,7 @@ var T={
     footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.'
   },
   en:{
-    org_label:'Label',org_collective:'Collective',org_series:'Event series',org_promoter:'Promoter',org_festival:'Festival',by_org:'Hosted by',org_dates:'Next dates',org_none:'No dates with us right now. Follow and we will let you know.',org_next_n:'{n} dates',org_follow_toast:'We will let you know when new dates come up.',orgs_t:'Collectives & labels',orgs_search:'e.g. UNREAL, 44 Label, Teletech',note_new_org:'New from {o}: {e}',follow:'Follow',following_btn:'Following',
+    org_label:'Label',org_collective:'Collective',org_series:'Event series',org_promoter:'Promoter',org_festival:'Festival',by_org:'Hosted by',org_dates:'Next dates',org_none:'No dates with us right now. Follow and we will let you know.',org_next_n:'{n} dates',org_follow_toast:'We will let you know when new dates come up.',orgs_t:'Promoters, clubs & agencies',org_agency:'Booking agency',org_ig:'Promoter on Instagram',dir_sub:'All promoters, collectives, clubs, agencies and labels from our events. A to Z.',dir_tab_orgs:'Promoters & collectives',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking agencies',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Featured',dir_busy:'Lots of dates right now',dir_search:'Search',dir_search_ph:'Name or city',dir_country:'Country',dir_type:'Type',dir_all:'All',dir_count:'{n} entries',dir_next:'Next event: {d}, {c}',dir_no_next:'No date with us right now',dir_agency_none:'No booking agencies listed yet. You are one? Write to us.',past_t:'Past events',past_none:'No past events with us yet.',art_search_ph:'Artist name',art_genre:'Genre',art_plays_in:'Plays in',art_saved_f:'Saved ({n})',art_count:'{n} artists',art_more:'use search to see all',art_kicker:'Artist',art_no_genre:'Genre unknown',art_unclaimed:'This profile comes from the line-ups of our events. Instagram and SoundCloud show up once the artist verifies their profile.',art_save:'Save',art_saved:'Saved',art_profile:'View profile',art_next:'Next gigs',art_none:'No gigs with us right now.',orgs_search:'e.g. UNREAL, 44 Label, Teletech',note_new_org:'New from {o}: {e}',follow:'Follow',following_btn:'Following',
     tagline:'Never rave alone again.',new_here:'New here? Create account',have_account:'Already in? Log in',skip:'Look around first',legal_hint:'By signing up you accept the terms and privacy policy.',
     loc_btn:'Find my city',loc_wait:'Finding your city …',loc_ok:'City: {c}',loc_far:'Nearest city with events: {c}',loc_fail:'Could not get your location. Just pick your city.',loc_denied:'Location not allowed. You can pick the city instead.',loc_none:'Your device cannot provide a location.',
     followers_l:'Followers',following_l:'Following',write_dm:'Message',
@@ -126,7 +126,7 @@ var T={
     only_events:'Only places with events',venues_t:'All places',ev_one:'1 event',ev_many:'{n} events',pick_marker:'Tap a marker to see events and details.',
     summary_map:'{v} places with {e} events in the chosen period.',no_ev_here:'No events at this place in the chosen period.',
     approx:'Approximate position',zoom_in:'Zoom in',zoom_out:'Zoom out',zoom_reset:'All of Germany',loc_me:'My location',leg_ev:'With events',leg_none:'No events',zero:'no events',
-    artists_title:'Artists',artists_sub:'DJs and live acts with a verified profile. The red tick means identity checked.',
+    artists_title:'Artists',artists_sub:'All DJs and live acts from the line-ups of our events. The red tick means verified profile.',
     no_artists:'No verified artists yet. You play? Request verification in your profile.',verified:'Verified artist',
     connect_title:'Connect',connect_sub:'Find ravers, follow them and message them.',conn_ev_t:'Going to your events',conn_fol_t:'You follow',conn_fol_none:'You are not following anyone yet. Search above or follow people from your events.',conn_all:'See all',conn_next_t:'Your next events',conn_n:'{n} others are going. Say hi!',conn_n1:'{n} is going too. Say hi!',conn_n0:'Nobody else yet. Start the event group and invite people!',conn_grp:'Event group',conn_noev:'Mark events with “I am going”. Then you will see who else is going and can say hi right away.',conn_toev:'Discover events',msg_hi:'👋 Say hi',news_t:'News',read_all:'Mark all as read',news_empty:'Nothing new yet. New messages, new followers and updates about your events land here.',note_follow:'{n} started following you',news_dm:'{p} sent you a message',news_dm_n:'{p} sent you {n} messages',news_grp:'{n} new messages in {g}',someone:'Someone',unread:'Unread',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
     connect_none:'Nobody else at your events yet. Mark more events or invite friends.',goes_to:'going to',
@@ -278,7 +278,7 @@ function loadBase(){
     EVENTS=allEv.filter(function(e){ return e.endOff>=0; }); PAST=allEv.filter(function(e){ return e.endOff<0; });
     S.ready=true; S.loadErr=false;
     loadRatings().then(function(){ if(S.ready) render(false); });
-    loadCrewCounts(); loadOrgs(); autoLocate();
+    loadCrewCounts(); loadOrgs(); loadFeaturedVenues(); autoLocate();
   }).catch(function(err){ if(window.console) console.error(err); S.loadErr=true; });
 }
 
@@ -293,25 +293,98 @@ function loadOrgs(){
 function orgById(id){ for(var i=0;i<ORGS.length;i++) if(ORGS[i].id===id) return ORGS[i]; return null; }
 function orgBySlug(sl){ for(var i=0;i<ORGS.length;i++) if(ORGS[i].slug===sl) return ORGS[i]; return null; }
 function orgsOf(eid){ return (EVORG[eid]||[]).map(orgById).filter(Boolean); }
+function orgIgBtn(e){ /* Instagram vom Veranstalter (DB 035 organizers.socials) */
+  var o=orgsOf(e.id).filter(function(x){ return x.socials&&x.socials.instagram; })[0]; if(!o) return '';
+  var ig=String(o.socials.instagram), url=safeUrl(ig)||'https://instagram.com/'+ig.replace(/^@/,'');
+  return '<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener nofollow" title="'+esc(o.name)+'">'+t('org_ig')+' ↗</a>'; }
 function orgChips(e){ var os=orgsOf(e.id); if(!os.length) return '';
   return '<div class="chips orgchips" style="margin-top:10px"><span class="sub" style="margin:0 6px 0 0">'+t('by_org')+'</span>'+os.map(function(o){ return '<a class="chip" href="#org-'+esc(o.slug)+'">'+esc(o.name)+'</a>'; }).join('')+'</div>'; }
-function viewOrg(sl){
-  var o=orgBySlug(sl); if(!o) return ORGS.length?'<a class="back" href="#orgs">← '+t('orgs_t')+'</a>'+emptyBox(t('org_none')):loadingBox();
-  var evs=sortedEvents().filter(function(e){ return upcoming(e)&&(EVORG[e.id]||[]).indexOf(o.id)>=0; });
-  var cities={}; evs.forEach(function(e){ cities[venue(e.v).city]=1; });
-  var on=has(S.orgFollow,o.id);
-  return '<a class="back" href="#orgs">← '+t('orgs_t')+'</a><p class="kicker">'+t('org_'+o.kind)+'</p><h1>'+esc(o.name)+'</h1>'+
-    '<p class="sub">'+(evs.length?t('org_next_n',{n:evs.length})+(Object.keys(cities).length?' · '+esc(Object.keys(cities).slice(0,4).join(', ')):''):t('org_none'))+'</p>'+
-    '<div class="row" style="margin-top:14px"><button type="button" class="btn '+(on?'on':'primary')+'" data-act="orgfollow" data-id="'+o.id+'" aria-pressed="'+on+'">'+(on?'✓ '+t('following_btn'):'+ '+t('follow'))+'</button></div>'+
-    orgRatingHTML(o)+
-    '<div class="sec"><h2>'+t('org_dates')+'</h2>'+(evs.length?'<div class="list">'+evs.map(eventCard).join('')+'</div>':emptyBox(t('org_none')))+'</div>';
+/* ---------- Verzeichnis: Veranstalter, Clubs, Agenturen, Labels (DB 024 + 035) ---------- */
+/* Land steckt bei Orten außerhalb Deutschlands im Stadtnamen, z. B. „Amsterdam (NL)“ */
+function cityCC(city){ var m=/^(.*?)\s*\(([A-Z]{2})\)$/.exec(city||''); return m?{city:m[1],cc:m[2]}:{city:city||'',cc:'DE'}; }
+var CC_N={DE:['Deutschland','Germany'],NL:['Niederlande','Netherlands'],BE:['Belgien','Belgium'],FR:['Frankreich','France'],ES:['Spanien','Spain'],IT:['Italien','Italy'],GB:['Großbritannien','United Kingdom'],HR:['Kroatien','Croatia'],RS:['Serbien','Serbia'],AU:['Australien','Australia'],AT:['Österreich','Austria'],CH:['Schweiz','Switzerland'],PL:['Polen','Poland'],CZ:['Tschechien','Czechia'],DK:['Dänemark','Denmark']};
+function ccName(cc){ var n=CC_N[cc]; return n?n[S.lang==='de'?0:1]:cc; }
+var DIR_TABS=[['orgs',['collective','series','promoter','festival']],['clubs',null],['agency',['agency']],['label',['label']]];
+var ORGEV=null, ORGEV_N=-1;
+function orgEvents(id){ /* kommende Events je Veranstalter, einmal pro Datenstand berechnet */
+  if(!ORGEV||ORGEV_N!==EVENTS.length+ORGS.length){ ORGEV={}; ORGEV_N=EVENTS.length+ORGS.length;
+    sortedEvents().forEach(function(e){ if(!upcoming(e)) return; (EVORG[e.id]||[]).forEach(function(oid){ (ORGEV[oid]=ORGEV[oid]||[]).push(e); }); }); }
+  return ORGEV[id]||[];
+}
+function nextTxt(e){ if(!e) return t('dir_no_next'); var v=venue(e.v); return t('dir_next',{d:fmtShort(dayOf(e.off)),c:v?cityCC(v.city).city:''}); }
+var FEATV={};
+function loadFeaturedVenues(){ /* DB 035; ohne 035 einfach leer */
+  data(sb.from('venues').select('id').gt('featured_until',new Date().toISOString())).then(function(r){ FEATV={}; r.forEach(function(x){ FEATV[x.id]=1; }); if(location.hash.indexOf('#orgs')===0) render(false); }).catch(function(){}); }
+function dirEntries(tab){
+  if(tab==='clubs') return VENUES.filter(function(v){ return v.kind==='club'; }).map(function(v){
+    var evs=sortedEvents().filter(function(e){ return e.v===v.id&&upcoming(e); }), cc=cityCC(v.city);
+    return {name:v.name,type:t('dir_club'),kind:'club',city:cc.city,cc:cc.cc,next:evs[0],n:evs.length,href:'#club-'+v.id,featured:!!FEATV[v.id]}; });
+  var kinds=DIR_TABS.filter(function(x){ return x[0]===tab; })[0][1];
+  return ORGS.filter(function(o){ return kinds.indexOf(o.kind)>=0; }).map(function(o){
+    var evs=orgEvents(o.id), v=evs[0]?venue(evs[0].v):null, cc=cityCC(v?v.city:'');
+    return {name:o.name,type:t('org_'+o.kind),kind:o.kind,city:v?cc.city:'',cc:v?cc.cc:'',next:evs[0],n:evs.length,href:'#org-'+o.slug,featured:!!o.featured,id:o.id}; });
+}
+function dirLetter(n){ var c=String(n||'').trim().charAt(0).toUpperCase(); c=c.normalize?c.normalize('NFD').charAt(0):c; return /[A-Z]/.test(c)?c:'#'; }
+function dirCard(x){
+  return '<a class="dcard" href="'+esc(x.href)+'"><div class="grow"><strong>'+esc(x.name)+'</strong><p>'+esc(x.type)+(x.city?' · '+esc(x.city)+(x.cc&&x.cc!=='DE'?' ('+esc(ccName(x.cc))+')':''):'')+'</p><p class="dnext">'+esc(nextTxt(x.next))+'</p></div>'+
+    (x.n?'<span class="tag hot">'+t('org_next_n',{n:x.n})+'</span>':'')+'</a>';
 }
 function viewOrgs(){
-  var q=(S.orgQ||'').trim().toLowerCase();
-  var list=ORGS.filter(function(o){ return !q||o.name.toLowerCase().indexOf(q)>=0; });
-  return '<a class="back" href="#events">← '+t('nav_events')+'</a><h1>'+t('orgs_t')+'</h1>'+
-    '<div class="field" style="margin-top:12px"><label class="sr" for="org-q">'+t('orgs_search')+'</label><input id="org-q" type="text" value="'+esc(S.orgQ||'')+'" placeholder="'+esc(t('orgs_search'))+'"></div>'+
-    '<div class="people orglist">'+(list.length?list.map(function(o){ return '<a class="person" href="#org-'+esc(o.slug)+'"><div class="grow"><strong>'+esc(o.name)+'</strong><p>'+t('org_'+o.kind)+'</p></div>'+(o.upcoming?'<span class="tag hot">'+t('org_next_n',{n:o.upcoming})+'</span>':'')+(has(S.orgFollow,o.id)?' ✓':'')+'</a>'; }).join(''):emptyBox(t('none_found')))+'</div>';
+  var D=S.dir=S.dir||{tab:'orgs',q:'',cc:'',city:'',kind:''};
+  var all=dirEntries(D.tab), q=D.q.trim().toLowerCase();
+  var ccs={}, cities={}, kinds={}; all.forEach(function(x){ if(x.cc) ccs[x.cc]=1; if(x.city&&(!D.cc||x.cc===D.cc)) cities[x.city]=1; kinds[x.kind]=1; });
+  var list=all.filter(function(x){ return (!q||x.name.toLowerCase().indexOf(q)>=0||x.city.toLowerCase().indexOf(q)>=0)&&(!D.cc||x.cc===D.cc)&&(!D.city||x.city===D.city)&&(!D.kind||x.kind===D.kind); })
+    .sort(function(a,b){ return a.name.localeCompare(b.name,'de',{sensitivity:'base'}); });
+  /* Karussell: hervorgehobene Einträge (Promoter-Abo); sonst die mit den meisten Terminen */
+  var feat=all.filter(function(x){ return x.featured; }), featLabel=t('dir_featured');
+  if(!feat.length){ feat=all.filter(function(x){ return x.n; }).sort(function(a,b){ return b.n-a.n; }); featLabel=t('dir_busy'); }
+  var car=feat.length?'<div class="sec"><p class="kicker">'+featLabel+'</p><div class="carousel">'+feat.slice(0,10).map(function(x){
+    return '<a class="ccard" href="'+esc(x.href)+'"><span class="ckind">'+esc(x.type)+'</span><strong>'+esc(x.name)+'</strong><span class="cnext">'+esc(nextTxt(x.next))+'</span></a>'; }).join('')+'</div></div>':'';
+  var tabs='<div class="dirtabs" role="tablist">'+DIR_TABS.map(function(x){ return '<button type="button" role="tab" class="chip" data-act="dirtab" data-id="'+x[0]+'" aria-selected="'+(D.tab===x[0])+'" aria-pressed="'+(D.tab===x[0])+'">'+t('dir_tab_'+x[0])+'</button>'; }).join('')+'</div>';
+  var opt=function(val,label,cur){ return '<option value="'+esc(val)+'"'+(val===cur?' selected':'')+'>'+esc(label)+'</option>'; };
+  var filters='<div class="filters dirf">'+
+    '<div class="field"><label for="dir-q">'+t('dir_search')+'</label><input id="dir-q" type="search" autocomplete="off" value="'+esc(D.q)+'" placeholder="'+esc(t('dir_search_ph'))+'"></div>'+
+    '<div class="field"><label for="dir-cc">'+t('dir_country')+'</label><select id="dir-cc">'+opt('',t('dir_all'),D.cc)+Object.keys(ccs).sort().map(function(c){ return opt(c,ccName(c),D.cc); }).join('')+'</select></div>'+
+    '<div class="field"><label for="dir-city">'+t('city')+'</label><select id="dir-city">'+opt('',t('dir_all'),D.city)+Object.keys(cities).sort(function(a,b){ return a.localeCompare(b,'de'); }).map(function(c){ return opt(c,c,D.city); }).join('')+'</select></div>'+
+    (Object.keys(kinds).length>1?'<div class="field"><label for="dir-kind">'+t('dir_type')+'</label><select id="dir-kind">'+opt('',t('dir_all'),D.kind)+Object.keys(kinds).map(function(k){ return opt(k,t('org_'+k),D.kind); }).join('')+'</select></div>':'')+
+    '</div>';
+  var body='', cur='';
+  list.forEach(function(x){ var L=dirLetter(x.name); if(L!==cur){ if(cur) body+='</div>'; cur=L; body+='<h3 class="dletter" id="dl-'+L+'">'+L+'</h3><div class="dgrid">'; } body+=dirCard(x); });
+  if(cur) body+='</div>';
+  var letters=list.length>12?'<nav class="azbar" aria-label="A–Z">'+list.map(function(x){ return dirLetter(x.name); }).filter(function(l,i,a){ return a.indexOf(l)===i; }).map(function(l){ return '<a href="#orgs" data-act="dirjump" data-id="'+l+'">'+l+'</a>'; }).join('')+'</nav>':'';
+  var empty=D.tab==='agency'&&!all.length?emptyBox(t('dir_agency_none')):emptyBox(t('none_found'));
+  return '<a class="back" href="#events">← '+t('nav_events')+'</a><h1>'+t('orgs_t')+'</h1><p class="sub">'+t('dir_sub')+'</p>'+tabs+car+filters+
+    '<p class="count">'+t('dir_count',{n:list.length})+'</p>'+letters+'<div class="dirlist">'+(list.length?body:empty)+'</div>';
+}
+/* Vergangene Events nachladen (BASE hat nur die letzten 14 Tage) */
+var PASTQ={};
+function pastHTML(key,query){
+  var p=PASTQ[key];
+  if(p===undefined){ PASTQ[key]='loading';
+    query().then(function(rows){ PASTQ[key]=rows; render(false); }).catch(function(){ PASTQ[key]=[]; }); p='loading'; }
+  if(p==='loading') return loadingBox();
+  if(!p.length) return emptyBox(t('past_none'));
+  return '<div class="pastl">'+p.map(function(r){ var v=venue(r.venue_id), d=new Date(r.starts_at), e=evt(r.id);
+    var inner='<span class="pd">'+esc(d.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Berlin'}))+'</span><strong>'+esc(r.title)+'</strong><span class="pv">'+esc(v?v.name+' · '+cityCC(v.city).city:'')+'</span>';
+    return e?'<a class="prow" href="#event-'+r.id+'">'+inner+'</a>':'<div class="prow">'+inner+'</div>'; }).join('')+'</div>';
+}
+function pastEvRows(rows){ var now=Date.now(); return (rows||[]).filter(function(r){ var e=r&&evt(r.id); return r&&r.status==='published'&&new Date(r.starts_at).getTime()<now&&!(e&&upcoming(e)); }).sort(function(a,b){ return new Date(b.starts_at)-new Date(a.starts_at); }).slice(0,30); }
+function orgSocialsHTML(o){ var h=socialsHTML(o.socials||{}), w=safeUrl(o.website);
+  if(w) h+='<div class="socials"><a class="soc" href="'+esc(w)+'" target="_blank" rel="noopener nofollow"><em>Web</em>'+esc(w.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a></div>';
+  return h; }
+function viewOrg(sl){
+  var o=orgBySlug(sl); if(!o) return ORGS.length?'<a class="back" href="#orgs">← '+t('orgs_t')+'</a>'+emptyBox(t('org_none')):loadingBox();
+  var evs=orgEvents(o.id);
+  var cities={}; evs.forEach(function(e){ cities[cityCC(venue(e.v).city).city]=1; });
+  var on=has(S.orgFollow,o.id);
+  var past=pastHTML('org'+o.id,function(){ return data(sb.from('event_organizers').select('events(id,title,starts_at,venue_id,status)').eq('organizer_id',o.id)).then(function(r){ return pastEvRows(r.map(function(x){ return x.events; })); }); });
+  return '<a class="back" href="#orgs">← '+t('orgs_t')+'</a><p class="kicker">'+t('org_'+o.kind)+'</p><h1>'+esc(o.name)+'</h1>'+
+    '<p class="sub">'+(evs.length?t('org_next_n',{n:evs.length})+(Object.keys(cities).length?' · '+esc(Object.keys(cities).slice(0,4).join(', ')):''):t('org_none'))+'</p>'+
+    orgSocialsHTML(o)+
+    '<div class="row" style="margin-top:14px"><button type="button" class="btn '+(on?'on':'primary')+'" data-act="orgfollow" data-id="'+o.id+'" aria-pressed="'+on+'">'+(on?'✓ '+t('following_btn'):'+ '+t('follow'))+'</button></div>'+
+    orgRatingHTML(o)+
+    '<div class="sec"><h2>'+t('org_dates')+'</h2>'+(evs.length?'<div class="list">'+evs.map(eventCard).join('')+'</div>':emptyBox(t('org_none')))+'</div>'+
+    '<div class="sec"><h2>'+t('past_t')+'</h2>'+past+'</div>';
 }
 function loadCrewCounts(){
   return sb.rpc('crew_counts').then(function(r){ if(r&&r.error) throw r.error; CREWN={}; ((r&&r.data)||[]).forEach(function(x){ CREWN[x.event_id]={c:x.crew||0,r:x.rides||0}; }); if(S.ready) render(false); }).catch(function(){});
@@ -614,7 +687,7 @@ function viewEvent(id){
   var e=evt(id);
   if(!e) return '<a class="back" href="#events">← '+t('back')+'</a><div class="empty">'+t('no_event')+'</div>';
   var d=dayOf(e.off), v=venue(e.v), go=has(S.going,e.id), sv=has(S.saved,e.id), n=S.counts[e.id]||0;
-  var lineup=e.lineup?e.lineup.map(function(x){ return '<div class="person">'+av(x)+'<div class="grow"><strong>'+esc(x)+'</strong></div></div>'; }).join('')+(e.more?'<p class="sub" style="margin:4px 0 0">'+t('and_more',{n:e.more})+'</p>':''):emptyBox(t('lineup_tba'));
+  var lineup=e.lineup?e.lineup.map(function(x){ return '<a class="person plink" href="'+esc(artHref(x))+'">'+av(x)+'<div class="grow"><strong>'+esc(x)+'</strong></div><span class="chev" aria-hidden="true">›</span></a>'; }).join('')+(e.more?'<p class="sub" style="margin:4px 0 0">'+t('and_more',{n:e.more})+'</p>':''):emptyBox(t('lineup_tba'));
   var who;
   if(!S.user) who=emptyBox('<a class="link" href="#login" data-act="loginhere">'+t('login_to_see')+'</a>');
   else if(cache.att[e.id]===undefined){ who=loadingBox(); loadAttendees(e.id); }
@@ -626,7 +699,7 @@ function viewEvent(id){
     '<dl class="facts"><div><dt>'+t('date')+'</dt><dd>'+esc(fmtLong(d))+(e.endDate&&e.endDate!==e.date?' – '+esc(fmtLong(dayOf(e.endOff))):'')+'</dd></div><div><dt>'+t('time')+'</dt><dd>'+(e.time?esc(e.time):t('tba'))+'</dd></div>'+
     '<div><dt>'+t('venue')+'</dt><dd><a href="#club-'+v.id+'">'+esc(v.name)+'</a>, '+esc(v.city)+'</dd></div></dl>'+
     (e.nophone?'<div class="nophone"><div><b>'+t('nophone_t')+'</b><br>'+t('nophone_d')+'</div></div>':'')+
-    '<div class="row" style="margin-top:20px">'+(evPhase(e)==='past'?'':tixCta(e))+'<button type="button" class="btn '+(go?'on':'')+'" data-act="go" data-id="'+e.id+'" aria-pressed="'+go+'">'+(evPhase(e)==='past'?(go?'✓ '+t('was_there_on'):t('was_there')):(go?'✓ '+t('going'):t('go')))+'</button>'+
+    '<div class="row" style="margin-top:20px">'+(evPhase(e)==='past'?'':tixCta(e))+orgIgBtn(e)+'<button type="button" class="btn '+(go?'on':'')+'" data-act="go" data-id="'+e.id+'" aria-pressed="'+go+'">'+(evPhase(e)==='past'?(go?'✓ '+t('was_there_on'):t('was_there')):(go?'✓ '+t('going'):t('go')))+'</button>'+
     '<button type="button" class="btn'+(sv?' on':'')+'" data-act="save" data-id="'+e.id+'" aria-pressed="'+sv+'">'+(sv?'★ '+t('saved_ev'):'☆ '+t('save_ev'))+'</button></div>'+
     checkinHTML(e)+evReviewsHTML(e)+
     '<div class="crewshare"><h2>'+t('crew_t')+'</h2><p class="sub">'+t('crew_sub')+'</p><div class="row">'+
@@ -817,18 +890,81 @@ function viewClub(id){
     '<div class="sec"><h2>'+t('rev_t')+'</h2>'+reviewsHTML(v)+'</div>'+
     '<div class="sec"><h2>'+t('rules_t')+'</h2><dl class="facts" style="margin-top:0">'+facts+'</dl></div>'+
     '<div class="sec"><h2>'+t('aware_t')+'</h2>'+awareHTML(v)+'</div>'+
-    '<div class="sec"><h2>'+t('upcoming')+'</h2>'+(evs.length?'<div class="list" style="margin-top:0">'+evs.map(eventCard).join('')+'</div>':emptyBox(t('no_ev_here')))+'</div>';
+    '<div class="sec"><h2>'+t('upcoming')+'</h2>'+(evs.length?'<div class="list" style="margin-top:0">'+evs.map(eventCard).join('')+'</div>':emptyBox(t('no_ev_here')))+'</div>'+
+    '<div class="sec"><h2>'+t('past_t')+'</h2>'+pastHTML('club'+v.id,function(){ return data(sb.from('events').select('id,title,starts_at,venue_id,status').eq('venue_id',v.id).eq('status','published').lt('starts_at',new Date().toISOString()).order('starts_at',{ascending:false}).limit(30)).then(pastEvRows); })+'</div>';
 }
 
 /* ---------- Views: artists, profiles ---------- */
+/* Artist-Verzeichnis: aus den Line-ups unserer Events (event_lineup) + verifizierte Artist-Profile.
+   Herkunftsland kennen wir nicht. Gefiltert wird ehrlich nach „Spielt in“ (Land der Auftritte). */
+var ART=null, ARTP={};   /* ART: Liste oder 'loading'/'error'; ARTP: verifizierte Profile je Name/ID */
+function artKey(n){ return String(n||'').trim().toLowerCase(); }
+function artHref(n){ return '#artist-'+encodeURIComponent(String(n).trim()); }
+function artSaved(){ try{ return JSON.parse(lsGet('rs-artsave')||'[]'); }catch(e){ return []; } }
+function loadArtists(){
+  ART='loading';
+  function page(from,acc){ /* PostgREST liefert höchstens 1000 Zeilen pro Abruf */
+    return data(sb.from('event_lineup').select('name,artist_id,events(id,starts_at,venue_id,genres,status)').range(from,from+999)).then(function(r){ acc=acc.concat(r); return r.length===1000&&from<9000?page(from+1000,acc):acc; }); }
+  Promise.all([page(0,[]), data(sb.from('profiles').select('id,handle,display_name,avatar_url,city,verified,socials').eq('role','artist').eq('verified',true))]).then(function(res){
+    ARTP={}; res[1].forEach(function(p){ ARTP['id:'+p.id]=p; ARTP[artKey(p.display_name)]=p; });
+    var m={}, now=Date.now();
+    res[0].forEach(function(r){ var ev=r.events; if(!ev||ev.status!=='published'||!r.name) return; var k=artKey(r.name);
+      var a=m[k]=m[k]||{key:k,names:{},genres:{},ccs:{},next:null,n:0,past:0,pid:null};
+      a.names[r.name]=(a.names[r.name]||0)+1; if(r.artist_id) a.pid=r.artist_id;
+      (ev.genres||[]).forEach(function(g){ a.genres[g]=(a.genres[g]||0)+1; });
+      var v=venue(ev.venue_id); if(v) a.ccs[cityCC(v.city).cc]=1;
+      if(new Date(ev.starts_at).getTime()>now-12*3600000){ a.n++; var e=evt(ev.id); if(e&&upcoming(e)&&(!a.next||e.off<a.next.off)) a.next=e; } else a.past++; });
+    res[1].forEach(function(p){ var k=artKey(p.display_name); if(!m[k]) m[k]={key:k,names:{},genres:{},ccs:{},next:null,n:0,past:0,pid:p.id}; m[k].names[p.display_name]=99; });
+    ART=Object.keys(m).map(function(k){ var a=m[k];
+      a.name=Object.keys(a.names).sort(function(x,y){ return a.names[y]-a.names[x]; })[0];
+      a.prof=(a.pid&&ARTP['id:'+a.pid])||ARTP[k]||null;
+      a.glist=Object.keys(a.genres).sort(function(x,y){ return a.genres[y]-a.genres[x]; });
+      return a; });
+    if(/^#artist/.test(location.hash)) render(false);
+  }).catch(function(err){ ART='error'; if(/^#artist/.test(location.hash)) render(false); fail(err); });
+}
+function artByKey(k){ if(!ART||typeof ART==='string') return null; for(var i=0;i<ART.length;i++) if(ART[i].key===k) return ART[i]; return null; }
 function viewArtists(){
-  if(cache.artists===null){
-    cache.artists='loading';
-    data(sb.from('profiles').select('handle,display_name,avatar_url,city,verified').eq('role','artist').eq('verified',true).order('display_name',{ascending:true}))
-      .then(function(r){ cache.artists=r; if(location.hash==='#artists') render(false); }).catch(function(err){ cache.artists='error'; if(location.hash==='#artists') render(false); fail(err); });
-  }
-  var body=cache.artists==='loading'?loadingBox():cache.artists==='error'?errBox():(cache.artists.length?'<div class="grid">'+cache.artists.map(function(a){ return '<a class="acard" href="#u-'+esc(a.handle)+'">'+av(a,52)+'<div><strong>'+esc(a.display_name)+VB+'</strong><p>'+esc(a.city||'')+'</p></div></a>'; }).join('')+'</div>':'<div class="empty">'+t('no_artists')+'</div>');
-  return '<h1>'+t('artists_title')+'</h1><p class="sub">'+t('artists_sub')+'</p>'+body;
+  if(ART===null) loadArtists();
+  var head='<h1>'+t('artists_title')+'</h1><p class="sub">'+t('artists_sub')+'</p>';
+  if(ART==='loading') return head+loadingBox();
+  if(ART==='error') return head+errBox();
+  var A=S.art=S.art||{q:'',g:'',cc:'',saved:false}, q=A.q.trim().toLowerCase(), sv=artSaved();
+  var gs={}, ccs={}; ART.forEach(function(a){ a.glist.forEach(function(g){ gs[g]=1; }); Object.keys(a.ccs).forEach(function(c){ ccs[c]=1; }); });
+  var list=ART.filter(function(a){ return (!q||a.key.indexOf(q)>=0)&&(!A.g||a.genres[A.g])&&(!A.cc||a.ccs[A.cc])&&(!A.saved||has(sv,a.key)); })
+    .sort(function(x,y){ return x.name.localeCompare(y.name,'de',{sensitivity:'base'}); });
+  var opt=function(val,label,cur){ return '<option value="'+esc(val)+'"'+(val===cur?' selected':'')+'>'+esc(label)+'</option>'; };
+  var filters='<div class="filters dirf">'+
+    '<div class="field"><label for="art-q">'+t('dir_search')+'</label><input id="art-q" type="search" autocomplete="off" value="'+esc(A.q)+'" placeholder="'+esc(t('art_search_ph'))+'"></div>'+
+    '<div class="field"><label for="art-g">'+t('art_genre')+'</label><select id="art-g">'+opt('',t('dir_all'),A.g)+Object.keys(gs).sort().map(function(g){ return opt(g,g,A.g); }).join('')+'</select></div>'+
+    '<div class="field"><label for="art-cc">'+t('art_plays_in')+'</label><select id="art-cc">'+opt('',t('dir_all'),A.cc)+Object.keys(ccs).sort().map(function(c){ return opt(c,ccName(c),A.cc); }).join('')+'</select></div>'+
+    '</div><div class="chips" style="margin:0 0 6px"><button type="button" class="chip" data-act="artsavedf" aria-pressed="'+A.saved+'">★ '+t('art_saved_f',{n:sv.length})+'</button></div>';
+  var body='', cur='';
+  list.slice(0,600).forEach(function(a){ var L=dirLetter(a.name); if(L!==cur){ if(cur) body+='</div>'; cur=L; body+='<h3 class="dletter" id="dl-'+L+'">'+L+'</h3><div class="dgrid">'; }
+    body+='<a class="dcard" href="'+esc(artHref(a.name))+'">'+(a.prof?av(a.prof,40):av(a.name,40))+'<div class="grow"><strong>'+esc(a.name)+(a.prof?VB:'')+'</strong><p>'+esc(a.glist.slice(0,2).join(', ')||'–')+'</p><p class="dnext">'+esc(nextTxt(a.next))+'</p></div>'+(a.n?'<span class="tag hot">'+t('org_next_n',{n:a.n})+'</span>':'')+'</a>'; });
+  if(cur) body+='</div>';
+  var letters=list.length>12?'<nav class="azbar" aria-label="A–Z">'+list.map(function(a){ return dirLetter(a.name); }).filter(function(l,i,arr){ return arr.indexOf(l)===i; }).map(function(l){ return '<a href="#artists" data-act="dirjump" data-id="'+l+'">'+l+'</a>'; }).join('')+'</nav>':'';
+  return head+filters+'<p class="count">'+t('art_count',{n:list.length})+(list.length>600?' · '+t('art_more'):'')+'</p>'+letters+'<div class="dirlist">'+(list.length?body:emptyBox(t('none_found')))+'</div>';
+}
+function viewArtist(name){
+  var k=artKey(name), back='<a class="back" href="#artists">← '+t('artists_title')+'</a>';
+  if(ART===null) loadArtists();
+  if(ART==='loading') return back+loadingBox();
+  if(ART==='error') return back+errBox();
+  var a=artByKey(k)||{key:k,name:String(name).trim(),glist:[],ccs:{},prof:ARTP[k]||null};
+  var up=sortedEvents().filter(function(e){ return upcoming(e)&&has(e.lineupLc,k); });
+  var p=a.prof, sv=has(artSaved(),k), fo=p&&followsP(p.id);
+  var past=pastHTML('art:'+k,function(){ return data(sb.from('event_lineup').select('events(id,title,starts_at,venue_id,status)').ilike('name',a.name.replace(/[\\%_]/g,'\\$&'))).then(function(r){ return pastEvRows(r.map(function(x){ return x.events; })); }); });
+  var cc=Object.keys(a.ccs).map(ccName);
+  var btn=p&&(!S.user||S.user.id!==p.id)?'<button type="button" class="btn '+(fo?'on':'primary')+'" data-act="follow" data-id="'+esc(p.id)+'" data-h="'+esc(p.handle)+'" aria-pressed="'+!!fo+'">'+(fo?'✓ '+t('following'):'+ '+t('follow'))+'</button><a class="btn" href="#u-'+esc(p.handle)+'">'+t('art_profile')+'</a>'
+    :'<button type="button" class="btn '+(sv?'on':'primary')+'" data-act="artsave" data-id="'+esc(k)+'" aria-pressed="'+sv+'">'+(sv?'★ '+t('art_saved'):'☆ '+t('art_save'))+'</button>';
+  return back+'<div class="hero">'+(p?av(p,84):av(a.name,84))+'<div><p class="kicker" style="margin:0">'+t('art_kicker')+'</p><h1>'+esc(p?p.display_name:a.name)+(p&&p.verified?VB:'')+'</h1>'+
+    '<p class="sub" style="margin-top:6px">'+(p&&p.city?esc(p.city)+' · ':'')+(a.glist.length?esc(a.glist.slice(0,3).join(', ')):t('art_no_genre'))+'</p></div></div>'+
+    (cc.length?'<p class="sub">'+t('art_plays_in')+': '+esc(cc.join(', '))+'</p>':'')+
+    (p?socialsHTML(p.socials):'<p class="sub" style="font-size:13px">'+t('art_unclaimed')+'</p>')+
+    '<div class="row" style="margin-top:14px">'+btn+'</div>'+
+    '<div class="sec"><h2>'+t('art_next')+'</h2>'+(up.length?'<div class="list" style="margin-top:0">'+up.map(eventCard).join('')+'</div>':emptyBox(t('art_none')))+'</div>'+
+    '<div class="sec"><h2>'+t('past_t')+'</h2>'+past+'</div>';
 }
 function viewProfile(handle){
   var key=handle.toLowerCase();
@@ -1764,6 +1900,7 @@ function route(){
       return {tab:'map',html:viewMap(),map:true};
     case 'club': return {tab:'map',html:viewClub(+arg)};
     case 'artists': return {tab:'home',html:viewArtists()};
+    case 'artist': return {tab:'home',html:viewArtist(arg)};
     case 'u': return {tab:'home',html:viewProfile(arg)};
     case 'orgs': return {tab:'events',html:viewOrgs()};
     case 'org': return {tab:'events',html:viewOrg(arg)};
@@ -1808,7 +1945,7 @@ function render(scroll){
   updateBell();
   updateTabDot();
   /* Fokus in Such-/Chatfeldern über Neuzeichnen behalten */
-  if(aid&&/^(msg-b|pk-q|rv-q|grp-name)$/.test(aid)){ var ne=document.getElementById(aid); if(ne){ ne.focus(); try{ if(asel!=null) ne.setSelectionRange(asel,asel); }catch(e){} } }
+  if(aid&&/^(msg-b|pk-q|rv-q|grp-name|dir-q|art-q)$/.test(aid)){ var ne=document.getElementById(aid); if(ne){ ne.focus(); try{ if(asel!=null) ne.setSelectionRange(asel,asel); }catch(e){} } }
   if(r.map) mountMap();
   if(scroll) window.scrollTo(0,0);
   jumpRate();
@@ -1842,8 +1979,13 @@ document.addEventListener('click',function(ev){
   if(act==='grprename'){ var nn=window.prompt(t('grp_rename_q')); if(!nn||!nn.trim()) return; sb.rpc('rename_group',{p_conv:+id,p_title:nn.trim().slice(0,60)}).then(function(r){ if(r.error) throw r.error; cache.chats=null; loadChats(); }).catch(rpcErr); return; }
   if(act==='retry'){ /* nur Fehlgeschlagenes zurücksetzen, die View lädt es dann neu */
     ['artists','connect','subs'].forEach(function(k){ if(cache[k]==='error') cache[k]=null; });
+    if(ART==='error') ART=null;
     ['profile','crew','rides','chat'].forEach(function(k){ for(var x in cache[k]){ if(cache[k][x]==='error') delete cache[k][x]; } });
     render(false); return; }
+  if(act==='dirtab'){ S.dir={tab:id,q:'',cc:'',city:'',kind:''}; render(false); return; }
+  if(act==='dirjump'){ ev.preventDefault(); var dl=document.getElementById('dl-'+id); if(dl) dl.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  if(act==='artsave'){ var as=artSaved(), ai=as.indexOf(id); if(ai>=0) as.splice(ai,1); else as.push(id); lsSet('rs-artsave',JSON.stringify(as)); buzz(); render(false); return; }
+  if(act==='artsavedf'){ S.art.saved=!S.art.saved; render(false); return; }
   if(act==='orgfollow'){ if(needLogin()) return; var oid=+id, on2=has(S.orgFollow,oid); buzz();
     if(on2) S.orgFollow.splice(S.orgFollow.indexOf(oid),1); else { S.orgFollow.push(oid); toast(t('org_follow_toast')); } render(false);
     data(on2?sb.from('organizer_follows').delete().eq('profile_id',S.user.id).eq('organizer_id',oid):sb.from('organizer_follows').insert({profile_id:S.user.id,organizer_id:oid})).catch(fail); return; }
@@ -1948,6 +2090,11 @@ document.addEventListener('change',function(ev){
   var sel=ev.target.getAttribute&&ev.target.getAttribute('data-sel');
   if(sel){ S[sel]=ev.target.value; render(false); }
   if(ev.target.id==='cp-other'&&ev.target.value){ setCity(ev.target.value); render(false); }
+  if(ev.target.id==='dir-cc'){ S.dir.cc=ev.target.value; S.dir.city=''; render(false); }
+  if(ev.target.id==='dir-city'){ S.dir.city=ev.target.value; render(false); }
+  if(ev.target.id==='dir-kind'){ S.dir.kind=ev.target.value; render(false); }
+  if(ev.target.id==='art-g'){ S.art.g=ev.target.value; render(false); }
+  if(ev.target.id==='art-cc'){ S.art.cc=ev.target.value; render(false); }
   if(ev.target.id==='av-file'&&ev.target.files&&ev.target.files[0]){ uploadAvatar(ev.target.files[0]); ev.target.value=''; }
 });
 document.addEventListener('input',function(ev){
@@ -1956,7 +2103,8 @@ document.addEventListener('input',function(ev){
   if(ev.target.id==='pk-q'||ev.target.id==='rv-q') runPeopleSearch(ev.target);
   if(ev.target.id==='n-venue-q'){ document.getElementById('n-venue').value=''; vpickRender(ev.target); }
   if(ev.target.id==='f-q'){ S.q=ev.target.value; var l=document.getElementById('evlist'); if(l) l.innerHTML=eventsListHTML(); }
-  if(ev.target.id==='org-q'){ S.orgQ=ev.target.value; var tmp=document.createElement('div'); tmp.innerHTML=viewOrgs(); var nl=tmp.querySelector('.orglist'), ol=document.querySelector('.orglist'); if(nl&&ol) ol.innerHTML=nl.innerHTML; }
+  if(ev.target.id==='dir-q'){ S.dir.q=ev.target.value; render(false); }
+  if(ev.target.id==='art-q'){ S.art.q=ev.target.value; render(false); }
 });
 /* Doppelklick/-tipp auf eine Nachricht = ❤️ (wie bei Instagram) */
 document.addEventListener('dblclick',function(ev){
