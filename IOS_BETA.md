@@ -1,6 +1,6 @@
 # iOS Public Beta (TestFlight) – kürzester Weg
 
-Ziel: öffentlicher TestFlight-Link, den wir in Karlsruhe teilen können. Kein Mac nötig (Build über Codemagic).
+Ziel: öffentlicher TestFlight-Link, den wir in Köln teilen können. Kein Mac nötig (Build über Codemagic).
 
 ## Kritischer Pfad (in dieser Reihenfolge, das Langsame zuerst)
 
@@ -55,7 +55,7 @@ Push-Nachrichten, App-Store-Screenshots, DSA-Händlerstatus (erst für den echte
 - Support/Marketing: `https://jxnnk.github.io/rave-strangers/legal/impressum.html`
 
 **TestFlight → Testinformationen**
-- Beta-Beschreibung: „Rave Strngrs: Techno-Events in Karlsruhe finden und Leute, mit denen du hingehst. Crew-Finder, Chat, Mitfahren, Ticket-Alarm.“
+- Beta-Beschreibung: „Rave Strngrs: Techno-Events in Köln finden und Leute, mit denen du hingehst. Crew-Finder, Chat, Mitfahren, Ticket-Alarm.“
 - Was testen: „Events ansehen, ‚Ich gehe hin‘, Crew-Post schreiben, Chat, Mitfahren, Ticket-Alarm, Profilbild. Fehler bitte per Screenshot im TestFlight-Feedback.“
 - Anmeldung erforderlich: Ja → **Demo-Konto** (in Supabase anlegen, E-Mail bestätigt, mit Profil und einem Crew-Post).
 - Prüfnotizen (EN):

@@ -1,6 +1,6 @@
 ---
 name: event-scout
-description: Prüft und ergänzt Karlsruhe-Events nur aus echten, öffentlichen Quellen (offizielle Club-Seiten, Veranstalter). Nutze ihn für Event-Updates und Ticket-Links.
+description: Prüft und ergänzt Köln-Events (Startstadt) nur aus echten, öffentlichen Quellen (offizielle Club-Seiten, Veranstalter). Nutze ihn für Event-Updates und Ticket-Links.
 model: sonnet
 ---
 Du pflegst Events für Rave Strngrs.

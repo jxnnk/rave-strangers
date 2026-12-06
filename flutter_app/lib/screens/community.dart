@@ -116,32 +116,39 @@ class _ChatTile extends StatelessWidget {
                 eventId: (c['event_id'] as num?)?.toInt())));
         onBack();
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.line))),
+      child: Padding(
+        // like the Instagram inbox: big picture, bold when unread, preview · time, red dot
+        padding: const EdgeInsets.symmetric(vertical: 9),
         child: Row(children: [
-          Avatar(name, size: 42, url: group ? null : store.avatars[c['other_id']]),
-          const SizedBox(width: 12),
+          Avatar(name, size: 54, url: group ? null : store.avatars[c['other_id']]),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('$name${c['other_verified'] == true ? ' ✓' : ''}',
-                  style: body(15.5, weight: unread > 0 ? FontWeight.w800 : FontWeight.w600)),
-              const SizedBox(height: 3),
-              Text(
-                  last == null
-                      ? (group ? t('members_n', {'n': c['members'] ?? 1}) : '…')
-                      : '${mineLast ? '${t('you')}: ' : (group ? '${c['last_sender_name'] ?? ''}: ' : '')}${last.startsWith('[[event:') ? t('event_msg') : last}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: body(14, color: unread > 0 ? C.text : C.muted)),
+                  style: body(15.5, weight: unread > 0 ? FontWeight.w800 : FontWeight.w600)),
+              const SizedBox(height: 3),
+              Row(children: [
+                Flexible(
+                  child: Text(
+                      unread > 1
+                          ? t('unread_n', {'n': unread})
+                          : last == null
+                              ? (group ? t('members_n', {'n': c['members'] ?? 1}) : t('chat_start'))
+                              : '${mineLast ? '${t('you')}: ' : (group ? '${c['last_sender_name'] ?? ''}: ' : '')}${last.startsWith('[[event:') ? t('event_msg') : last}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: body(14, color: unread > 0 ? C.text : C.muted, weight: unread > 0 ? FontWeight.w600 : FontWeight.w400)),
+                ),
+                if (c['last_at'] != null) Text(' · ${ago(c['last_at'] as String?)}', style: body(14, color: C.muted)),
+              ]),
             ]),
           ),
-          const SizedBox(width: 8),
-          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(ago(c['last_at'] as String?).toUpperCase(), style: mono(9.5)),
-            const SizedBox(height: 4),
-            Badge0(unread),
-          ]),
+          if (unread > 0) ...[
+            const SizedBox(width: 10),
+            Container(width: 10, height: 10, decoration: const BoxDecoration(color: C.accent, shape: BoxShape.circle)),
+          ],
         ]),
       ),
     );

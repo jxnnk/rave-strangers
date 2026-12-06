@@ -29,7 +29,7 @@ USP in einem Satz: **Nie mehr allein raven. Finde deine Crew, nicht nur die Part
 |---|---|---|
 | 9 | Interner Test im Play Store mit 10–20 Leuten aus der Szene | Jannik |
 | 10 | Apple-Entwicklerkonto (99 €/Jahr) + Codemagic für iOS-Build | Jannik |
-| 11 | Start-Stadt wählen, 3–5 Clubs dort persönlich anschreiben | Jannik |
+| 11 | Start-Stadt Köln: 3–5 Clubs dort persönlich anschreiben | Jannik |
 | 12 | Erste 5 Kurzvideos (Skill `kurzvideo-marketing`) | Claude + Jannik |
 | 13 | Play-Store-Freigabe, Web-App bewerben | beide |
 

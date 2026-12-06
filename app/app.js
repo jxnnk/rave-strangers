@@ -32,7 +32,7 @@ var T={
     signup_exists:'Mit dieser E-Mail gibt es schon ein Konto. Melde dich an oder nutze „Passwort vergessen?“.',
     alarm_set:'Ticket-Alarm',alarm_on:'Ticket-Alarm an',alarm_note:'Noch keine Tickets? Aktivier den Ticket-Alarm, wir sagen dir Bescheid, sobald sie da sind.',alarm_toast:'Ticket-Alarm an. Wir melden uns, sobald es Tickets gibt.',get_tix:'Tickets',inbox_t:'Benachrichtigungen',inbox_empty:'Noch nichts da. Merk dir Events oder folge Clubs. Dann melden wir uns hier, sobald Tickets rauskommen oder neue Termine dazukommen.',note_tickets:'Tickets sind da: {e}',note_new:'Neu bei {v}: {e}',note_rem:'Morgen: {e}',inbox_note:'Push-Nachrichten aufs Handy kommen mit der App. Bis dahin landet alles hier.',
     nav_home:'Home',nav_events:'Events',nav_map:'Karte',nav_artists:'Artists',nav_connect:'Connect',nav_me:'Profil',
-    home_hi:'Was geht',inst_t:'Rave Strngrs als App',inst_sub:'Leg die App auf deinen Startbildschirm. Dann öffnet sie sich wie eine normale App.',inst_btn:'Installieren',inst_ios:'Auf dem iPhone: unten auf Teilen tippen, dann „Zum Home-Bildschirm“.',inst_x:'Später',ride_t:'Mitfahren',ride_sub:'Fährst du mit dem Auto hin und hast Plätze frei? Oder suchst du eine Mitfahrt? Schreib den Fahrer direkt an und teilt euch die Spritkosten.',ride_from:'Abfahrt in',ride_when:'Abfahrtszeit',ride_seats:'Freie Plätze',ride_note:'Hinweis (optional)',ride_note_ph:'z.B. Rückfahrt ca. 6 Uhr, Spritkosten teilen',ride_offer:'Mitfahrt anbieten',ride_none:'Noch keine Mitfahrten. Fährst du hin? Biete Plätze an.',ride_login:'Logg dich ein, um Mitfahrten zu sehen und anzubieten.',ride_line:'{from} → {to}',ride_seats_n:'{n} Plätze frei',ride_seat_1:'1 Platz frei',ride_open:'+ Mitfahrt anbieten',ride_mine:'Deine Fahrt',del_t:'Konto löschen',del_sub:'Löscht dein Profil, deine Zusagen, Crew-Einträge, Nachrichten und Bewertungen endgültig. Das lässt sich nicht rückgängig machen.',del_btn:'Konto endgültig löschen',del_q:'Wirklich löschen? Tipp zur Bestätigung LÖSCHEN ein.',del_word:'LÖSCHEN',del_done:'Dein Konto wurde gelöscht.',crew_find:'Crew finden',crew_find_sub:'Allein unterwegs oder noch Platz in der Gruppe? Schreib kurz, wer du bist. Andere können dich direkt anschreiben.',crew_ph:'z.B. Wir sind zu zweit aus Neukölln und suchen noch Leute zum Vorglühen und Hingehen',crew_post:'Eintragen',crew_del:'Löschen',crew_none:'Noch sucht niemand Anschluss. Trag dich als Erste:r ein.',crew_login:'Logg dich ein, um zu sehen, wer für diesen Abend noch Leute sucht.',crew_mine:'Dein Eintrag',msg_btn:'Nachricht',chats:'Chats',chats_none:'Noch keine Chats. Schreib Leute bei einem Event unter „Crew finden“ an.',chat_ph:'Nachricht …',send:'Senden',chat_safety:'Triff dich zuerst an öffentlichen Orten und teil nur, was du teilen willst.',rate_limited:'Zu viele Nachrichten, warte kurz.',unread_n:'{n} neu',chat_with:'Chat mit {n}',you_:'Du',block_q:'{n} blockieren? Ihr seht euch dann nicht mehr und könnt euch nicht mehr schreiben.',crew_cnt:'{n} suchen Leute',pick_kicker:'Willkommen',pick_t:'Wo ravst du?',pick_sub:'Wähl deine Stadt, dann zeigen wir dir zuerst, was dort läuft. Du kannst sie jederzeit oben ändern.',pick_other:'Andere Stadt',pick_all:'Überall in DE',crew_t:'Wer kommt mit?',crew_sub:'Schick das Event in deine Gruppe. Wer zusagt, sieht, wer noch hingeht.',crew_wa:'In WhatsApp teilen',crew_more:'Teilen …',crew_copy:'Link kopieren',crew_msg:'Kommst du mit? 🖤',crew_going:'{n} gehen schon hin',adm_refs:'Herkunft (30 Tage)',adm_refs_sub:'Besuche über geteilte Links und neue Konten je Quelle.',ref_visits:'Besuche',ref_signups:'Konten',home_hi_name:'Was geht, {n}',home_sub:'Dein Wochenende, News aus der Szene und was neu ist.',home_city:'Stadt',home_all:'Überall',
+    home_hi:'Was geht',inst_t:'Rave Strngrs als App',inst_sub:'Leg die App auf deinen Startbildschirm. Dann öffnet sie sich wie eine normale App.',inst_btn:'Installieren',inst_ios:'Auf dem iPhone: unten auf Teilen tippen, dann „Zum Home-Bildschirm“.',inst_x:'Später',ride_t:'Mitfahren',ride_sub:'Fährst du mit dem Auto hin und hast Plätze frei? Oder suchst du eine Mitfahrt? Schreib den Fahrer direkt an und teilt euch die Spritkosten.',ride_from:'Abfahrt in',ride_when:'Abfahrtszeit',ride_seats:'Freie Plätze',ride_note:'Hinweis (optional)',ride_note_ph:'z.B. Rückfahrt ca. 6 Uhr, Spritkosten teilen',ride_offer:'Mitfahrt anbieten',ride_none:'Noch keine Mitfahrten. Fährst du hin? Biete Plätze an.',ride_login:'Logg dich ein, um Mitfahrten zu sehen und anzubieten.',ride_line:'{from} → {to}',ride_seats_n:'{n} Plätze frei',ride_seat_1:'1 Platz frei',ride_open:'+ Mitfahrt anbieten',ride_mine:'Deine Fahrt',del_t:'Konto löschen',del_sub:'Löscht dein Profil, deine Zusagen, Crew-Einträge, Nachrichten und Bewertungen endgültig. Das lässt sich nicht rückgängig machen.',del_btn:'Konto endgültig löschen',del_q:'Wirklich löschen? Tipp zur Bestätigung LÖSCHEN ein.',del_word:'LÖSCHEN',del_done:'Dein Konto wurde gelöscht.',crew_find:'Crew finden',crew_find_sub:'Allein unterwegs oder noch Platz in der Gruppe? Schreib kurz, wer du bist. Andere können dich direkt anschreiben.',crew_ph:'z.B. Wir sind zu zweit aus Neukölln und suchen noch Leute zum Vorglühen und Hingehen',crew_post:'Eintragen',crew_del:'Löschen',crew_none:'Noch sucht niemand Anschluss. Trag dich als Erste:r ein.',crew_login:'Logg dich ein, um zu sehen, wer für diesen Abend noch Leute sucht.',crew_mine:'Dein Eintrag',msg_btn:'Nachricht',chats:'Chats',chats_none:'Noch keine Chats. Schreib Leute bei einem Event unter „Crew finden“ an.',chat_ph:'Nachricht …',send:'Senden',chat_today:'Heute',chat_yday:'Gestern',chat_profile:'Profil ansehen',chat_opts:'Optionen',send_heart:'Herz senden',chat_start:'Sag Hallo 👋',chat_safety:'Triff dich zuerst an öffentlichen Orten und teil nur, was du teilen willst.',rate_limited:'Zu viele Nachrichten, warte kurz.',unread_n:'{n} neu',chat_with:'Chat mit {n}',you_:'Du',block_q:'{n} blockieren? Ihr seht euch dann nicht mehr und könnt euch nicht mehr schreiben.',crew_cnt:'{n} suchen Leute',pick_kicker:'Willkommen',pick_t:'Wo ravst du?',pick_sub:'Wähl deine Stadt, dann zeigen wir dir zuerst, was dort läuft. Du kannst sie jederzeit oben ändern.',pick_other:'Andere Stadt',pick_all:'Überall in DE',crew_t:'Wer kommt mit?',crew_sub:'Schick das Event in deine Gruppe. Wer zusagt, sieht, wer noch hingeht.',crew_wa:'In WhatsApp teilen',crew_more:'Teilen …',crew_copy:'Link kopieren',crew_msg:'Kommst du mit? 🖤',crew_going:'{n} gehen schon hin',adm_refs:'Herkunft (30 Tage)',adm_refs_sub:'Besuche über geteilte Links und neue Konten je Quelle.',ref_visits:'Besuche',ref_signups:'Konten',home_hi_name:'Was geht, {n}',home_sub:'Dein Wochenende, News aus der Szene und was neu ist.',home_city:'Stadt',home_all:'Überall',
     home_weekend:'Dein Wochenende',home_today:'Heute und morgen',home_weekend_none:'Für dieses Wochenende ist hier noch nichts eingetragen.',home_all_events:'Alle Events',
     home_remind:'Du gehst hin',home_new:'Neu in der App',home_news:'News',home_ticker:'Aus der Szene',home_kicker:'Techno · Deutschland · Heute Nacht',ticker_note:'Schlagzeilen von Groove, Mixmag und DJ Mag. Ein Tipp öffnet den Artikel beim Magazin.',
     no_posts:'Noch keine Beiträge.',post_write:'Beitrag schreiben',post_title:'Überschrift',post_body:'Text',post_link:'Link (optional)',post_publish:'Veröffentlichen',post_done:'Beitrag ist online',
@@ -99,7 +99,7 @@ var T={
     signup_exists:'This email already has an account. Log in or use “Forgot password?”.',
     alarm_set:'Ticket alert',alarm_on:'Ticket alert on',alarm_note:'No tickets yet? Turn on the ticket alert and we will tell you as soon as they are out.',alarm_toast:'Ticket alert on. We will let you know when tickets are out.',get_tix:'Tickets',inbox_t:'Notifications',inbox_empty:'Nothing here yet. Save events or follow clubs and we will tell you here when tickets drop or new dates are added.',note_tickets:'Tickets are out: {e}',note_new:'New at {v}: {e}',note_rem:'Tomorrow: {e}',inbox_note:'Push notifications to your phone arrive with the app. Until then everything lands here.',
     nav_home:'Home',nav_events:'Events',nav_map:'Map',nav_artists:'Artists',nav_connect:'Connect',nav_me:'Profile',
-    home_hi:'What’s up',inst_t:'Rave Strngrs as an app',inst_sub:'Add it to your home screen and it opens like a normal app.',inst_btn:'Install',inst_ios:'On iPhone: tap Share at the bottom, then “Add to Home Screen”.',inst_x:'Later',ride_t:'Ride share',ride_sub:'Driving there with free seats, or looking for a ride? Message the driver directly and split the fuel costs.',ride_from:'Leaving from',ride_when:'Departure',ride_seats:'Free seats',ride_note:'Note (optional)',ride_note_ph:'e.g. Back around 6am, split fuel',ride_offer:'Offer a ride',ride_none:'No rides yet. Driving there? Offer seats.',ride_login:'Log in to see and offer rides.',ride_line:'{from} → {to}',ride_seats_n:'{n} seats free',ride_seat_1:'1 seat free',ride_open:'+ Offer a ride',ride_mine:'Your ride',del_t:'Delete account',del_sub:'Permanently deletes your profile, plans, crew posts, messages and reviews. This cannot be undone.',del_btn:'Delete account permanently',del_q:'Really delete? Type DELETE to confirm.',del_word:'DELETE',del_done:'Your account was deleted.',crew_find:'Find a crew',crew_find_sub:'Going alone or room in your group? Say who you are. Others can message you directly.',crew_ph:'e.g. Two of us from Neukölln, looking for people for pre-drinks and going together',crew_post:'Post',crew_del:'Delete',crew_none:'Nobody is looking yet. Be the first.',crew_login:'Log in to see who is still looking for people for this night.',crew_mine:'Your post',msg_btn:'Message',chats:'Chats',chats_none:'No chats yet. Message people at an event under “Find a crew”.',chat_ph:'Message …',send:'Send',chat_safety:'Meet in public places first and only share what you want to share.',rate_limited:'Too many messages, wait a moment.',unread_n:'{n} new',chat_with:'Chat with {n}',you_:'You',block_q:'Block {n}? You will no longer see or message each other.',crew_cnt:'{n} looking for people',pick_kicker:'Welcome',pick_t:'Where do you rave?',pick_sub:'Pick your city and we show you what is on there first. You can change it any time at the top.',pick_other:'Other city',pick_all:'All of Germany',crew_t:'Who is coming?',crew_sub:'Send the event to your group. Whoever says yes sees who else is going.',crew_wa:'Share on WhatsApp',crew_more:'Share …',crew_copy:'Copy link',crew_msg:'Coming along? 🖤',crew_going:'{n} already going',adm_refs:'Sources (30 days)',adm_refs_sub:'Visits via shared links and new accounts per source.',ref_visits:'Visits',ref_signups:'Accounts',home_hi_name:'What’s up, {n}',home_sub:'Your weekend, news from the scene and what is new.',home_city:'City',home_all:'Everywhere',
+    home_hi:'What’s up',inst_t:'Rave Strngrs as an app',inst_sub:'Add it to your home screen and it opens like a normal app.',inst_btn:'Install',inst_ios:'On iPhone: tap Share at the bottom, then “Add to Home Screen”.',inst_x:'Later',ride_t:'Ride share',ride_sub:'Driving there with free seats, or looking for a ride? Message the driver directly and split the fuel costs.',ride_from:'Leaving from',ride_when:'Departure',ride_seats:'Free seats',ride_note:'Note (optional)',ride_note_ph:'e.g. Back around 6am, split fuel',ride_offer:'Offer a ride',ride_none:'No rides yet. Driving there? Offer seats.',ride_login:'Log in to see and offer rides.',ride_line:'{from} → {to}',ride_seats_n:'{n} seats free',ride_seat_1:'1 seat free',ride_open:'+ Offer a ride',ride_mine:'Your ride',del_t:'Delete account',del_sub:'Permanently deletes your profile, plans, crew posts, messages and reviews. This cannot be undone.',del_btn:'Delete account permanently',del_q:'Really delete? Type DELETE to confirm.',del_word:'DELETE',del_done:'Your account was deleted.',crew_find:'Find a crew',crew_find_sub:'Going alone or room in your group? Say who you are. Others can message you directly.',crew_ph:'e.g. Two of us from Neukölln, looking for people for pre-drinks and going together',crew_post:'Post',crew_del:'Delete',crew_none:'Nobody is looking yet. Be the first.',crew_login:'Log in to see who is still looking for people for this night.',crew_mine:'Your post',msg_btn:'Message',chats:'Chats',chats_none:'No chats yet. Message people at an event under “Find a crew”.',chat_ph:'Message …',send:'Send',chat_today:'Today',chat_yday:'Yesterday',chat_profile:'View profile',chat_opts:'Options',send_heart:'Send a heart',chat_start:'Say hi 👋',chat_safety:'Meet in public places first and only share what you want to share.',rate_limited:'Too many messages, wait a moment.',unread_n:'{n} new',chat_with:'Chat with {n}',you_:'You',block_q:'Block {n}? You will no longer see or message each other.',crew_cnt:'{n} looking for people',pick_kicker:'Welcome',pick_t:'Where do you rave?',pick_sub:'Pick your city and we show you what is on there first. You can change it any time at the top.',pick_other:'Other city',pick_all:'All of Germany',crew_t:'Who is coming?',crew_sub:'Send the event to your group. Whoever says yes sees who else is going.',crew_wa:'Share on WhatsApp',crew_more:'Share …',crew_copy:'Copy link',crew_msg:'Coming along? 🖤',crew_going:'{n} already going',adm_refs:'Sources (30 days)',adm_refs_sub:'Visits via shared links and new accounts per source.',ref_visits:'Visits',ref_signups:'Accounts',home_hi_name:'What’s up, {n}',home_sub:'Your weekend, news from the scene and what is new.',home_city:'City',home_all:'Everywhere',
     home_weekend:'Your weekend',home_today:'Today and tomorrow',home_weekend_none:'Nothing listed here for this weekend yet.',home_all_events:'All events',
     home_remind:'You are going',home_new:'New in the app',home_news:'News',home_ticker:'From the scene',home_kicker:'Techno · Germany · Tonight',ticker_note:'Headlines from Groove, Mixmag and DJ Mag. Tap to read the article on the magazine’s site.',
     no_posts:'No posts yet.',post_write:'Write a post',post_title:'Headline',post_body:'Text',post_link:'Link (optional)',post_publish:'Publish',post_done:'Post is live',
@@ -1143,11 +1143,15 @@ function chatsHTML(){
   if(c===null){ loadChats(); c='loading'; }
   if(c==='loading') return loadingBox();
   if(!c.length) return emptyBox(t('chats_none'));
-  return '<div class="people">'+c.map(function(x){
+  /* Wie die Insta-Postfachliste: großes Bild, fett bei Ungelesenem, Vorschau · Zeit, roter Punkt */
+  return '<div class="chatl">'+c.map(function(x){
     var nm=chatName(x), lb=x.last_body&&/^\[\[event:\d+\]\]$/.test(x.last_body)?t('event_msg'):x.last_body;
-    var last=lb?((x.last_sender===S.user.id?t('you_')+': ':(x.is_group&&x.last_sender_name?x.last_sender_name+': ':''))+lb):(x.is_group?t('members_n',{n:x.members||1}):'');
-    return '<a class="person" href="#chat-'+x.conversation_id+'">'+chatAv(x,nm)+'<div class="grow"><strong>'+esc(nm)+(x.other_verified?VB:'')+(x.is_group?' <span class="tag">'+t(x.event_id?'crew_group':'grp_tag')+'</span>':'')+'</strong><p>'+esc(last.slice(0,80))+'</p></div>'+
-      (x.unread?'<span class="tag hot">'+t('unread_n',{n:x.unread})+'</span>':(x.last_at?'<span class="meta">'+esc(ago(x.last_at))+'</span>':''))+'</a>';
+    var last=lb?((x.last_sender===S.user.id?t('you_')+': ':(x.is_group&&x.last_sender_name?x.last_sender_name+': ':''))+lb):(x.is_group?t('members_n',{n:x.members||1}):t('chat_start'));
+    if(x.unread>1) last=t('unread_n',{n:x.unread});
+    return '<a class="crow'+(x.unread?' un':'')+'" href="#chat-'+x.conversation_id+'">'+av({display_name:nm,avatar_url:x.is_group?null:AVA[x.other_id]},52)+
+      '<div class="grow"><strong>'+esc(nm)+(x.other_verified?VB:'')+(x.is_group?' <span class="tag">'+t(x.event_id?'crew_group':'grp_tag')+'</span>':'')+'</strong>'+
+      '<p><span class="cl">'+esc(last.slice(0,80))+'</span>'+(x.last_at?'<span class="ct"> · '+esc(ago(x.last_at))+'</span>':'')+'</p></div>'+
+      (x.unread?'<b class="udot" aria-label="'+esc(t('unread_n',{n:x.unread}))+'"></b>':'')+'</a>';
   }).join('')+'</div>';
 }
 function chatName(x){ return x.is_group?(x.title||t('crew_group')):(x.other_name||('@'+(x.other_handle||''))); }
@@ -1181,8 +1185,8 @@ function loadChat(cid,quiet){
         if(other&&other.unread){ other.unread=0; S.unread=(cache.chats||[]).reduce(function(a,x){ return a+(x.unread||0); },0); updateTabDot(); updateBell(); }
       }
       if(location.hash==='#chat-'+cid&&changed){
-        var box0=document.getElementById('msgs'), atEnd=!box0||box0.scrollHeight-box0.scrollTop-box0.clientHeight<80;
-        render(false); var box=document.getElementById('msgs'); if(box&&atEnd) box.scrollTop=box.scrollHeight;
+        var atEnd=!document.getElementById('msgs')||chatAtEnd();
+        render(false); if(atEnd) chatToEnd();
       }
     });
   });
@@ -1258,44 +1262,87 @@ function toggleReact(cid,mid,e){
   S.reactPick=null; c.sig=''; render(false);
   data(q).then(function(){ return loadChat(cid,true); }).catch(function(err){ loadChat(cid,true).catch(function(){}); fail(err); });
 }
+function chatSep(iso){ /* Zeit-Trenner zwischen Nachrichten-Blöcken, wie bei Instagram */
+  var d=new Date(iso), p=berlinParts(d), tm=p.time, today=isoOf(0), yday=isoOf(-1);
+  if(p.date===today) return t('chat_today')+' '+tm;
+  if(p.date===yday) return t('chat_yday')+' '+tm;
+  return fmtShort(new Date(p.date+'T12:00:00'))+' '+tm;
+}
+function chatAtEnd(){ return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-120; }
+function chatToEnd(){ window.scrollTo(0,document.documentElement.scrollHeight); }
 function viewChat(cid){
   if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
   if(cache.chats===null) loadChats();
   var c=cache.chat[cid];
   if(!c){ loadChat(cid).catch(function(err){ if(cache.chat[cid]==='loading'){ cache.chat[cid]='error'; if(location.hash==='#chat-'+cid) render(false); } fail(err); }); c='loading'; }
   clearInterval(CHATPOLL); CHATPOLL=setInterval(function(){ if(location.hash!=='#chat-'+cid){ clearInterval(CHATPOLL); return; } if(document.visibilityState!=='hidden') loadChat(cid,true).catch(function(){}); },RT?15000:5000);
-  if(c==='loading') return ''+backLink()+''+loadingBox();
-  if(c==='error') return ''+backLink()+''+errBox();
+  if(c==='loading') return backLink()+loadingBox();
+  if(c==='error') return backLink()+errBox();
   var o=c.other||((cache.chats||[]).filter?(cache.chats||[]).filter(function(x){ return x.conversation_id===cid; })[0]:null);
   var name=o?chatName(o):'Chat', grp=!!(o&&o.is_group), own=grp&&!o.event_id;
   var mem=c.mem||[], others=mem.filter(function(m){ return m.profile_id!==S.user.id; });
+  var op=!grp&&others[0]&&others[0].profiles?others[0].profiles:null; /* die andere Person im 1:1-Chat */
+  var pic=grp?av({display_name:name},36):av(op||{display_name:name,avatar_url:o?AVA[o.other_id]:null},36);
+  var handle=op?op.handle:(o&&o.other_handle);
   /* „Gesehen“ unter meiner letzten Nachricht, wenn sie die neueste ist */
   var last=c.msgs[c.msgs.length-1], seenTxt='';
   if(last&&last.sender===S.user.id&&others.length){
     var seenBy=others.filter(function(m){ return new Date(m.last_read_at)>=new Date(last.created_at); }).length;
     if(seenBy) seenTxt=grp?t('seen_n',{n:seenBy}):t('seen');
   }
-  var msgs=c.msgs.map(function(m,i){ var me=m.sender===S.user.id, who=grp&&!me&&m.profiles?'<b class="who">'+esc(m.profiles.display_name||('@'+m.profiles.handle))+'</b>':'';
-    return '<div class="msg'+(me?' me':'')+'" data-mid="'+m.id+'">'+who+msgHTML(m.body)+'<span>'+esc(ago(m.created_at))+'</span>'+reactHTML(m,c.reac&&c.reac[m.id])+
-      (i===c.msgs.length-1&&seenTxt?'<em class="seen">'+seenTxt+'</em>':'')+'</div>'; }).join('');
-  /* Gemeinsamkeiten + Eisbrecher machen den Anfang leichter */
+  /* Blöcke: gleiche Person, weniger als 5 Minuten Abstand. Trenner mit Uhrzeit nach mehr als 30 Minuten. */
+  var html='', ms=c.msgs;
+  ms.forEach(function(m,i){
+    var pv=ms[i-1], nx=ms[i+1], tt=new Date(m.created_at).getTime();
+    var sep=!pv||tt-new Date(pv.created_at).getTime()>30*60000;
+    var first=sep||pv.sender!==m.sender||tt-new Date(pv.created_at).getTime()>5*60000;
+    var nsep=!nx||new Date(nx.created_at).getTime()-tt>30*60000;
+    var lastG=nsep||nx.sender!==m.sender||new Date(nx.created_at).getTime()-tt>5*60000;
+    var me=m.sender===S.user.id, p=m.profiles||{};
+    if(sep) html+='<div class="tsep">'+esc(chatSep(m.created_at))+'</div>';
+    html+='<div class="mrow'+(me?' me':'')+(first?' gf':'')+(lastG?' gl':'')+'">'+
+      (me?'':'<span class="mav">'+(lastG?(p.handle?'<a href="#u-'+esc(p.handle)+'" tabindex="-1">'+av(p,28)+'</a>':av(p,28)):'')+'</span>')+
+      '<div class="mcol">'+(grp&&!me&&first?'<b class="who">'+esc(p.display_name||('@'+(p.handle||'')))+'</b>':'')+
+      '<div class="msg'+(me?' me':'')+(m.tmp?' tmp':'')+'" data-mid="'+m.id+'" title="'+esc(chatSep(m.created_at))+'">'+msgHTML(m.body)+'</div>'+
+      (m.tmp?'':reactHTML(m,c.reac&&c.reac[m.id]))+
+      (i===ms.length-1&&seenTxt?'<em class="seen">'+seenTxt+'</em>':'')+'</div></div>';
+  });
+  /* Anfang des Chats wie bei Instagram: Bild, Name, Profil-Knopf, Gemeinsamkeiten, Sicherheit */
   var common=(!grp&&o&&o.other_id)?commonEvents(o.other_id):[];
-  var commonBox=common.length?'<p class="common">'+t('common_t')+' '+common.slice(0,3).map(function(e){ return '<a class="link" href="#event-'+e.id+'">'+esc(e.title)+'</a>'; }).join(', ')+'</p>':'';
+  var intro='<div class="chintro">'+(grp?av({display_name:name},72):av(op||{display_name:name,avatar_url:o?AVA[o.other_id]:null},72))+
+    '<strong>'+esc(name)+(o&&o.other_verified?VB:'')+'</strong>'+
+    '<p>'+(grp?t('members_n',{n:mem.length||(o&&o.members)||1}):(handle?'@'+esc(handle):''))+'</p>'+
+    (handle&&!grp?'<a class="btn small" href="#u-'+esc(handle)+'">'+t('chat_profile')+'</a>':'')+
+    (grp&&o.event_id?'<a class="btn small" href="#event-'+o.event_id+'">'+t('open')+'</a>':'')+
+    (common.length?'<p class="common">'+t('common_t')+' '+common.slice(0,3).map(function(e){ return '<a class="link" href="#event-'+e.id+'">'+esc(e.title)+'</a>'; }).join(', ')+'</p>':'')+
+    '<p class="chsafe">'+t('chat_safety')+'</p></div>';
   var ices=(common.length?[t('ice_ev',{e:common[0].title})]:[]).concat([t('ice_1'),t('ice_2'),t('ice_3'),t('ice_4')]).slice(0,4);
-  var iceBox=c.msgs.length<2?'<div class="ice"><p class="kicker">'+t('ice_t')+'</p><div class="chips">'+ices.map(function(x){ return '<button type="button" class="chip" data-act="ice" data-t="'+esc(x)+'">'+esc(x)+'</button>'; }).join('')+'</div></div>':'';
-  var memBox=grp&&mem.length?'<details class="more grpmem"><summary>'+t('grp_members')+' ('+mem.length+')</summary><div class="people">'+mem.map(function(m){ var p=m.profiles||{}; return p.handle?'<a class="person" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+(p.verified?VB:'')+'</strong><p>@'+esc(p.handle)+'</p></div></a>':''; }).join('')+'</div></details>':'';
-  return ''+backLink()+'<h1 class="chath">'+(o&&o.other_handle?'<a href="#u-'+esc(o.other_handle)+'">'+esc(name)+'</a>':esc(name))+(o&&o.other_verified?VB:'')+'</h1>'+
-    (grp?'<p class="sub">'+t('members_n',{n:mem.length||o.members||1})+'</p>':'')+commonBox+memBox+
-    '<p class="sub">'+t('chat_safety')+'</p><div class="msgs" id="msgs">'+(msgs||emptyBox('👋'))+'</div>'+iceBox+
-    '<form class="sendbar" data-form="msg" data-id="'+cid+'"><label class="sr" for="msg-b">'+t('chat_ph')+'</label><input id="msg-b" name="body" maxlength="2000" autocomplete="off" placeholder="'+esc(t('chat_ph'))+'" value="'+esc((S.draft&&S.draft[cid])||'')+'" required><button class="btn primary" type="submit">'+t('send')+'</button></form>'+
-    (grp?'<div class="sec"><div class="row">'+(o.event_id?'<a class="btn small" href="#event-'+o.event_id+'">'+t('open')+'</a>':'')+
-      (own?'<a class="btn small" href="#addgrp-'+cid+'">+ '+t('grp_add')+'</a><button type="button" class="btn small" data-act="grprename" data-id="'+cid+'">'+t('grp_rename')+'</button>':'')+
-      '<button type="button" class="btn small" data-act="leavegrp" data-id="'+cid+'">'+t('leave_group')+'</button></div><p class="sub">'+t('safety_note')+'</p></div>':'')+
-    (o&&!grp?'<div class="sec"><div class="row"><button type="button" class="btn small" data-act="blockq" data-id="'+esc(o.other_id)+'" data-name="'+esc(name)+'">'+t('block')+'</button></div>'+reportForm('profile',o.other_id)+'</div>':'');
+  var iceBox=ms.length<2?'<div class="ice"><p class="kicker">'+t('ice_t')+'</p><div class="chips">'+ices.map(function(x){ return '<button type="button" class="chip" data-act="ice" data-t="'+esc(x)+'">'+esc(x)+'</button>'; }).join('')+'</div></div>':'';
+  var memList=grp&&mem.length?'<p class="kicker" style="margin:14px 0 4px">'+t('grp_members')+' ('+mem.length+')</p><div class="people">'+mem.map(function(m){ var p=m.profiles||{}; return p.handle?'<a class="person" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+(p.verified?VB:'')+'</strong><p>@'+esc(p.handle)+'</p></div></a>':''; }).join('')+'</div>':'';
+  var menu='<details class="chmenu"><summary aria-label="'+esc(t('chat_opts'))+'">⋯</summary><div class="chmenu-b">'+
+    (grp?(own?'<a class="btn small" href="#addgrp-'+cid+'">+ '+t('grp_add')+'</a><button type="button" class="btn small" data-act="grprename" data-id="'+cid+'">'+t('grp_rename')+'</button>':'')+
+      '<button type="button" class="btn small" data-act="leavegrp" data-id="'+cid+'">'+t('leave_group')+'</button><p class="sub">'+t('safety_note')+'</p>'+memList
+    :(o?'<button type="button" class="btn small" data-act="blockq" data-id="'+esc(o.other_id)+'" data-name="'+esc(name)+'">'+t('block')+'</button>'+reportForm('profile',o.other_id):''))+
+    '</div></details>';
+  var whoLink=handle&&!grp?'href="#u-'+esc(handle)+'"':'';
+  return '<div class="chatwrap"><header class="chathead"><a class="cback" href="'+esc(S.backH||'#connect')+'" aria-label="'+esc(t('back'))+'">←</a>'+
+    '<a class="chwho" '+whoLink+'>'+pic+'<span><strong>'+esc(name)+(o&&o.other_verified?VB:'')+'</strong><small>'+(grp?t('members_n',{n:mem.length||(o&&o.members)||1}):(handle?'@'+esc(handle):''))+'</small></span></a>'+menu+'</header>'+
+    '<div class="msgs" id="msgs">'+intro+html+'</div><div class="sendwrap">'+iceBox+
+    '<form class="sendbar" data-form="msg" data-id="'+cid+'"><label class="sr" for="msg-b">'+t('chat_ph')+'</label><input id="msg-b" name="body" maxlength="2000" autocomplete="off" enterkeyhint="send" placeholder="'+esc(t('chat_ph'))+'" value="'+esc((S.draft&&S.draft[cid])||'')+'" required>'+
+    '<button class="sbtn" type="submit">'+t('send')+'</button><button class="hbtn" type="button" data-act="sendheart" data-id="'+cid+'" aria-label="'+esc(t('send_heart'))+'">❤️</button></form></div></div>';
+}
+function sendMsg(cid,body,inp){
+  var c=cache.chat[cid]; if(S.draft) delete S.draft[cid];
+  if(c&&typeof c==='object'){ c.msgs.push({id:'tmp'+Date.now(),tmp:true,sender:S.user.id,body:body,created_at:new Date().toISOString(),profiles:null}); c.sig=''; render(false); chatToEnd(); }
+  if(S.draft) delete S.draft[cid];
+  return data(sb.from('messages').insert({conversation_id:cid,sender:S.user.id,body:body.slice(0,2000)})).then(function(){ return loadChat(cid,true); })
+    .then(function(){ var i2=document.getElementById('msg-b'); if(i2&&inp) i2.focus(); chatToEnd(); })
+    .catch(function(err){ if(c&&typeof c==='object'){ c.msgs=c.msgs.filter(function(m){ return !m.tmp; }); c.sig=''; render(false); var i3=document.getElementById('msg-b'); if(i3&&inp) i3.value=body; }
+      toast(/rate_limited/.test(err&&err.message||'')?t('rate_limited'):t('err_generic')); });
 }
 function viewChats(){
   if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
-  return '<a class="back" href="#connect">← '+t('connect_title')+'</a><h1>'+t('chats')+'</h1><div class="row"><a class="btn small primary" href="#newgroup">+ '+t('grp_new')+'</a></div><div class="sec">'+chatsHTML()+'</div>';
+  return '<a class="back" href="#connect">← '+t('connect_title')+'</a><div class="chatsh"><h1>'+t('chats')+'</h1><a class="btn small primary" href="#newgroup">+ '+t('grp_new')+'</a></div>'+chatsHTML();
 }
 
 /* ---------- Raver suchen, Gruppen anlegen ---------- */
@@ -1664,6 +1711,7 @@ function viewAdmin(){
 /* ---------- Map: MapLibre GL (GPU) on OpenFreeMap vector tiles, restyled grey ---------- */
 var ML=null, MLDIV=null, MLREADY=false, MLFAIL=false, MLWANT=null;
 var DE_BOUNDS=[[5.6,47.1],[15.3,55.1]];
+var HOME={lon:6.9603,lat:50.9375,z:11.5}; /* Startstadt Köln: Karte startet hier, solange kein Standort freigegeben ist */
 var MAPSTYLE='https://tiles.openfreemap.org/styles/positron';
 function mapEvents(){ return EVENTS.filter(function(e){ return inWindow(e) && (!S.genre || e.genres.indexOf(S.genre)>-1); }).sort(function(a,b){ return a.off-b.off; }); }
 function venueEvents(id,list){ return (list||mapEvents()).filter(function(e){ return e.v===id; }); }
@@ -1817,7 +1865,7 @@ function createMap(){
   document.getElementById('mapslot').appendChild(MLDIV);
   var go=function(style){
     try{
-      ML=new maplibregl.Map({container:MLDIV,style:style,bounds:DE_BOUNDS,fitBoundsOptions:{padding:20},maxBounds:[[1.5,45],[19.5,57]],minZoom:4.5,maxZoom:17,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,touchPitch:false});
+      ML=new maplibregl.Map({container:MLDIV,style:style,center:[HOME.lon,HOME.lat],zoom:HOME.z,maxBounds:[[1.5,45],[19.5,57]],minZoom:4.5,maxZoom:17,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,touchPitch:false});
       ML.touchZoomRotate.disableRotation();
       ML.on('load',function(){ ML.resize(); addVenueLayers(); mapLocate(false); });
       /* once the user moves the map, the start position must not jump anymore */
@@ -1939,6 +1987,7 @@ function render(scroll){
   var r=route();
   if(r.tab==='home'&&showWelcomeGate()) r={tab:'home',html:viewLogin(true)};
   document.body.classList.toggle('gated',r.html.indexOf('welcome gate')>=0);
+  document.body.classList.toggle('chatpage',r.html.indexOf('<div class="chatwrap"')===0);
   document.getElementById('tabs').innerHTML=['home','events','map','connect','me'].map(function(k){
     return '<a href="#'+k+'"'+(r.tab===k?' aria-current="page"':'')+'>'+ICONS[k]+'<span>'+t('nav_'+k)+'</span></a>'; }).join('');
   view.innerHTML=r.html+'<footer>'+t('footer')+'</footer>';
@@ -1982,6 +2031,7 @@ document.addEventListener('click',function(ev){
     if(ART==='error') ART=null;
     ['profile','crew','rides','chat'].forEach(function(k){ for(var x in cache[k]){ if(cache[k][x]==='error') delete cache[k][x]; } });
     render(false); return; }
+  if(act==='sendheart'){ sendMsg(+id,'❤️'); return; }
   if(act==='dirtab'){ S.dir={tab:id,q:'',cc:'',city:'',kind:''}; render(false); return; }
   if(act==='dirjump'){ ev.preventDefault(); var dl=document.getElementById('dl-'+id); if(dl) dl.scrollIntoView({behavior:'smooth',block:'start'}); return; }
   if(act==='artsave'){ var as=artSaved(), ai=as.indexOf(id); if(ai>=0) as.splice(ai,1); else as.push(id); lsSet('rs-artsave',JSON.stringify(as)); buzz(); render(false); return; }
@@ -2230,10 +2280,7 @@ document.addEventListener('submit',function(ev){
   } else if(kind==='msg'){
     var mb=String(fd.get('body')||'').trim(), mcid=+f.getAttribute('data-id');
     if(!mb) return;
-    var inp=f.querySelector('input'); if(inp) inp.value=''; if(S.draft) delete S.draft[mcid];
-    data(sb.from('messages').insert({conversation_id:mcid,sender:S.user.id,body:mb.slice(0,2000)})).then(function(){ return loadChat(mcid,true); })
-      .then(function(){ var i2=document.getElementById('msg-b'); if(i2) i2.focus(); })
-      .catch(function(err){ if(inp) inp.value=mb; toast(/rate_limited/.test(err&&err.message||'')?t('rate_limited'):t('err_generic')); });
+    var inp=f.querySelector('input'); if(inp) inp.value=''; sendMsg(mcid,mb,inp);
   } else if(kind==='report'){
     if(needLogin()) return;
     /* Einheitliches Schema mit der Flutter-App (DB 030): kind + ref_id/target_user, reason als Code */

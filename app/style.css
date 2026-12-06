@@ -550,3 +550,67 @@ a.prow:hover{background:var(--surface)}
 .plink .chev{color:var(--muted);font-size:22px;line-height:1}
 .plink:hover strong{color:var(--accent)}
 .dirf input{width:100%}
+
+/* ---------- Chat im Insta-Stil (eckig nach DESIGN.md) ---------- */
+body.chatpage .banner,body.chatpage footer{display:none}
+.chathead{position:sticky;top:58px;z-index:15;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;margin:0 -2px}
+.cback{font-size:22px;line-height:1;padding:6px 8px;color:var(--text)}
+.chwho{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.chwho span{display:flex;flex-direction:column;min-width:0}
+.chwho strong{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chwho small{font-size:12.5px;color:var(--muted)}
+.chmenu{position:relative}
+.chmenu>summary{list-style:none;cursor:pointer;font-size:22px;line-height:1;padding:6px 10px;color:var(--text)}
+.chmenu>summary::-webkit-details-marker{display:none}
+.chmenu-b{position:absolute;right:0;top:calc(100% + 6px);width:min(320px,86vw);max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line-2);padding:12px;display:flex;flex-direction:column;gap:8px;z-index:30}
+.chmenu-b .btn{justify-content:flex-start}
+.msgs{display:block;max-height:none;overflow:visible;margin:0;padding:0 0 8px}
+.chintro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.chintro strong{font-size:19px;margin-top:4px}
+.chintro p{margin:0;color:var(--muted);font-size:14px}
+.chintro .chsafe{font-size:12.5px;max-width:34ch;margin-top:6px}
+.tsep{text-align:center;font-size:12px;font-weight:600;color:var(--muted);margin:18px 0 8px}
+.mrow{display:flex;align-items:flex-end;gap:8px;margin-top:2px}
+.mrow.gf{margin-top:10px}
+.mrow.me{justify-content:flex-end}
+.mav{flex:0 0 28px;width:28px;align-self:flex-end}
+.mav:empty{height:1px}
+.mcol{display:flex;flex-direction:column;max-width:min(78%,520px);min-width:0}
+.mrow.me .mcol{align-items:flex-end}
+.mcol .who{font-size:12px;color:var(--muted);margin:0 0 3px 2px;font-weight:600}
+.msg,.msg.me{max-width:100%;align-self:auto;padding:9px 13px;border:0;background:var(--surface-2);color:var(--text)}
+.msg.me{background:var(--accent);color:var(--accent-ink)}
+.msg.me p{color:var(--accent-ink)}
+.msg.tmp{opacity:.6}
+.msg p{font-size:15.5px;line-height:1.35}
+.msg .evmsg{color:inherit}
+.mcol .reacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0 0}
+.mcol .reacts:not(:has(.rchip)) .radd{opacity:0}
+.mrow:hover .radd,.mcol .radd:focus-visible,.mcol .radd[aria-expanded=true]{opacity:.8}
+.mcol .seen{font-style:normal;font-size:11.5px;color:var(--muted);margin-top:3px}
+.sendbar{align-items:center;gap:0;border:1px solid var(--line-2);background:var(--surface);padding:0 4px 0 0;margin:8px 0 10px}
+.sendbar input{border:0;background:transparent;padding:13px 14px;min-width:0}
+.sendbar input:focus{outline:0}
+.sendbar:focus-within{border-color:var(--text)}
+.sbtn,.hbtn{border:0;background:none;cursor:pointer;padding:8px 12px;font-weight:700;font-size:15px}
+.sbtn{color:var(--accent)}
+.hbtn{font-size:20px}
+.sendbar input:placeholder-shown~.sbtn{display:none}
+.sendbar input:not(:placeholder-shown)~.hbtn{display:none}
+.chatsh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chatl{margin-top:8px}
+.crow{display:flex;align-items:center;gap:14px;padding:10px 4px}
+.crow:hover{background:var(--surface)}
+.crow .grow{min-width:0;flex:1}
+.crow strong{font-size:15.5px;font-weight:600}
+.crow p{margin:2px 0 0;font-size:14px;color:var(--muted);display:flex;min-width:0}
+.crow .cl{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.crow .ct{flex:0 0 auto;white-space:pre}
+.crow.un strong{font-weight:800}
+.crow.un p{color:var(--text);font-weight:600}
+.udot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+body.chatpage{padding-bottom:0}
+.sendwrap{position:sticky;bottom:0;z-index:14;background:var(--bg);padding:6px 0 calc(10px + env(safe-area-inset-bottom, 0px))}
+.sendwrap .sendbar{position:static;margin:0}
+.sendwrap .ice{margin:0 0 8px}
+@media (max-width:720px){body.chatpage nav.tabs{display:none}.chathead{top:58px}}

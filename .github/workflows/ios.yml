@@ -70,7 +70,7 @@ jobs:
           echo "DEV=$DEV" >> "$GITHUB_ENV"
           xcrun simctl boot "$DEV"
           xcrun simctl bootstatus "$DEV" -b
-          xcrun simctl location "$DEV" set 49.0094,8.4044   # Karlsruhe
+          xcrun simctl location "$DEV" set 50.9375,6.9603   # Köln (Startstadt)
       - name: App starten, Screenshot, Absturz-Check
         run: |
           xcrun simctl install "$DEV" build/ios/iphonesimulator/Runner.app

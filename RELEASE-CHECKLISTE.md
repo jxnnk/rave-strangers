@@ -12,7 +12,7 @@ Priorität: **A** = vor der Beta · **B** = vor dem Store-Release · **C** = dan
 - [ ] A Google-Play-Konto (25 $) + Identität bestätigen
 - [ ] A 12 Tester für den geschlossenen Test über 14 Tage finden (Pflicht für neue private Konten)
 - [ ] A Supabase: „Leaked password protection“ + 2FA
-- [ ] A Karlsruhe-Events vollständig (nur offizielle Quellen)
+- [ ] A Köln-Events vollständig (nur offizielle Quellen)
 - [ ] B AVV (Auftragsverarbeitung) mit Supabase abschließen
 - [ ] B Play-Store-Eintrag + Formular „Datensicherheit“
 - [ ] B Altersfreigabe 18+ (IARC)

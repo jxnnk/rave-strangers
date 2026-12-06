@@ -45,6 +45,11 @@ Future<String?> locateCity(BuildContext context) async {
       return null;
     }
     final km = math.sqrt(bd) * 111;
+    if (km > 300) {
+      // z. B. Emulator in Kalifornien oder Urlaub: nicht irgendeine deutsche Stadt setzen
+      if (context.mounted) toast(context, t('loc_outside'));
+      return null;
+    }
     if (context.mounted) toast(context, km > 60 ? t('loc_far', {'c': best.city}) : t('loc_ok', {'c': best.city}));
     store.setHere(best.city);
     return best.city;
@@ -107,6 +112,7 @@ Future<void> autoLocate(BuildContext context) async {
         await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 15)),
         );
+    if (kmToNearestVenue(pos.latitude, pos.longitude) > 300) return; // outside our area
     store.setHere(_nearestCity(pos));
   } catch (_) {}
 }
@@ -129,6 +135,56 @@ Future<(double, double)?> currentLatLon() async {
     }
     return pos == null ? null : (pos.latitude, pos.longitude);
   } catch (_) {
+    return null;
+  }
+}
+
+/// Startstadt: ohne Standortfreigabe startet die Karte hier (Köln, Dom/Altstadt).
+const homeLat = 50.9375, homeLon = 6.9603, homeZoom = 11.5;
+
+/// Distance in km to the nearest venue we know. Far away (e.g. an emulator in California) = outside our area.
+double kmToNearestVenue(double lat, double lon) {
+  var bd = double.infinity;
+  final k = math.cos(lat * math.pi / 180);
+  for (final v in store.venues.values) {
+    final dx = (v.lon - lon) * k, dy = v.lat - lat;
+    final d = dx * dx + dy * dy;
+    if (d < bd) bd = d;
+  }
+  return bd == double.infinity ? double.infinity : math.sqrt(bd) * 111;
+}
+
+/// "Mein Standort" button on the map: the tap is the user's wish, so we may ask for permission here.
+/// Position is only used on the device, never stored (rule 7).
+Future<(double, double)?> locateMe(BuildContext context) async {
+  try {
+    if (!await Geolocator.isLocationServiceEnabled()) {
+      if (context.mounted) toast(context, t('loc_off'));
+      return null;
+    }
+    var perm = await Geolocator.checkPermission();
+    if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+    if (perm == LocationPermission.deniedForever) {
+      if (context.mounted) toast(context, t('loc_settings'));
+      await Geolocator.openAppSettings();
+      return null;
+    }
+    if (perm != LocationPermission.whileInUse && perm != LocationPermission.always) {
+      if (context.mounted) toast(context, t('loc_denied'));
+      return null;
+    }
+    final p = await currentLatLon();
+    if (p == null) {
+      if (context.mounted) toast(context, t('loc_fail'));
+      return null;
+    }
+    if (kmToNearestVenue(p.$1, p.$2) > 300) {
+      if (context.mounted) toast(context, t('loc_outside'));
+      return null;
+    }
+    return p;
+  } catch (_) {
+    if (context.mounted) toast(context, t('loc_fail'));
     return null;
   }
 }

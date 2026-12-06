@@ -44,6 +44,7 @@ class _MapScreenState extends State<MapScreen> {
   bool _onlyEvents = true; // ~1200 clubs: start with the ones that have events
   bool _names = false;
   int? _selected;
+  LatLng? _me; // own position, only in memory (rule 7)
 
   @override
   void initState() {
@@ -64,10 +65,23 @@ class _MapScreenState extends State<MapScreen> {
     if (tabIndex.value != 2) return;
     final p = await currentLatLon();
     if (p == null || !mounted || tabIndex.value != 2) return;
-    if (_useApple) return _apple.currentState?.moveTo(p.$1, p.$2, 11.5);
+    if (kmToNearestVenue(p.$1, p.$2) > 300) return; // outside our area: stay on Köln
+    _goTo(p);
+  }
+
+  void _goTo((double, double) p) {
+    setState(() => _me = LatLng(p.$1, p.$2));
+    if (_useApple) return _apple.currentState?.moveTo(p.$1, p.$2, 12.5);
     try {
-      _ctrl.move(LatLng(p.$1, p.$2), 11.5);
+      _ctrl.move(LatLng(p.$1, p.$2), 12.5);
     } catch (_) {} // map not rendered yet
+  }
+
+  /// "Mein Standort": asks for permission if needed, then jumps there.
+  Future<void> _locate() async {
+    HapticFeedback.selectionClick();
+    final p = await locateMe(context);
+    if (p != null && mounted) _goTo(p);
   }
 
   void _zoomBy(double delta) {
@@ -116,8 +130,8 @@ class _MapScreenState extends State<MapScreen> {
           FlutterMap(
             mapController: _ctrl,
             options: MapOptions(
-              initialCenter: const LatLng(51.15, 10.4),
-              initialZoom: 5.7,
+              initialCenter: const LatLng(homeLat, homeLon),
+              initialZoom: homeZoom,
               minZoom: 4.5,
               maxZoom: 17,
               backgroundColor: const Color(0xFF262628),
@@ -194,6 +208,30 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                   ),
               ]),
+              if (_me != null)
+                MarkerLayer(markers: [
+                  Marker(
+                    point: _me!,
+                    width: 26,
+                    height: 26,
+                    child: IgnorePointer(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0x334DA3FF),
+                          border: Border.all(color: const Color(0x664DA3FF)),
+                        ),
+                        alignment: Alignment.center,
+                        child: Container(
+                          width: 13,
+                          height: 13,
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle, color: const Color(0xFF4DA3FF), border: Border.all(color: Colors.white, width: 2)),
+                        ),
+                      ),
+                    ),
+                  ),
+                ]),
             ],
           ),
           // top bar: title, legend, filter
@@ -244,6 +282,8 @@ class _MapScreenState extends State<MapScreen> {
                     _MapBtn(Icons.remove, () => _zoomBy(-1)),
                     Container(width: 42, height: 1, color: C.line2),
                     _MapBtn(Icons.crop_free, () => _useApple ? _apple.currentState?.reset() : _ctrl.move(const LatLng(51.15, 10.4), 5.7)),
+                    Container(width: 42, height: 1, color: C.line2),
+                    _MapBtn(Icons.my_location, _locate, label: t('loc_me')),
                   ]),
                 ),
               ),
@@ -303,10 +343,11 @@ class _Dot extends StatelessWidget {
 class _MapBtn extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
-  const _MapBtn(this.icon, this.onTap);
+  final String? label;
+  const _MapBtn(this.icon, this.onTap, {this.label});
   @override
   Widget build(BuildContext context) => Material(
         color: const Color(0xEB111113),
-        child: InkWell(onTap: onTap, child: SizedBox(width: 42, height: 42, child: Icon(icon, size: 20, color: C.text))),
+        child: InkWell(onTap: onTap, child: SizedBox(width: 42, height: 42, child: Icon(icon, size: 20, color: C.text, semanticLabel: label))),
       );
 }

@@ -6,7 +6,7 @@ Lies diese Datei zuerst. Danach `LAUNCH.md` (Plan), `RELEASE-CHECKLISTE.md` (wer
 **Rave Strngrs** (offizieller Name und Logo, ohne Vokale; App-Store-Name „Rave Strngrs“) – Techno-Community-App für Deutschland.
 Technische Namen bleiben: Repo/URL `rave-strangers`, Mail `rave-strangers@mail.de`, Bundle-ID `de.ravestrangers…`.
 USP: „Nie mehr allein raven. Finde deine Crew, nicht nur die Party.“
-Startstadt: **Karlsruhe**, danach Berlin. Launch-Ziel: so bald wie möglich.
+Startstadt: **Köln**, danach Berlin. Karte (Web + App) startet ohne Standortfreigabe auf Köln. Launch-Ziel: so bald wie möglich.
 
 ## Aufbau
 | Ordner | Inhalt |
@@ -88,7 +88,7 @@ Vor größeren Änderungen daran kurz im Chat Bescheid geben.
 | Push-Nachrichten (Firebase) | – |
 | Profilbilder (Supabase Storage) | erledigt (Web + Flutter, Migration 025) |
 | App-Icon + Markenpaket | erledigt: Icon 09C2 + Wortmarke 03, alles in `branding/` (Übersicht `markenpaket-uebersicht.png`); App-Icons via `flutter_app/branding/build_icons.sh`, Android via `tool/prepare_android.sh` |
-| Karlsruhe-Events vollständig machen (nur echte Quellen) | – |
+| Köln-Events vollständig machen (nur echte Quellen) | – |
 | Impressum, Datenschutz, AGB | erledigt (Kontakt: rave-strangers@mail.de) |
 | iOS-Beta: Apple-Konto, Codemagic (siehe IOS_BETA.md); Migration 026 ist schon aktiv | Jannik (Konto) + Fero |
 | iOS Public Beta über TestFlight + Codemagic (siehe `IOS_BETA.md`) | Claude: `codemagic.yaml` steht; Melden-Funktion + Datenschutz-Seite offen |

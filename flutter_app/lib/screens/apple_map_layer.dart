@@ -7,6 +7,7 @@ import 'package:apple_maps_flutter/apple_maps_flutter.dart' as am;
 import 'package:flutter/material.dart';
 
 import '../data.dart';
+import '../locate.dart';
 import '../theme.dart';
 
 const _home = am.LatLng(51.15, 10.4);
@@ -144,7 +145,7 @@ class AppleMapLayerState extends State<AppleMapLayer> {
   @override
   Widget build(BuildContext context) {
     return am.AppleMap(
-      initialCameraPosition: const am.CameraPosition(target: _home, zoom: _homeZoom),
+      initialCameraPosition: const am.CameraPosition(target: am.LatLng(homeLat, homeLon), zoom: homeZoom),
       onMapCreated: (c) => _ctrl = c,
       minMaxZoomPreference: const am.MinMaxZoomPreference(4.5, 17),
       rotateGesturesEnabled: false,
