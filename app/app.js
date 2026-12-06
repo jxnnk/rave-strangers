@@ -61,7 +61,7 @@ var T={
     approx:'Position ungefähr',zoom_in:'Vergrößern',zoom_out:'Verkleinern',zoom_reset:'Ganz Deutschland',loc_me:'Mein Standort',leg_ev:'Mit Events',leg_none:'Ohne Events',zero:'keine Events',
     artists_title:'Artists',artists_sub:'DJs und Live-Acts mit verifiziertem Profil. Das rote Häkchen bedeutet: Identität geprüft.',
     no_artists:'Noch keine verifizierten Artists. Du legst auf? Beantrage die Verifizierung in deinem Profil.',verified:'Verifizierter Artist',
-    connect_title:'Connect',connect_sub:'Finde Raver, folge ihnen und schreib ihnen.',conn_ev_t:'Gehen zu deinen Events',conn_fol_t:'Du folgst',conn_fol_none:'Du folgst noch niemandem. Such oben nach Leuten oder folge Leuten von deinen Events.',conn_all:'Alle ansehen',conn_next_t:'Deine nächsten Events',conn_n:'{n} Leute gehen auch hin. Sag Hallo!',conn_n1:'{n} geht auch hin. Sag Hallo!',conn_n0:'Noch niemand sonst. Starte die Event-Gruppe und lad Leute ein!',conn_grp:'Event-Gruppe',conn_noev:'Markier Events mit „Ich gehe hin“. Dann siehst du hier, wer noch hingeht, und kannst direkt Hallo sagen.',conn_toev:'Events entdecken',msg_hi:'👋 Hey sagen',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
+    connect_title:'Connect',connect_sub:'Finde Raver, folge ihnen und schreib ihnen.',conn_ev_t:'Gehen zu deinen Events',conn_fol_t:'Du folgst',conn_fol_none:'Du folgst noch niemandem. Such oben nach Leuten oder folge Leuten von deinen Events.',conn_all:'Alle ansehen',conn_next_t:'Deine nächsten Events',conn_n:'{n} Leute gehen auch hin. Sag Hallo!',conn_n1:'{n} geht auch hin. Sag Hallo!',conn_n0:'Noch niemand sonst. Starte die Event-Gruppe und lad Leute ein!',conn_grp:'Event-Gruppe',conn_noev:'Markier Events mit „Ich gehe hin“. Dann siehst du hier, wer noch hingeht, und kannst direkt Hallo sagen.',conn_toev:'Events entdecken',msg_hi:'👋 Hey sagen',news_t:'Neuigkeiten',read_all:'Alle als gelesen markieren',news_empty:'Noch nichts Neues. Hier landen neue Nachrichten, neue Follower und Hinweise zu deinen Events.',note_follow:'{n} folgt dir jetzt',news_dm:'{p} hat dir geschrieben',news_dm_n:'{p} hat dir {n} Nachrichten geschrieben',news_grp:'{n} neue Nachrichten in {g}',someone:'Jemand',unread:'Ungelesen',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
     connect_none:'Noch niemand sonst bei deinen Events. Markier mehr Events oder lad Freunde ein.',goes_to:'geht zu',
     chat_soon:'Mitfahrgelegenheiten findest du direkt beim jeweiligen Event.',
     login_t:'Anmelden',signup_t:'Registrieren',email:'E-Mail',password:'Passwort',pw_hint:'Mindestens 8 Zeichen',display_name:'Anzeigename',
@@ -128,7 +128,7 @@ var T={
     approx:'Approximate position',zoom_in:'Zoom in',zoom_out:'Zoom out',zoom_reset:'All of Germany',loc_me:'My location',leg_ev:'With events',leg_none:'No events',zero:'no events',
     artists_title:'Artists',artists_sub:'DJs and live acts with a verified profile. The red tick means identity checked.',
     no_artists:'No verified artists yet. You play? Request verification in your profile.',verified:'Verified artist',
-    connect_title:'Connect',connect_sub:'Find ravers, follow them and message them.',conn_ev_t:'Going to your events',conn_fol_t:'You follow',conn_fol_none:'You are not following anyone yet. Search above or follow people from your events.',conn_all:'See all',conn_next_t:'Your next events',conn_n:'{n} others are going. Say hi!',conn_n1:'{n} is going too. Say hi!',conn_n0:'Nobody else yet. Start the event group and invite people!',conn_grp:'Event group',conn_noev:'Mark events with “I am going”. Then you will see who else is going and can say hi right away.',conn_toev:'Discover events',msg_hi:'👋 Say hi',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
+    connect_title:'Connect',connect_sub:'Find ravers, follow them and message them.',conn_ev_t:'Going to your events',conn_fol_t:'You follow',conn_fol_none:'You are not following anyone yet. Search above or follow people from your events.',conn_all:'See all',conn_next_t:'Your next events',conn_n:'{n} others are going. Say hi!',conn_n1:'{n} is going too. Say hi!',conn_n0:'Nobody else yet. Start the event group and invite people!',conn_grp:'Event group',conn_noev:'Mark events with “I am going”. Then you will see who else is going and can say hi right away.',conn_toev:'Discover events',msg_hi:'👋 Say hi',news_t:'News',read_all:'Mark all as read',news_empty:'Nothing new yet. New messages, new followers and updates about your events land here.',note_follow:'{n} started following you',news_dm:'{p} sent you a message',news_dm_n:'{p} sent you {n} messages',news_grp:'{n} new messages in {g}',someone:'Someone',unread:'Unread',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
     connect_none:'Nobody else at your events yet. Mark more events or invite friends.',goes_to:'going to',
     chat_soon:'Ride shares are listed on each event.',
     login_t:'Log in',signup_t:'Sign up',email:'Email',password:'Password',pw_hint:'At least 8 characters',display_name:'Display name',
@@ -359,23 +359,61 @@ function tixCta(e){ var st=e.tstatus||'unknown';
   if(st==='sold_out') return '<a class="btn primary" href="'+esc(swapUrl(e))+'" target="_blank" rel="noopener nofollow">TicketSwap ↗</a>';
   return alarmBtn(e,true); }
 function unreadNotes(){ return S.notes.filter(function(n){ return !n.read_at; }).length; }
-function updateBell(){ var b=document.getElementById('bell'); if(!b) return; b.hidden=!S.user; var n=unreadNotes(), c=b.querySelector('b'); c.textContent=n>9?'9+':String(n); c.hidden=!n; b.setAttribute('aria-label',t('inbox_t')+(n?' ('+n+')':'')); }
-function loadInbox(){ if(!S.user) return;
-  data(sb.from('notifications').select('id,kind,event_id,venue_id,organizer_id,created_at,read_at').order('created_at',{ascending:false}).limit(50))
-    .then(function(r){ S.notes=r; updateBell(); if(route().tab==='me'&&location.hash==='#inbox') render(false); }).catch(function(){}); }
+/* Neuigkeiten = Benachrichtigungen (DB 021/034) + ungelesene Chats aus my_chats2 (privat, Event-Gruppen, eigene Gruppen).
+   Nichts doppelt gespeichert: Chat-Hinweise kommen direkt aus den vorhandenen Ungelesen-Zählern. */
+function unreadChats(){ return Array.isArray(cache.chats)?cache.chats.filter(function(c){ return c.unread>0; }):[]; }
+function newsCount(){ return unreadNotes()+unreadChats().length; }
+function updateBell(){ var b=document.getElementById('bell'); if(!b) return; b.hidden=!S.user; var n=newsCount(), c=b.querySelector('b'); c.textContent=n>9?'9+':String(n); c.hidden=!n; b.setAttribute('aria-label',t('news_t')+(n?' ('+n+')':'')); }
+var NOTE_ACTOR=true, NOTESIG='';
+function loadInbox(){ if(!S.user) return Promise.resolve();
+  var cols='id,kind,event_id,venue_id,organizer_id,created_at,read_at';
+  var q=function(c){ return data(sb.from('notifications').select(c).order('created_at',{ascending:false}).limit(50)); };
+  /* actor_id kommt mit DB 034; ohne 034 läuft die alte Abfrage weiter */
+  var p=NOTE_ACTOR?q(cols+',actor_id,actor:profiles!notifications_actor_id_fkey(handle,display_name,avatar_url)').catch(function(){ NOTE_ACTOR=false; return q(cols); }):q(cols);
+  return p.then(function(r){ S.notes=r; updateBell(); var sig=JSON.stringify(r.map(function(n){ return [n.id,n.read_at]; }));
+      if(sig!==NOTESIG){ NOTESIG=sig; if(location.hash==='#inbox'||location.hash==='#connect') render(false); } }).catch(function(){}); }
 setInterval(function(){ if(S.user&&!document.hidden) loadInbox(); },60000);
-function viewInbox(){
-  if(!S.user) return viewLogin();
-  var rows=S.notes.map(function(n){ var e=evt(n.event_id), v=venue(n.venue_id), ti=e?e.title:'…';
+function newsItems(){
+  var items=S.notes.map(function(n){ var e=evt(n.event_id), v=venue(n.venue_id), ti=e?e.title:'…', a=n.actor||null;
+    if(n.kind==='follow'){ var an=a?(a.display_name||('@'+a.handle)):t('someone');
+      return {id:n.id,at:n.created_at,unread:!n.read_at,p:a||{display_name:an},txt:t('note_follow',{n:an}),href:a&&a.handle?'#u-'+a.handle:'#inbox'}; }
     var og=n.organizer_id?orgById(n.organizer_id):null; var txt=n.kind==='tickets'?t('note_tickets',{e:ti}):n.kind==='new_event'?(og?t('note_new_org',{o:og.name,e:ti}):t('note_new',{v:v?v.name:'',e:ti})):n.kind==='review'?t('note_review',{e:ti}):t('note_rem',{e:ti});
     var ic=n.kind==='tickets'?'🎟':n.kind==='new_event'?'✦':n.kind==='review'?'★':'⏰';
-    return '<a class="note'+(n.read_at?'':' unread')+'" href="'+(e?'#event-'+e.id+(n.kind==='review'?'-rate':''):'#inbox')+'"><span class="ic">'+ic+'</span><div class="grow"><strong>'+esc(txt)+'</strong><p>'+esc(ago(n.created_at))+'</p></div></a>'; }).join('');
-  if(unreadNotes()) setTimeout(markNotesRead,2000);
-  return '<a class="back" href="#me">← '+t('nav_me')+'</a><h1>'+t('inbox_t')+'</h1><div class="sec notes">'+(rows||emptyBox(t('inbox_empty')))+'</div><p class="sub" style="font-size:13px">'+t('inbox_note')+'</p>';
+    return {id:n.id,at:n.created_at,unread:!n.read_at,ic:ic,txt:txt,href:e?'#event-'+e.id+(n.kind==='review'?'-rate':''):'#inbox'}; });
+  unreadChats().forEach(function(c){ var nm=chatName(c), lb=c.last_body&&/^\[\[event:\d+\]\]$/.test(c.last_body)?t('event_msg'):(c.last_body||'');
+    items.push({at:c.last_at||new Date().toISOString(),unread:true,chat:true,p:c.is_group?null:{display_name:nm,avatar_url:AVA[c.other_id]},ic:'💬',
+      txt:c.is_group?t('news_grp',{n:c.unread,g:nm}):(c.unread>1?t('news_dm_n',{n:c.unread,p:nm}):t('news_dm',{p:nm})),
+      sub:(c.is_group&&c.last_sender_name?c.last_sender_name+': ':'')+lb.slice(0,80),href:'#chat-'+c.conversation_id}); });
+  return items.sort(function(a,b){ return new Date(b.at)-new Date(a.at); });
 }
-function markNotesRead(){ if(!S.user||!unreadNotes()) return; var now=new Date().toISOString();
-  S.notes.forEach(function(n){ if(!n.read_at) n.read_at=now; }); updateBell();
-  sb.from('notifications').update({read_at:now}).is('read_at',null).then(function(){},function(){}); }
+function newsHTML(items){
+  return '<div class="notes">'+items.map(function(x){
+    return '<a class="note'+(x.unread?' unread':'')+'" href="'+esc(x.href)+'"'+(x.id&&x.unread?' data-act="noteread" data-id="'+x.id+'"':'')+'>'+(x.p?av(x.p,36):'<span class="ic">'+x.ic+'</span>')+
+      '<div class="grow"><strong>'+esc(x.txt)+'</strong>'+(x.sub?'<p class="nsub">'+esc(x.sub)+'</p>':'')+'<p>'+esc(ago(x.at))+'</p></div>'+(x.unread?'<span class="udot" aria-label="'+esc(t('unread'))+'"></span>':'')+'</a>'; }).join('')+'</div>';
+}
+function viewInbox(){
+  if(!S.user) return viewLogin();
+  if(cache.chats===null) loadChats();
+  var items=newsItems(), n=newsCount();
+  return '<a class="back" href="#connect">← '+t('connect_title')+'</a><h1>'+t('news_t')+'</h1>'+
+    (n?'<div class="row"><button type="button" class="btn small" data-act="readall">✓ '+t('read_all')+'</button></div>':'')+
+    '<div class="sec">'+(items.length?newsHTML(items):emptyBox(t('news_empty')))+'</div><p class="sub" style="font-size:13px">'+t('inbox_note')+'</p>';
+}
+/* Kompakt oben auf Connect: die neuesten Neuigkeiten */
+function newsBoxHTML(){
+  var items=newsItems(), n=newsCount(); if(!items.length) return '';
+  return '<div class="sec newsbox"><div class="newsh"><h2>🔔 '+t('news_t')+(n?' <span class="tag hot">'+n+'</span>':'')+'</h2>'+
+    (n?'<button type="button" class="btn small" data-act="readall">✓ '+t('read_all')+'</button>':'')+'</div>'+
+    newsHTML(items.slice(0,4))+(items.length>4?'<div class="row" style="margin-top:8px"><a class="btn small" href="#inbox">'+t('conn_all')+'</a></div>':'')+'</div>';
+}
+function markNoteRead(id){ var n=S.notes.filter(function(x){ return x.id===id; })[0]; if(!n||n.read_at) return; n.read_at=new Date().toISOString(); updateBell();
+  sb.from('notifications').update({read_at:n.read_at}).eq('id',id).then(function(){},function(){}); }
+/* Alles gelesen: Benachrichtigungen + alle Chats (last_read_at, eigene Zeilen, cm_update) */
+function markAllRead(){ if(!S.user) return; var now=new Date().toISOString();
+  S.notes.forEach(function(n){ if(!n.read_at) n.read_at=now; });
+  unreadChats().forEach(function(c){ c.unread=0; }); S.unread=0; updateBell(); updateTabDot(); render(false);
+  sb.from('notifications').update({read_at:now}).is('read_at',null).then(function(){},function(){});
+  sb.from('conversation_members').update({last_read_at:now}).eq('profile_id',S.user.id).then(function(){ refreshUnread(); },function(){}); }
 function toggleAlarm(id){
   if(needLogin()) return;
   var on=has(S.alarms,id);
@@ -845,7 +883,7 @@ function viewFollowList(id,followers){
 /* ---------- Views: connect ---------- */
 function viewConnect(){
   var head='<h1>'+t('connect_title')+'</h1><p class="sub">'+t('connect_sub')+'</p>';
-  var soon='<div class="card" style="margin-top:24px"><p>'+t('chat_soon')+'</p></div>';
+  var soon='';
   if(!S.user) return head+'<div class="empty">'+t('connect_login')+'<div class="row" style="justify-content:center;margin-top:12px"><a class="btn primary" href="#login" data-act="loginhere">'+t('to_login')+'</a></div></div>'+soon;
   if(cache.connect===null){
     cache.connect='loading';
@@ -870,7 +908,7 @@ function viewConnect(){
   var fol=S.follow||[];
   var folBox='<div class="sec"><h2>'+t('conn_fol_t')+(fol.length?' ('+fol.length+')':'')+'</h2>'+(fol.length?'<div class="people">'+fol.slice(0,8).map(function(p){ return personRow(p,'@'+esc(p.handle),true); }).join('')+'</div>'+
     (fol.length>8?'<div class="row" style="margin-top:8px"><a class="btn small" href="#following-'+esc(S.user.id)+'">'+t('conn_all')+'</a></div>':''):'<div class="empty">'+t('conn_fol_none')+'</div>')+'</div>';
-  return head+nextBox+findBox+chatsBox+'<div class="sec"><h2>'+t('conn_ev_t')+'</h2>'+body+'</div>'+folBox+soon;
+  return head+newsBoxHTML()+nextBox+findBox+chatsBox+'<div class="sec"><h2>'+t('conn_ev_t')+'</h2>'+body+'</div>'+folBox+soon;
 }
 var CONNY=0;
 function backLink(){ var h=S.backH||'#connect'; return '<a class="back" href="'+esc(h)+'">← '+(h==='#connect'?t('connect_title'):h==='#chats'?t('chats'):t('back'))+'</a>'; }
@@ -956,7 +994,7 @@ function ridesHTML(e){
 }
 function loadChats(){
   cache.chats='loading';
-  sb.rpc('my_chats2').then(function(r){ if(r.error) throw r.error; cache.chats=r.data||[]; S.unread=(cache.chats||[]).reduce(function(a,c){ return a+(c.unread||0); },0); render(false); loadAvatars(cache.chats.map(function(c){ return c.other_id; })); })
+  sb.rpc('my_chats2').then(function(r){ if(r.error) throw r.error; cache.chats=r.data||[]; S.unread=(cache.chats||[]).reduce(function(a,c){ return a+(c.unread||0); },0); updateBell(); render(false); loadAvatars(cache.chats.map(function(c){ return c.other_id; })); })
     .catch(function(err){ cache.chats=[]; fail(err); });
 }
 var AVA={};
@@ -988,7 +1026,7 @@ function chatCid(){ var m=/^#chat-(\d+)$/.exec(location.hash); return m?+m[1]:0;
 function loadChat(cid,quiet){
   if(!quiet) cache.chat[cid]=cache.chat[cid]||'loading';
   return Promise.all([
-    data(sb.from('messages').select('id,sender,body,created_at,profiles(display_name,avatar_url,handle)').eq('conversation_id',cid).order('created_at',{ascending:false}).limit(300)),
+    data(sb.from('messages').select('id,sender,body,created_at,profiles!messages_sender_fkey(display_name,avatar_url,handle)').eq('conversation_id',cid).order('created_at',{ascending:false}).limit(300)),
     data(sb.from('conversation_members').select('profile_id,last_read_at,profiles(id,handle,display_name,avatar_url,verified)').eq('conversation_id',cid)).catch(function(){ return null; })
   ]).then(function(r){
     var msgs=r[0].slice().reverse(), mem=r[1]||[], ids=msgs.slice(-150).map(function(m){ return m.id; });
@@ -1004,7 +1042,7 @@ function loadChat(cid,quiet){
         var lastIn=msgs.filter(function(m){ return m.sender!==S.user.id; }).pop(), myRow=mem.filter(function(m){ return m.profile_id===S.user.id; })[0];
         if(!myRow||!lastIn||new Date(lastIn.created_at)>new Date(myRow.last_read_at))
           sb.from('conversation_members').update({last_read_at:new Date().toISOString()}).eq('conversation_id',cid).eq('profile_id',S.user.id).then(function(){},function(){});
-        if(other&&other.unread){ other.unread=0; S.unread=(cache.chats||[]).reduce(function(a,x){ return a+(x.unread||0); },0); updateTabDot(); }
+        if(other&&other.unread){ other.unread=0; S.unread=(cache.chats||[]).reduce(function(a,x){ return a+(x.unread||0); },0); updateTabDot(); updateBell(); }
       }
       if(location.hash==='#chat-'+cid&&changed){
         var box0=document.getElementById('msgs'), atEnd=!box0||box0.scrollHeight-box0.scrollTop-box0.clientHeight<80;
@@ -1025,30 +1063,43 @@ function commonEvents(uid){
 /* Live: neue Nachrichten und Reaktionen kommen über Supabase Realtime (DB 033, beachtet RLS).
    Ohne 033 kommt hier nichts an, dann übernimmt das Nachladen alle paar Sekunden. */
 var RT=null;
-function refreshUnread(){
+function refreshUnread(cb){
   if(!S.user) return;
-  sb.rpc('my_chats2').then(function(r){ if(r.error) return; var onList=location.hash==='#chats'||location.hash==='#connect';
+  sb.rpc('my_chats2').then(function(r){ if(r.error) return; var onList=location.hash==='#chats'||location.hash==='#connect'||location.hash==='#inbox';
     cache.chats=r.data||[]; S.unread=cache.chats.reduce(function(a,c){ return a+(c.unread||0); },0);
-    if(onList) render(false); else updateTabDot(); },function(){});
+    loadAvatars(cache.chats.map(function(c){ return c.other_id; }));
+    updateBell(); if(onList) render(false); else updateTabDot(); if(cb) cb(); },function(){});
 }
+var RTN=null;
 function rtStart(){
   if(RT||!S.user||!sb.channel) return;
   RT=sb.channel('rs-chat-'+S.user.id)
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},function(p){
       var m=(p&&p.new)||{}, cid=m.conversation_id;
       if(location.hash==='#chat-'+cid){ loadChat(cid,true).catch(function(){}); return; }
-      if(m.sender!==S.user.id){
-        var c=(cache.chats&&cache.chats.filter?cache.chats:[]).filter(function(x){ return x.conversation_id===cid; })[0];
-        if(c&&location.hash!=='#chats'&&location.hash!=='#connect') toast(t('new_msg_from',{n:chatName(c)}));
-      }
-      refreshUnread();
+      /* auch für brandneue Chats: erst Liste holen, dann Hinweis mit Namen */
+      refreshUnread(function(){
+        if(m.sender===S.user.id||location.hash==='#chats'||location.hash==='#connect'||location.hash==='#inbox') return;
+        var c=(cache.chats||[]).filter(function(x){ return x.conversation_id===cid; })[0];
+        if(c) toast(t('new_msg_from',{n:chatName(c)}));
+      });
     })
     .on('postgres_changes',{event:'*',schema:'public',table:'message_reactions'},function(){
       var mm=/^#chat-(\d+)$/.exec(location.hash); if(mm) loadChat(+mm[1],true).catch(function(){}); })
     .subscribe();
+  /* Benachrichtigungen (z. B. „X folgt dir jetzt“) live, eigener Kanal: ohne DB 034 kommt hier nur nichts an */
+  try{
+    RTN=sb.channel('rs-notes-'+S.user.id)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'profile_id=eq.'+S.user.id},function(p){
+        var nid=p&&p.new&&p.new.id;
+        loadInbox().then(function(){ var n=S.notes.filter(function(x){ return x.id===nid; })[0];
+          if(n&&n.kind==='follow'&&n.actor) toast(t('note_follow',{n:n.actor.display_name||('@'+n.actor.handle)})); });
+      })
+      .subscribe();
+  }catch(e){ RTN=null; }
   refreshUnread();
 }
-function rtStop(){ if(RT){ try{ sb.removeChannel(RT); }catch(e){} RT=null; } S.unread=0; }
+function rtStop(){ if(RT){ try{ sb.removeChannel(RT); }catch(e){} RT=null; } if(RTN){ try{ sb.removeChannel(RTN); }catch(e){} RTN=null; } S.unread=0; }
 function updateTabDot(){ var a=document.querySelector('#tabs a[href="#connect"]'); if(!a) return; var d=a.querySelector('.tdot');
   if(S.unread&&!d){ d=document.createElement('b'); d.className='tdot'; a.appendChild(d); }
   if(d){ if(S.unread){ d.textContent=S.unread>9?'9+':String(S.unread); d.setAttribute('aria-label',t('unread_n',{n:S.unread})); } else d.remove(); } }
@@ -1725,7 +1776,7 @@ function route(){
     case 'chat': return {tab:'connect',html:viewChat(+arg)};
     case 'sendev': return {tab:'connect',html:viewSendEv(+arg)};
     case 'me': return {tab:'me',html:viewMe()};
-    case 'inbox': return {tab:'me',html:viewInbox()};
+    case 'inbox': return {tab:'connect',html:viewInbox()};
     case 'settings': return {tab:'me',html:viewSettings()};
     case 'login': return {tab:'me',html:viewLogin()};
     case 'newpw': return {tab:'me',html:viewNewPw()};
@@ -1778,6 +1829,8 @@ document.addEventListener('click',function(ev){
   var el=ev.target.closest('[data-act]'); if(!el) return;
   var act=el.getAttribute('data-act'), id=el.getAttribute('data-id');
   if(act==='alarm'){ toggleAlarm(+id); return; }
+  if(act==='noteread'){ markNoteRead(+id); return; } /* Link öffnet trotzdem das Ziel */
+  if(act==='readall'){ markAllRead(); return; }
   if(act==='vpick'){ vpickSet(id); return; }
   if(act==='react'){ if(chatCid()) toggleReact(chatCid(),+id,el.getAttribute('data-e')); return; }
   if(act==='reactpick'){ S.reactPick=S.reactPick===+id?null:+id; render(false); var pb=document.querySelector('.rpick button'); if(pb) pb.focus(); return; }
@@ -1829,7 +1882,7 @@ document.addEventListener('click',function(ev){
       });
     },function(){ toast(t('ci_denied')); },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
   }
-  else if(act==='go'){ if(S.user) buzz(); toggleRow('attendance',+id,S.going,{visible:setOn('going_visible')}); if(S.user) S.attRows=S.attRows.filter(function(a){ return !(a.event_id===+id&&a.profile_id===S.user.id); }).concat(has(S.going,+id)?[{event_id:+id,profile_id:S.user.id}]:[]); }
+  else if(act==='go'){ if(S.user) buzz(); cache.connect=null; /* Connect zeigt danach die neuen Leute */ toggleRow('attendance',+id,S.going,{visible:setOn('going_visible')}); if(S.user) S.attRows=S.attRows.filter(function(a){ return !(a.event_id===+id&&a.profile_id===S.user.id); }).concat(has(S.going,+id)?[{event_id:+id,profile_id:S.user.id}]:[]); }
   else if(act==='follow'){ if(needLogin()) return; buzz(); var fp=followsP(id), hk=el.getAttribute('data-h'); delete FSTATS[id]; FLIST={};
     var pq=fp?data(sb.from('follows').delete().eq('follower',S.user.id).eq('artist',id)):data(sb.from('follows').insert({follower:S.user.id,artist:id}));
     if(fp) S.follow=S.follow.filter(function(x){ return x.id!==id; }); else { var cp=cache.profile[String(hk).toLowerCase()], pr=el.closest('.person'), im=pr&&pr.querySelector('img'); S.follow.push({id:id,handle:hk,display_name:cp&&cp.display_name||el.getAttribute('data-n')||hk,verified:cp&&cp.verified,role:cp&&cp.role,avatar_url:cp&&cp.avatar_url||(im&&im.getAttribute('src'))||null}); }

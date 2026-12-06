@@ -496,7 +496,7 @@ class _ChatScreenState extends State<ChatScreen> {
     try {
       final r = await sb
           .from('messages')
-          .select('id,sender,body,created_at,profiles(display_name,avatar_url,handle)')
+          .select('id,sender,body,created_at,profiles!messages_sender_fkey(display_name,avatar_url,handle)')
           .eq('conversation_id', widget.conversationId)
           .order('created_at', ascending: true)
           .limit(300);

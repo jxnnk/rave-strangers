@@ -509,3 +509,11 @@ body.gated .brand,body.gated #banner{visibility:hidden}
   .person:has(.pl) > .btn.small{margin-left:52px}
   .person:has(.pl) > .btn.small + .btn.small{margin-left:0}
 }
+/* Neuigkeiten (Connect + #inbox) */
+.newsh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.newsh h2{margin:0}
+.newsbox .notes{margin-top:8px}
+.notes .note{color:inherit;align-items:center}
+.notes .note .nsub{font:400 13px var(--mono);color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notes .note .grow{min-width:0;flex:1}
+.notes .note .udot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}

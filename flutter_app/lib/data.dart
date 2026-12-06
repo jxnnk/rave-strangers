@@ -450,6 +450,7 @@ class Store extends ChangeNotifier {
       final r = await sb
           .from('notifications')
           .select('id,kind,event_id,venue_id,organizer_id,created_at,read_at')
+          .neq('kind', 'follow') // DB 034: Follow-Hinweise zeigt bisher nur die Web-App
           .order('created_at', ascending: false)
           .limit(50);
       notes = List<Map<String, dynamic>>.from(r);
