@@ -70,3 +70,9 @@ Stand 26.11.: Raver (kostenlos) und Promoter (Abo) sind gebaut (Web + Flutter). 
 - Event-Vorschläge: zuerst simpel „Events mit Artists, denen du folgst“, ohne Algorithmus-Blackbox.
 - Gemeinsamkeiten nur aus Daten, die beide sichtbar haben: `attendance.visible`, Check-ins nur mit Opt-in. Eigene Einstellung „Meinen Musikgeschmack/meine Events in der Crew zeigen“ (DSGVO: Zweck klar, standardmäßig nur Crew).
 - Nicht Beta-blockierend → nach der Beta. Gute Kandidat-Funktion für Bindung nach dem Start, weil sie den USP „Finde deine Crew“ direkt stützt.
+
+## Chat: Sticker + GIFs (Stand 07.12.2026, Web)
+- Web-Chat hat jetzt Glas-Overlay (Kopf + Eingabe), 12 eigene Rave-Sticker (DE/EN), große Emojis ohne Blase, Sticker-/GIF-Fach über der Eingabe. Gespeichert wird nur ein Kürzel im Text: `[[sticker:<key>]]`, `[[gif:<GIPHY-ID>]]` – keine DB-Änderung nötig.
+- **GIFs sind aus, bis Jannik einen GIPHY-API-Key einträgt:** `GIPHY_KEY` oben im Chat-Teil von `app/app.js` (Key von developers.giphy.com, öffentlicher Client-Key). CSP erlaubt `api.giphy.com` schon.
+- Datenschutz: GIFs laden erst nach Antippen bzw. nach dem ersten Öffnen des GIF-Fachs (Merker `rs-gif-ok` im Browser). Vor dem Einschalten Abschnitt „GIPHY (USA)“ in die Datenschutzerklärung.
+- **Flutter offen:** Die App zeigt Sticker/GIFs noch als Kürzel-Text. `_MsgBody` in `social.dart` + Vorschau in `community.dart` brauchen dieselben Fälle (Sticker-Texte wie im Web, Keys `stk_*`).

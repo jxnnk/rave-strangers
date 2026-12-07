@@ -32,7 +32,7 @@ var T={
     signup_exists:'Mit dieser E-Mail gibt es schon ein Konto. Melde dich an oder nutze „Passwort vergessen?“.',
     alarm_set:'Ticket-Alarm',alarm_on:'Ticket-Alarm an',alarm_note:'Noch keine Tickets? Aktivier den Ticket-Alarm, wir sagen dir Bescheid, sobald sie da sind.',alarm_toast:'Ticket-Alarm an. Wir melden uns, sobald es Tickets gibt.',get_tix:'Tickets',inbox_t:'Benachrichtigungen',inbox_empty:'Noch nichts da. Merk dir Events oder folge Clubs. Dann melden wir uns hier, sobald Tickets rauskommen oder neue Termine dazukommen.',note_tickets:'Tickets sind da: {e}',note_new:'Neu bei {v}: {e}',note_rem:'Morgen: {e}',inbox_note:'Push-Nachrichten aufs Handy kommen mit der App. Bis dahin landet alles hier.',
     nav_home:'Home',nav_events:'Events',nav_map:'Karte',nav_artists:'Artists',nav_connect:'Connect',nav_me:'Profil',
-    home_hi:'Was geht',inst_t:'Rave Strngrs als App',inst_sub:'Leg die App auf deinen Startbildschirm. Dann öffnet sie sich wie eine normale App.',inst_btn:'Installieren',inst_ios:'Auf dem iPhone: unten auf Teilen tippen, dann „Zum Home-Bildschirm“.',inst_x:'Später',ride_t:'Mitfahren',ride_sub:'Fährst du mit dem Auto hin und hast Plätze frei? Oder suchst du eine Mitfahrt? Schreib den Fahrer direkt an und teilt euch die Spritkosten.',ride_from:'Abfahrt in',ride_when:'Abfahrtszeit',ride_seats:'Freie Plätze',ride_note:'Hinweis (optional)',ride_note_ph:'z.B. Rückfahrt ca. 6 Uhr, Spritkosten teilen',ride_offer:'Mitfahrt anbieten',ride_none:'Noch keine Mitfahrten. Fährst du hin? Biete Plätze an.',ride_login:'Logg dich ein, um Mitfahrten zu sehen und anzubieten.',ride_line:'{from} → {to}',ride_seats_n:'{n} Plätze frei',ride_seat_1:'1 Platz frei',ride_open:'+ Mitfahrt anbieten',ride_mine:'Deine Fahrt',del_t:'Konto löschen',del_sub:'Löscht dein Profil, deine Zusagen, Crew-Einträge, Nachrichten und Bewertungen endgültig. Das lässt sich nicht rückgängig machen.',del_btn:'Konto endgültig löschen',del_q:'Wirklich löschen? Tipp zur Bestätigung LÖSCHEN ein.',del_word:'LÖSCHEN',del_done:'Dein Konto wurde gelöscht.',crew_find:'Crew finden',crew_find_sub:'Allein unterwegs oder noch Platz in der Gruppe? Schreib kurz, wer du bist. Andere können dich direkt anschreiben.',crew_ph:'z.B. Wir sind zu zweit aus Neukölln und suchen noch Leute zum Vorglühen und Hingehen',crew_post:'Eintragen',crew_del:'Löschen',crew_none:'Noch sucht niemand Anschluss. Trag dich als Erste:r ein.',crew_login:'Logg dich ein, um zu sehen, wer für diesen Abend noch Leute sucht.',crew_mine:'Dein Eintrag',msg_btn:'Nachricht',chats:'Chats',chats_none:'Noch keine Chats. Schreib Leute bei einem Event unter „Crew finden“ an.',chat_ph:'Nachricht …',send:'Senden',chat_today:'Heute',chat_yday:'Gestern',chat_profile:'Profil ansehen',chat_opts:'Optionen',send_heart:'Herz senden',chat_start:'Sag Hallo 👋',chat_safety:'Triff dich zuerst an öffentlichen Orten und teil nur, was du teilen willst.',rate_limited:'Zu viele Nachrichten, warte kurz.',unread_n:'{n} neu',chat_with:'Chat mit {n}',you_:'Du',block_q:'{n} blockieren? Ihr seht euch dann nicht mehr und könnt euch nicht mehr schreiben.',crew_cnt:'{n} suchen Leute',pick_kicker:'Willkommen',pick_t:'Wo ravst du?',pick_sub:'Wähl deine Stadt, dann zeigen wir dir zuerst, was dort läuft. Du kannst sie jederzeit oben ändern.',pick_other:'Andere Stadt',pick_all:'Überall in DE',crew_t:'Wer kommt mit?',crew_sub:'Schick das Event in deine Gruppe. Wer zusagt, sieht, wer noch hingeht.',crew_wa:'In WhatsApp teilen',crew_more:'Teilen …',crew_copy:'Link kopieren',crew_msg:'Kommst du mit? 🖤',crew_going:'{n} gehen schon hin',adm_refs:'Herkunft (30 Tage)',adm_refs_sub:'Besuche über geteilte Links und neue Konten je Quelle.',ref_visits:'Besuche',ref_signups:'Konten',home_hi_name:'Was geht, {n}',home_sub:'Dein Wochenende, News aus der Szene und was neu ist.',home_city:'Stadt',home_all:'Überall',
+    home_hi:'Was geht',inst_t:'Rave Strngrs als App',inst_sub:'Leg die App auf deinen Startbildschirm. Dann öffnet sie sich wie eine normale App.',inst_btn:'Installieren',inst_ios:'Auf dem iPhone: unten auf Teilen tippen, dann „Zum Home-Bildschirm“.',inst_x:'Später',ride_t:'Mitfahren',ride_sub:'Fährst du mit dem Auto hin und hast Plätze frei? Oder suchst du eine Mitfahrt? Schreib den Fahrer direkt an und teilt euch die Spritkosten.',ride_from:'Abfahrt in',ride_when:'Abfahrtszeit',ride_seats:'Freie Plätze',ride_note:'Hinweis (optional)',ride_note_ph:'z.B. Rückfahrt ca. 6 Uhr, Spritkosten teilen',ride_offer:'Mitfahrt anbieten',ride_none:'Noch keine Mitfahrten. Fährst du hin? Biete Plätze an.',ride_login:'Logg dich ein, um Mitfahrten zu sehen und anzubieten.',ride_line:'{from} → {to}',ride_seats_n:'{n} Plätze frei',ride_seat_1:'1 Platz frei',ride_open:'+ Mitfahrt anbieten',ride_mine:'Deine Fahrt',del_t:'Konto löschen',del_sub:'Löscht dein Profil, deine Zusagen, Crew-Einträge, Nachrichten und Bewertungen endgültig. Das lässt sich nicht rückgängig machen.',del_btn:'Konto endgültig löschen',del_q:'Wirklich löschen? Tipp zur Bestätigung LÖSCHEN ein.',del_word:'LÖSCHEN',del_done:'Dein Konto wurde gelöscht.',crew_find:'Crew finden',crew_find_sub:'Allein unterwegs oder noch Platz in der Gruppe? Schreib kurz, wer du bist. Andere können dich direkt anschreiben.',crew_ph:'z.B. Wir sind zu zweit aus Neukölln und suchen noch Leute zum Vorglühen und Hingehen',crew_post:'Eintragen',crew_del:'Löschen',crew_none:'Noch sucht niemand Anschluss. Trag dich als Erste:r ein.',crew_login:'Logg dich ein, um zu sehen, wer für diesen Abend noch Leute sucht.',crew_mine:'Dein Eintrag',msg_btn:'Nachricht',chats:'Chats',chats_none:'Noch keine Chats. Schreib Leute bei einem Event unter „Crew finden“ an.',chat_ph:'Nachricht …',send:'Senden',chat_today:'Heute',chat_yday:'Gestern',chat_profile:'Profil ansehen',chat_opts:'Optionen',send_heart:'Herz senden',stk_t:'Sticker',gif_t:'GIFs',tray_open:'Sticker und GIFs',tray_x:'Schließen',gif_ph:'GIPHY durchsuchen',gif_note:'Die GIF-Suche läuft über GIPHY (USA). Dabei gehen deine IP-Adresse und dein Suchbegriff an GIPHY.',gif_tap:'GIF antippen zum Laden',gif_tap_sub:'Lädt von GIPHY (USA)',gif_none:'Keine GIFs gefunden.',gif_err:'GIFs laden gerade nicht.',gif_by:'Powered by GIPHY',gif_prev:'GIF',stk_prev:'Sticker',stk_bin_da:'Bin da',stk_wo:'Wo bist du?',stk_bar:'Treff an der Bar',stk_floor:'Floor jetzt',stk_after:'Afterhour?',stk_wasser:'Wasser?',stk_akku:'Akku leer',stk_raus:'Bin draußen',stk_garderobe:'Garderobe',stk_bahn:'Erste Bahn?',stk_home:'Zuhause ✓',stk_bass:'Bass!!!',chat_start:'Sag Hallo 👋',chat_safety:'Triff dich zuerst an öffentlichen Orten und teil nur, was du teilen willst.',rate_limited:'Zu viele Nachrichten, warte kurz.',unread_n:'{n} neu',chat_with:'Chat mit {n}',you_:'Du',block_q:'{n} blockieren? Ihr seht euch dann nicht mehr und könnt euch nicht mehr schreiben.',crew_cnt:'{n} suchen Leute',pick_kicker:'Willkommen',pick_t:'Wo ravst du?',pick_sub:'Wähl deine Stadt, dann zeigen wir dir zuerst, was dort läuft. Du kannst sie jederzeit oben ändern.',pick_other:'Andere Stadt',pick_all:'Überall in DE',crew_t:'Wer kommt mit?',crew_sub:'Schick das Event in deine Gruppe. Wer zusagt, sieht, wer noch hingeht.',crew_wa:'In WhatsApp teilen',crew_more:'Teilen …',crew_copy:'Link kopieren',crew_msg:'Kommst du mit? 🖤',crew_going:'{n} gehen schon hin',adm_refs:'Herkunft (30 Tage)',adm_refs_sub:'Besuche über geteilte Links und neue Konten je Quelle.',ref_visits:'Besuche',ref_signups:'Konten',home_hi_name:'Was geht, {n}',home_sub:'Dein Wochenende, News aus der Szene und was neu ist.',home_city:'Stadt',home_all:'Überall',
     home_weekend:'Dein Wochenende',home_today:'Heute und morgen',home_weekend_none:'Für dieses Wochenende ist hier noch nichts eingetragen.',home_all_events:'Alle Events',
     home_remind:'Du gehst hin',home_new:'Neu in der App',home_news:'News',home_ticker:'Aus der Szene',home_kicker:'Techno · Deutschland · Heute Nacht',ticker_note:'Schlagzeilen von Groove, Mixmag und DJ Mag. Ein Tipp öffnet den Artikel beim Magazin.',
     no_posts:'Noch keine Beiträge.',post_write:'Beitrag schreiben',post_title:'Überschrift',post_body:'Text',post_link:'Link (optional)',post_publish:'Veröffentlichen',post_done:'Beitrag ist online',
@@ -99,7 +99,7 @@ var T={
     signup_exists:'This email already has an account. Log in or use “Forgot password?”.',
     alarm_set:'Ticket alert',alarm_on:'Ticket alert on',alarm_note:'No tickets yet? Turn on the ticket alert and we will tell you as soon as they are out.',alarm_toast:'Ticket alert on. We will let you know when tickets are out.',get_tix:'Tickets',inbox_t:'Notifications',inbox_empty:'Nothing here yet. Save events or follow clubs and we will tell you here when tickets drop or new dates are added.',note_tickets:'Tickets are out: {e}',note_new:'New at {v}: {e}',note_rem:'Tomorrow: {e}',inbox_note:'Push notifications to your phone arrive with the app. Until then everything lands here.',
     nav_home:'Home',nav_events:'Events',nav_map:'Map',nav_artists:'Artists',nav_connect:'Connect',nav_me:'Profile',
-    home_hi:'What’s up',inst_t:'Rave Strngrs as an app',inst_sub:'Add it to your home screen and it opens like a normal app.',inst_btn:'Install',inst_ios:'On iPhone: tap Share at the bottom, then “Add to Home Screen”.',inst_x:'Later',ride_t:'Ride share',ride_sub:'Driving there with free seats, or looking for a ride? Message the driver directly and split the fuel costs.',ride_from:'Leaving from',ride_when:'Departure',ride_seats:'Free seats',ride_note:'Note (optional)',ride_note_ph:'e.g. Back around 6am, split fuel',ride_offer:'Offer a ride',ride_none:'No rides yet. Driving there? Offer seats.',ride_login:'Log in to see and offer rides.',ride_line:'{from} → {to}',ride_seats_n:'{n} seats free',ride_seat_1:'1 seat free',ride_open:'+ Offer a ride',ride_mine:'Your ride',del_t:'Delete account',del_sub:'Permanently deletes your profile, plans, crew posts, messages and reviews. This cannot be undone.',del_btn:'Delete account permanently',del_q:'Really delete? Type DELETE to confirm.',del_word:'DELETE',del_done:'Your account was deleted.',crew_find:'Find a crew',crew_find_sub:'Going alone or room in your group? Say who you are. Others can message you directly.',crew_ph:'e.g. Two of us from Neukölln, looking for people for pre-drinks and going together',crew_post:'Post',crew_del:'Delete',crew_none:'Nobody is looking yet. Be the first.',crew_login:'Log in to see who is still looking for people for this night.',crew_mine:'Your post',msg_btn:'Message',chats:'Chats',chats_none:'No chats yet. Message people at an event under “Find a crew”.',chat_ph:'Message …',send:'Send',chat_today:'Today',chat_yday:'Yesterday',chat_profile:'View profile',chat_opts:'Options',send_heart:'Send a heart',chat_start:'Say hi 👋',chat_safety:'Meet in public places first and only share what you want to share.',rate_limited:'Too many messages, wait a moment.',unread_n:'{n} new',chat_with:'Chat with {n}',you_:'You',block_q:'Block {n}? You will no longer see or message each other.',crew_cnt:'{n} looking for people',pick_kicker:'Welcome',pick_t:'Where do you rave?',pick_sub:'Pick your city and we show you what is on there first. You can change it any time at the top.',pick_other:'Other city',pick_all:'All of Germany',crew_t:'Who is coming?',crew_sub:'Send the event to your group. Whoever says yes sees who else is going.',crew_wa:'Share on WhatsApp',crew_more:'Share …',crew_copy:'Copy link',crew_msg:'Coming along? 🖤',crew_going:'{n} already going',adm_refs:'Sources (30 days)',adm_refs_sub:'Visits via shared links and new accounts per source.',ref_visits:'Visits',ref_signups:'Accounts',home_hi_name:'What’s up, {n}',home_sub:'Your weekend, news from the scene and what is new.',home_city:'City',home_all:'Everywhere',
+    home_hi:'What’s up',inst_t:'Rave Strngrs as an app',inst_sub:'Add it to your home screen and it opens like a normal app.',inst_btn:'Install',inst_ios:'On iPhone: tap Share at the bottom, then “Add to Home Screen”.',inst_x:'Later',ride_t:'Ride share',ride_sub:'Driving there with free seats, or looking for a ride? Message the driver directly and split the fuel costs.',ride_from:'Leaving from',ride_when:'Departure',ride_seats:'Free seats',ride_note:'Note (optional)',ride_note_ph:'e.g. Back around 6am, split fuel',ride_offer:'Offer a ride',ride_none:'No rides yet. Driving there? Offer seats.',ride_login:'Log in to see and offer rides.',ride_line:'{from} → {to}',ride_seats_n:'{n} seats free',ride_seat_1:'1 seat free',ride_open:'+ Offer a ride',ride_mine:'Your ride',del_t:'Delete account',del_sub:'Permanently deletes your profile, plans, crew posts, messages and reviews. This cannot be undone.',del_btn:'Delete account permanently',del_q:'Really delete? Type DELETE to confirm.',del_word:'DELETE',del_done:'Your account was deleted.',crew_find:'Find a crew',crew_find_sub:'Going alone or room in your group? Say who you are. Others can message you directly.',crew_ph:'e.g. Two of us from Neukölln, looking for people for pre-drinks and going together',crew_post:'Post',crew_del:'Delete',crew_none:'Nobody is looking yet. Be the first.',crew_login:'Log in to see who is still looking for people for this night.',crew_mine:'Your post',msg_btn:'Message',chats:'Chats',chats_none:'No chats yet. Message people at an event under “Find a crew”.',chat_ph:'Message …',send:'Send',chat_today:'Today',chat_yday:'Yesterday',chat_profile:'View profile',chat_opts:'Options',send_heart:'Send a heart',stk_t:'Stickers',gif_t:'GIFs',tray_open:'Stickers and GIFs',tray_x:'Close',gif_ph:'Search GIPHY',gif_note:'GIF search runs through GIPHY (USA). Your IP address and search term are sent to GIPHY.',gif_tap:'Tap to load GIF',gif_tap_sub:'Loads from GIPHY (USA)',gif_none:'No GIFs found.',gif_err:'GIFs are not loading right now.',gif_by:'Powered by GIPHY',gif_prev:'GIF',stk_prev:'Sticker',stk_bin_da:'I’m here',stk_wo:'Where are you?',stk_bar:'Meet at the bar',stk_floor:'Floor now',stk_after:'Afterhour?',stk_wasser:'Water?',stk_akku:'Battery dead',stk_raus:'I’m outside',stk_garderobe:'Cloakroom',stk_bahn:'First train?',stk_home:'Home safe ✓',stk_bass:'Bass!!!',chat_start:'Say hi 👋',chat_safety:'Meet in public places first and only share what you want to share.',rate_limited:'Too many messages, wait a moment.',unread_n:'{n} new',chat_with:'Chat with {n}',you_:'You',block_q:'Block {n}? You will no longer see or message each other.',crew_cnt:'{n} looking for people',pick_kicker:'Welcome',pick_t:'Where do you rave?',pick_sub:'Pick your city and we show you what is on there first. You can change it any time at the top.',pick_other:'Other city',pick_all:'All of Germany',crew_t:'Who is coming?',crew_sub:'Send the event to your group. Whoever says yes sees who else is going.',crew_wa:'Share on WhatsApp',crew_more:'Share …',crew_copy:'Copy link',crew_msg:'Coming along? 🖤',crew_going:'{n} already going',adm_refs:'Sources (30 days)',adm_refs_sub:'Visits via shared links and new accounts per source.',ref_visits:'Visits',ref_signups:'Accounts',home_hi_name:'What’s up, {n}',home_sub:'Your weekend, news from the scene and what is new.',home_city:'City',home_all:'Everywhere',
     home_weekend:'Your weekend',home_today:'Today and tomorrow',home_weekend_none:'Nothing listed here for this weekend yet.',home_all_events:'All events',
     home_remind:'You are going',home_new:'New in the app',home_news:'News',home_ticker:'From the scene',home_kicker:'Techno · Germany · Tonight',ticker_note:'Headlines from Groove, Mixmag and DJ Mag. Tap to read the article on the magazine’s site.',
     no_posts:'No posts yet.',post_write:'Write a post',post_title:'Headline',post_body:'Text',post_link:'Link (optional)',post_publish:'Publish',post_done:'Post is live',
@@ -470,7 +470,7 @@ function viewInbox(){
   var items=newsItems(), n=newsCount();
   return '<a class="back" href="#connect">← '+t('connect_title')+'</a><h1>'+t('news_t')+'</h1>'+
     (n?'<div class="row"><button type="button" class="btn small" data-act="readall">✓ '+t('read_all')+'</button></div>':'')+
-    '<div class="sec">'+(items.length?newsHTML(items):emptyBox(t('news_empty')))+'</div><p class="sub" style="font-size:13px">'+t('inbox_note')+'</p>';
+    '<div class="sec">'+(items.length?newsHTML(items):emptyBox(t('news_empty')))+'</div><p class="sub" style="font-size:0.8125rem">'+t('inbox_note')+'</p>';
 }
 /* Kompakt oben auf Connect: die neuesten Neuigkeiten */
 function newsBoxHTML(){
@@ -638,7 +638,7 @@ function ticketsHTML(e){
   var head='<div class="tix tix-'+st+'"><span class="tix-dot" aria-hidden="true"></span><strong>'+t('tix_'+st)+'</strong>'+(e.price?'<span class="tix-price">'+t('tix_price')+': '+esc(priceTxt(e.price))+'</span>':'')+'</div>';
   var links='<div class="row" style="margin-top:12px">'+(off?'<a class="btn'+(st!=='sold_out'?' primary':'')+'" href="'+esc(off)+'" target="_blank" rel="noopener">'+t('tix_official')+' ↗</a>':'')+
     (e.resale?'<a class="btn" href="'+esc(e.resale)+'" target="_blank" rel="noopener">'+t('tix_resale_off')+' ↗</a>':'')+
-    '<a class="btn" href="'+esc(swapUrl(e))+'" target="_blank" rel="noopener nofollow">'+t('tix_swap',{v:(venue(e.v)||{}).name||''})+' ↗</a></div><p class="sub" style="font-size:13px">'+t('tix_swap_note')+'</p>';
+    '<a class="btn" href="'+esc(swapUrl(e))+'" target="_blank" rel="noopener nofollow">'+t('tix_swap',{v:(venue(e.v)||{}).name||''})+' ↗</a></div><p class="sub" style="font-size:0.8125rem">'+t('tix_swap_note')+'</p>';
   return head+(needsAlarm(e)?'<p class="sub" style="margin-top:12px">'+t('alarm_note')+'</p><div class="row">'+alarmBtn(e,false)+'</div>':'')+links+scamHTML();
 }
 function awareHTML(v){ var a=v&&v.rules&&v.rules.aware; return '<div class="nophone" style="margin-top:0"><div>'+t('aware_d')+(a?'<br><b>'+esc(t('aware_team',{x:a}))+'</b>':'')+'</div></div>'; }
@@ -743,7 +743,7 @@ function loadHome(){
 }
 function postHTML(p){
   var a=p.profiles||{};
-  return '<article class="card" style="margin-bottom:10px"><p class="sub" style="margin:0 0 6px;font-size:13px"><span class="tag'+(p.kind==='news'?' hot':'')+'">'+t('kind_'+p.kind)+'</span> '+
+  return '<article class="card" style="margin-bottom:10px"><p class="sub" style="margin:0 0 6px;font-size:0.8125rem"><span class="tag'+(p.kind==='news'?' hot':'')+'">'+t('kind_'+p.kind)+'</span> '+
     (a.handle?'<a class="link" href="#u-'+esc(a.handle)+'">'+esc(a.display_name)+'</a>'+(a.verified?VB:''):'')+' · '+esc(relTime(p.created_at))+'</p>'+
     '<h3 style="margin:0 0 6px">'+esc(p.title)+'</h3>'+(p.body?'<p style="color:var(--text);white-space:pre-line;margin:0">'+esc(p.body)+'</p>':'')+
     (safeUrl(p.link)?'<p style="margin:8px 0 0"><a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener nofollow">'+esc(host(p.link))+' ↗</a></p>':'')+'</article>';
@@ -778,7 +778,7 @@ function viewHome(){
   fy.sort(function(a,b){ return (isNew(b)?1:0)-(isNew(a)?1:0)||a.off-b.off; }); fy=fy.slice(0,6);
   var h=cache.home, isAdmin=S.me&&S.me.role==='admin', canPost=isAdmin||(S.me&&S.me.role==='artist'&&S.me.verified);
   var news=h==='loading'||!h?loadingBox():(h.posts.length?h.posts.map(postHTML).join(''):emptyBox(t('no_posts')));
-  var ticker=h==='loading'||!h?'':(headlinesFor(h).length?'<div class="people">'+headlinesFor(h).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div><p class="sub" style="font-size:13px">'+t('ticker_note')+'</p>':'');
+  var ticker=h==='loading'||!h?'':(headlinesFor(h).length?'<div class="people">'+headlinesFor(h).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div><p class="sub" style="font-size:0.8125rem">'+t('ticker_note')+'</p>':'');
   var form=canPost?'<details class="more"><summary>+ '+t('post_write')+'</summary><form class="form" data-form="post" style="margin-top:8px">'+
     '<div class="field"><label for="p-title">'+t('post_title')+'</label><input id="p-title" name="title" type="text" maxlength="140" required></div>'+
     '<div class="field"><label for="p-body">'+t('post_body')+'</label><textarea id="p-body" name="body" maxlength="4000"></textarea></div>'+
@@ -838,7 +838,7 @@ function evReviewsHTML(e){
   if(!S.user) form='<p class="sub"><a class="link" href="#login" data-act="loginhere">'+t('er_login')+'</a></p>';
   else if(mine||canRate(e)) form='<details class="more"'+(mine?'':' open')+'><summary>'+(mine?'✎ '+t('rev_edit'):'★ '+t('er_write'))+'</summary>'+
     '<form class="form" data-form="review" data-v="'+e.v+'" data-ev="'+e.id+'" data-rid="'+(mine?mine.id:'')+'" style="margin-top:8px" novalidate>'+
-    '<p class="sub" style="margin:0;font-size:13px">'+t('er_rules')+'</p>'+revStars('r-stars',mine&&mine.stars,t('rev_overall'))+
+    '<p class="sub" style="margin:0;font-size:0.8125rem">'+t('er_rules')+'</p>'+revStars('r-stars',mine&&mine.stars,t('rev_overall'))+
     '<div class="form2">'+revStars('r-lineup',mine&&mine.lineup,t('er_lineup'))+revStars('r-sound',mine&&mine.sound,t('rev_sound'))+'</div>'+
     '<div class="form2">'+revStars('r-crowd',mine&&mine.crowd,t('rev_crowd'))+revStars('r-door',mine&&mine.door,t('rev_door'))+'</div>'+
     '<div class="form2">'+revStars('r-safety',mine&&mine.safety,t('er_safety'))+revStars('r-aware',mine&&mine.awareness,t('er_aware'))+'</div>'+
@@ -847,7 +847,7 @@ function evReviewsHTML(e){
   else form='<p class="sub">'+t(has(S.going,e.id)?'er_closed':'er_only_go')+'</p>';
   var items=c.list.filter(function(x){ return x.body; }).slice(0,20).map(function(x){ var p=x.profiles||{};
     return '<div class="review">'+starsHTML(x.stars)+(x.verified?'<span class="vtick">✓ '+t('er_was_there')+'</span>':'')+'<p>'+esc(x.body)+'</p><p class="addr">'+(p.handle?'<a class="link" href="#u-'+esc(p.handle)+'">'+esc(p.display_name)+'</a>'+(p.verified?VB:''):'')+' · '+esc(relTime(x.created_at))+'</p></div>'; }).join('');
-  return '<div class="sec" id="rate"><h2>'+t('er_t')+'</h2>'+sum+form+(items?'<div class="reviews">'+items+'</div>':'')+'<p class="sub" style="font-size:13px"><a class="link" href="legal/nutzungsbedingungen.html#bewertungen" target="_blank" rel="noopener">'+t('er_how')+'</a></p></div>';
+  return '<div class="sec" id="rate"><h2>'+t('er_t')+'</h2>'+sum+form+(items?'<div class="reviews">'+items+'</div>':'')+'<p class="sub" style="font-size:0.8125rem"><a class="link" href="legal/nutzungsbedingungen.html#bewertungen" target="_blank" rel="noopener">'+t('er_how')+'</a></p></div>';
 }
 function distM(a,b,c,d){ var R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2); return 2*R*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y)); }
 function jumpRate(){ if(!/^#event-\d+-rate$/.test(location.hash)) return; var el=document.getElementById('rate'); if(el&&el.scrollIntoView) setTimeout(function(){ el.scrollIntoView({block:'start'}); },50); }
@@ -871,7 +871,7 @@ function reviewsHTML(v){
     return '<div class="review">'+starsHTML(x.stars)+'<p>'+esc(x.body)+'</p><p class="addr">'+(p.handle?'<a class="link" href="#u-'+esc(p.handle)+'">'+esc(p.display_name)+'</a>'+(p.verified?VB:''):'')+' · '+esc(relTime(x.created_at))+'</p></div>'; }).join('');
   var form=!S.user?'<p class="sub"><a class="link" href="#login" data-act="loginhere">'+t('rev_login')+'</a></p>':
     '<details class="more"'+(mine?'':'')+'><summary>'+(mine?'✎ '+t('rev_edit'):'★ '+t('rev_write'))+'</summary><form class="form" data-form="review" data-v="'+v.id+'" data-rid="'+(mine?mine.id:'')+'" style="margin-top:8px" novalidate>'+
-    '<p class="sub" style="margin:0;font-size:13px">'+t('rev_rules')+'</p>'+
+    '<p class="sub" style="margin:0;font-size:0.8125rem">'+t('rev_rules')+'</p>'+
     revStars('r-stars',mine&&mine.stars,t('rev_overall'))+
     '<div class="form2">'+revStars('r-sound',mine&&mine.sound,t('rev_sound'))+revStars('r-crowd',mine&&mine.crowd,t('rev_crowd'))+'</div>'+
     '<div class="form2">'+revStars('r-door',mine&&mine.door,t('rev_door'))+revStars('r-safety',mine&&mine.safety,t('rev_safety'))+'</div>'+
@@ -886,7 +886,7 @@ function viewClub(id){
   var facts=RULE_KEYS.map(function(k){ var x=v.rules[k]; return '<div><dt>'+t(RULE_LABEL[k])+'</dt><dd'+(x?'':' style="color:var(--muted);font-weight:400"')+'>'+(x?esc(ruleVal(x)):t('not_set'))+'</dd></div>'; }).join('');
   var vf=has(S.vfollow,v.id);
   return '<a class="back" href="#map-'+v.id+'">← '+t('back')+'</a><h1>'+esc(v.name)+'</h1><p style="margin:10px 0 0">'+ratingLine(v.id)+'</p><p class="sub">'+esc(v.addr||v.city)+(v.approx?' · '+t('approx'):'')+'</p>'+(v.kind!=='club'?'<p class="sub"><span class="tag">'+t('kind_'+v.kind)+'</span> '+t('kind_note')+'</p>':'')+
-    '<div class="row" style="margin-top:16px"><button type="button" class="btn '+(vf?'on':'primary')+'" data-act="vfollow" data-id="'+v.id+'" aria-pressed="'+vf+'">'+(vf?'✓ '+t('followed_club'):'+ '+t('follow_club'))+'</button><a class="btn" href="#map-'+v.id+'">'+t('show_map')+'</a></div>'+(vf?'<p class="sub" style="font-size:13px">'+t('push_note')+'</p>':'')+
+    '<div class="row" style="margin-top:16px"><button type="button" class="btn '+(vf?'on':'primary')+'" data-act="vfollow" data-id="'+v.id+'" aria-pressed="'+vf+'">'+(vf?'✓ '+t('followed_club'):'+ '+t('follow_club'))+'</button><a class="btn" href="#map-'+v.id+'">'+t('show_map')+'</a></div>'+(vf?'<p class="sub" style="font-size:0.8125rem">'+t('push_note')+'</p>':'')+
     '<div class="sec"><h2>'+t('rev_t')+'</h2>'+reviewsHTML(v)+'</div>'+
     '<div class="sec"><h2>'+t('rules_t')+'</h2><dl class="facts" style="margin-top:0">'+facts+'</dl></div>'+
     '<div class="sec"><h2>'+t('aware_t')+'</h2>'+awareHTML(v)+'</div>'+
@@ -961,7 +961,7 @@ function viewArtist(name){
   return back+'<div class="hero">'+(p?av(p,84):av(a.name,84))+'<div><p class="kicker" style="margin:0">'+t('art_kicker')+'</p><h1>'+esc(p?p.display_name:a.name)+(p&&p.verified?VB:'')+'</h1>'+
     '<p class="sub" style="margin-top:6px">'+(p&&p.city?esc(p.city)+' · ':'')+(a.glist.length?esc(a.glist.slice(0,3).join(', ')):t('art_no_genre'))+'</p></div></div>'+
     (cc.length?'<p class="sub">'+t('art_plays_in')+': '+esc(cc.join(', '))+'</p>':'')+
-    (p?socialsHTML(p.socials):'<p class="sub" style="font-size:13px">'+t('art_unclaimed')+'</p>')+
+    (p?socialsHTML(p.socials):'<p class="sub" style="font-size:0.8125rem">'+t('art_unclaimed')+'</p>')+
     '<div class="row" style="margin-top:14px">'+btn+'</div>'+
     '<div class="sec"><h2>'+t('art_next')+'</h2>'+(up.length?'<div class="list" style="margin-top:0">'+up.map(eventCard).join('')+'</div>':emptyBox(t('art_none')))+'</div>'+
     '<div class="sec"><h2>'+t('past_t')+'</h2>'+past+'</div>';
@@ -1145,7 +1145,7 @@ function chatsHTML(){
   if(!c.length) return emptyBox(t('chats_none'));
   /* Wie die Insta-Postfachliste: großes Bild, fett bei Ungelesenem, Vorschau · Zeit, roter Punkt */
   return '<div class="chatl">'+c.map(function(x){
-    var nm=chatName(x), lb=x.last_body&&/^\[\[event:\d+\]\]$/.test(x.last_body)?t('event_msg'):x.last_body;
+    var nm=chatName(x), lb=x.last_body?msgPreview(x.last_body):x.last_body;
     var last=lb?((x.last_sender===S.user.id?t('you_')+': ':(x.is_group&&x.last_sender_name?x.last_sender_name+': ':''))+lb):(x.is_group?t('members_n',{n:x.members||1}):t('chat_start'));
     if(x.unread>1) last=t('unread_n',{n:x.unread});
     return '<a class="crow'+(x.unread?' un':'')+'" href="#chat-'+x.conversation_id+'">'+av({display_name:nm,avatar_url:x.is_group?null:AVA[x.other_id]},52)+
@@ -1155,10 +1155,60 @@ function chatsHTML(){
   }).join('')+'</div>';
 }
 function chatName(x){ return x.is_group?(x.title||t('crew_group')):(x.other_name||('@'+(x.other_handle||''))); }
-function msgHTML(body){ var m=/^\[\[event:(\d+)\]\]$/.exec((body||'').trim()); if(!m) return '<p>'+esc(body)+'</p>';
-  var e=evt(+m[1]); if(!e) return '<p>'+t('event_gone')+'</p>'; var v=venue(e.v);
+/* Sticker und GIFs stehen als Kürzel im Text: [[sticker:bin_da]] bzw. [[gif:<GIPHY-ID>]].
+   So braucht es keine neue Spalte in der Datenbank, und aus dem Text wird nie eine beliebige Bild-URL. */
+var STICKERS=['bin_da','wo','bar','floor','after','wasser','akku','raus','garderobe','bahn','home','bass'];
+var GIPHY_KEY=''; /* Jannik: öffentlichen GIPHY-API-Key (developers.giphy.com) hier eintragen, dann erscheint der GIF-Knopf */
+function msgKind(body){ var b=(body||'').trim(), m;
+  if((m=/^\[\[sticker:([a-z_]+)\]\]$/.exec(b))&&STICKERS.indexOf(m[1])>=0) return {k:'stk',v:m[1]};
+  if((m=/^\[\[gif:([A-Za-z0-9]{4,40})\]\]$/.exec(b))) return {k:'gif',v:m[1]};
+  if((m=/^\[\[event:(\d+)\]\]$/.exec(b))) return {k:'event',v:+m[1]};
+  if(b.length<=16&&/^(\p{Extended_Pictographic}|\p{Emoji_Modifier}|\u200d|\ufe0f|\s)+$/u.test(b)&&!/^[0-9#*\s]+$/.test(b)) return {k:'emoji'};
+  return {k:'text'}; }
+function msgPreview(body){ var k=msgKind(body); return k.k==='event'?t('event_msg'):k.k==='gif'?t('gif_prev'):k.k==='stk'?t('stk_'+k.v):body; }
+function stickerHTML(k,i){ return '<span class="stk stk-'+(STICKERS.indexOf(k)%4)+'" style="--r:'+((STICKERS.indexOf(k)%3)-1)*3+'deg">'+esc(t('stk_'+k))+'</span>'; }
+function gifOk(){ try{ return localStorage.getItem('rs-gif-ok')==='1'; }catch(e){ return !!S.gifOk; } }
+function gifUrl(id,small){ return 'https://i.giphy.com/media/'+id+'/'+(small?'200w':'giphy')+'.webp'; }
+function msgHTML(body){ var k=msgKind(body);
+  if(k.k==='stk') return stickerHTML(k.v);
+  if(k.k==='gif') return gifOk()?'<img class="gifmsg" src="'+gifUrl(k.v,true)+'" alt="GIF" loading="lazy" decoding="async">':
+    '<button type="button" class="gifph" data-act="gifok"><strong>GIF</strong><span>'+t('gif_tap')+'</span><small>'+t('gif_tap_sub')+'</small></button>';
+  if(k.k==='emoji') return '<p class="bigemo">'+esc(body.trim())+'</p>';
+  if(k.k!=='event') return '<p>'+esc(body)+'</p>';
+  var e=evt(k.v); if(!e) return '<p>'+t('event_gone')+'</p>'; var v=venue(e.v);
   return '<a class="evmsg" href="#event-'+e.id+'"><small>'+esc(fmtShort(new Date(e.date+'T12:00:00')))+(e.time?' · '+esc(e.time):'')+'</small><strong>'+esc(e.title)+'</strong><span>'+esc(v.name)+'</span></a>'+
     (e.ticket?'<a class="btn small" href="'+esc(e.ticket)+'" target="_blank" rel="noopener">'+t('get_tix')+' ↗</a>':''); }
+/* Sticker-/GIF-Fach über der Eingabe (Overlay wie bei Instagram) */
+var GIFS={q:null,items:null,err:false}, GIFT=null;
+function gifSearch(q){
+  if(!GIPHY_KEY) return;
+  q=(q||'').trim(); GIFS.q=q; GIFS.err=false;
+  var u='https://api.giphy.com/v1/gifs/'+(q?'search':'trending')+'?api_key='+encodeURIComponent(GIPHY_KEY)+'&limit=24&rating=pg-13&bundle=messaging_non_clips'+(q?'&lang='+S.lang+'&q='+encodeURIComponent(q.slice(0,50)):'');
+  fetch(u).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+    if(GIFS.q!==q) return;
+    GIFS.items=(j.data||[]).map(function(g){ return g.id; }).filter(function(id){ return /^[A-Za-z0-9]{4,40}$/.test(id); });
+    if(S.tray==='gif') renderTray();
+  }).catch(function(){ if(GIFS.q===q){ GIFS.err=true; GIFS.items=[]; if(S.tray==='gif') renderTray(); } });
+}
+function trayHTML(){
+  if(!S.tray) return '';
+  var tabs='<div class="traytabs" role="tablist"><button type="button" role="tab" data-act="tray" data-t="stk" aria-selected="'+(S.tray==='stk')+'">'+t('stk_t')+'</button>'+
+    (GIPHY_KEY?'<button type="button" role="tab" data-act="tray" data-t="gif" aria-selected="'+(S.tray==='gif')+'">'+t('gif_t')+'</button>':'')+
+    '<button type="button" class="trayx" data-act="tray" data-t="" aria-label="'+esc(t('tray_x'))+'">✕</button></div>';
+  var body;
+  if(S.tray==='gif'){
+    var g=GIFS.items===null?loadingBox():GIFS.err?'<p class="sub">'+t('gif_err')+'</p>':!GIFS.items.length?'<p class="sub">'+t('gif_none')+'</p>':
+      '<div class="gifgrid">'+GIFS.items.map(function(id){ return '<button type="button" data-act="sendgif" data-id="'+id+'" aria-label="GIF"><img src="'+gifUrl(id,true)+'" alt="" loading="lazy" decoding="async"></button>'; }).join('')+'</div>';
+    body='<label class="sr" for="gif-q">'+t('gif_ph')+'</label><input id="gif-q" type="search" placeholder="'+esc(t('gif_ph'))+'" value="'+esc(GIFS.q||'')+'" autocomplete="off">'+
+      '<div class="trayscroll">'+g+'</div><p class="traynote"><b>'+t('gif_by')+'</b> · '+t('gif_note')+'</p>';
+  } else {
+    body='<div class="trayscroll"><div class="stkgrid">'+STICKERS.map(function(k){ return '<button type="button" data-act="sendstk" data-id="'+k+'">'+stickerHTML(k)+'</button>'; }).join('')+'</div></div>';
+  }
+  return '<div class="tray" id="tray" role="dialog" aria-label="'+esc(t('tray_open'))+'">'+tabs+body+'</div>';
+}
+function renderTray(){ var tr=document.getElementById('tray'); if(!tr){ render(false); return; }
+  var foc=document.activeElement&&document.activeElement.id, sel=foc==='gif-q'?document.activeElement.selectionStart:null;
+  tr.outerHTML=trayHTML(); var gq=document.getElementById('gif-q'); if(foc==='gif-q'&&gq){ gq.focus(); try{ gq.setSelectionRange(sel,sel); }catch(e){} } }
 var CHATPOLL=null;
 function chatCid(){ var m=/^#chat-(\d+)$/.exec(location.hash); return m?+m[1]:0; }
 /* Ein Chat: Nachrichten (neueste 300), Mitglieder mit last_read_at (für „Gesehen“) und Emoji-Reaktionen (DB 033).
@@ -1272,6 +1322,7 @@ function chatAtEnd(){ return window.innerHeight+window.scrollY>=document.documen
 function chatToEnd(){ window.scrollTo(0,document.documentElement.scrollHeight); }
 function viewChat(cid){
   if(!S.user){ setTimeout(function(){ needLogin(); },0); return loadingBox(); }
+  if(S.trayCid!==cid){ S.tray=null; S.trayCid=cid; }
   if(cache.chats===null) loadChats();
   var c=cache.chat[cid];
   if(!c){ loadChat(cid).catch(function(err){ if(cache.chat[cid]==='loading'){ cache.chat[cid]='error'; if(location.hash==='#chat-'+cid) render(false); } fail(err); }); c='loading'; }
@@ -1303,7 +1354,7 @@ function viewChat(cid){
     html+='<div class="mrow'+(me?' me':'')+(first?' gf':'')+(lastG?' gl':'')+'">'+
       (me?'':'<span class="mav">'+(lastG?(p.handle?'<a href="#u-'+esc(p.handle)+'" tabindex="-1">'+av(p,28)+'</a>':av(p,28)):'')+'</span>')+
       '<div class="mcol">'+(grp&&!me&&first?'<b class="who">'+esc(p.display_name||('@'+(p.handle||'')))+'</b>':'')+
-      '<div class="msg'+(me?' me':'')+(m.tmp?' tmp':'')+'" data-mid="'+m.id+'" title="'+esc(chatSep(m.created_at))+'">'+msgHTML(m.body)+'</div>'+
+      '<div class="msg'+(me?' me':'')+(m.tmp?' tmp':'')+(/^(stk|gif|emoji)$/.test(msgKind(m.body).k)?' bare':'')+'" data-mid="'+m.id+'" title="'+esc(chatSep(m.created_at))+'">'+msgHTML(m.body)+'</div>'+
       (m.tmp?'':reactHTML(m,c.reac&&c.reac[m.id]))+
       (i===ms.length-1&&seenTxt?'<em class="seen">'+seenTxt+'</em>':'')+'</div></div>';
   });
@@ -1327,8 +1378,10 @@ function viewChat(cid){
   var whoLink=handle&&!grp?'href="#u-'+esc(handle)+'"':'';
   return '<div class="chatwrap"><header class="chathead"><a class="cback" href="'+esc(S.backH||'#connect')+'" aria-label="'+esc(t('back'))+'">←</a>'+
     '<a class="chwho" '+whoLink+'>'+pic+'<span><strong>'+esc(name)+(o&&o.other_verified?VB:'')+'</strong><small>'+(grp?t('members_n',{n:mem.length||(o&&o.members)||1}):(handle?'@'+esc(handle):''))+'</small></span></a>'+menu+'</header>'+
-    '<div class="msgs" id="msgs">'+intro+html+'</div><div class="sendwrap">'+iceBox+
-    '<form class="sendbar" data-form="msg" data-id="'+cid+'"><label class="sr" for="msg-b">'+t('chat_ph')+'</label><input id="msg-b" name="body" maxlength="2000" autocomplete="off" enterkeyhint="send" placeholder="'+esc(t('chat_ph'))+'" value="'+esc((S.draft&&S.draft[cid])||'')+'" required>'+
+    '<div class="msgs" id="msgs">'+intro+html+'</div><div class="sendwrap">'+(S.tray?'':iceBox)+trayHTML()+
+    '<form class="sendbar" data-form="msg" data-id="'+cid+'"><button type="button" class="stkbtn" data-act="tray" data-t="'+(S.tray?'':'stk')+'" aria-label="'+esc(t('tray_open'))+'" aria-expanded="'+!!S.tray+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v9l-7 7H4z"/><path d="M13 20v-7h7"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="10" r="1"/><path d="M8.5 13.5c1.6 1.4 3.4 1.4 5 0"/></svg></button>'+
+    '<label class="sr" for="msg-b">'+t('chat_ph')+'</label><input id="msg-b" name="body" maxlength="2000" autocomplete="off" enterkeyhint="send" placeholder="'+esc(t('chat_ph'))+'" value="'+esc((S.draft&&S.draft[cid])||'')+'" required>'+
+    (GIPHY_KEY?'<button type="button" class="gifbtn" data-act="tray" data-t="gif" aria-label="'+esc(t('gif_t'))+'">GIF</button>':'')+
     '<button class="sbtn" type="submit">'+t('send')+'</button><button class="hbtn" type="button" data-act="sendheart" data-id="'+cid+'" aria-label="'+esc(t('send_heart'))+'">❤️</button></form></div></div>';
 }
 function sendMsg(cid,body,inp){
@@ -1362,7 +1415,7 @@ function searchPeople(q,cb){
     .then(function(r){ PEOPLEQ[s]=r; cb(r); }).catch(function(err){ if(window.console) console.error(err); cb('error'); });
 }
 function peopleResHTML(list,mode){
-  if(list===null) return '<p class="sub" style="font-size:13px">'+t('rv_min')+'</p>';
+  if(list===null) return '<p class="sub" style="font-size:0.8125rem">'+t('rv_min')+'</p>';
   if(list==='error') return errBox();
   if(!list.length) return emptyBox(t('rv_none'));
   return '<div class="people">'+list.map(function(p){
@@ -1441,7 +1494,7 @@ function viewLogin(gate){
     '<form class="form wform" data-form="'+(login?'login':'signup')+'" novalidate>'+
     (login?'':wi('<label class="sr" for="a-name">'+t('display_name')+'</label><input id="a-name" name="name" type="text" maxlength="60" autocomplete="nickname" required placeholder="'+esc(t('display_name'))+'">'))+
     wi('<label class="sr" for="a-mail">'+t('email')+'</label><input id="a-mail" name="email" type="email" autocomplete="email" required placeholder="'+esc(t('email'))+'">')+
-    wi('<label class="sr" for="a-pw">'+t('password')+'</label><input id="a-pw" name="password" type="password" minlength="8" autocomplete="'+(login?'current-password':'new-password')+'" required placeholder="'+esc(t('password'))+'">'+(login?'':'<p class="sub" style="margin:6px 0 0;font-size:13px">'+t('pw_hint')+'</p>'))+
+    wi('<label class="sr" for="a-pw">'+t('password')+'</label><input id="a-pw" name="password" type="password" minlength="8" autocomplete="'+(login?'current-password':'new-password')+'" required placeholder="'+esc(t('password'))+'">'+(login?'':'<p class="sub" style="margin:6px 0 0;font-size:0.8125rem">'+t('pw_hint')+'</p>'))+
     (login?'':wi('<label class="row" style="gap:10px"><input type="checkbox" name="age" required style="width:20px;height:20px;accent-color:var(--accent)"> '+t('age_ok')+'</label>'))+
     '<div id="auth-err" class="sub" style="color:var(--accent);margin:0" role="alert">'+esc(S.authErr)+'</div>'+
     wi('<button class="btn primary wbig" type="submit">'+(login?t('login_btn'):t('signup_btn'))+'</button>')+
@@ -1476,7 +1529,7 @@ function viewMe(){
   var subs=cache.subs==='loading'?loadingBox():cache.subs==='error'?errBox():(cache.subs.length?'<div class="people">'+cache.subs.map(function(s){ var p=berlinParts(new Date(s.starts_at));
     return '<div class="person"><div class="grow"><strong>'+esc(s.title)+'</strong><p>'+esc(p.date)+'</p></div><span class="tag'+(s.status==='pending'?' hot':'')+'">'+(s.status==='pending'?t('pending'):esc(s.status))+'</span></div>'; }).join('')+'</div>':emptyBox(t('none_yet')));
   return '<div class="row" style="justify-content:space-between"><h1>'+t('me_title')+'</h1><div class="row"><a class="btn small" href="#settings">⚙ '+t('settings')+'</a></div></div>'+
-    '<div class="hero" style="margin-top:16px"><a href="#settings" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,72)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+'<div><h2 style="font-size:30px">'+esc(m.display_name)+(m.verified?VB:'')+'</h2><p class="sub" style="margin:2px 0 0"><a class="link" href="#u-'+esc(m.handle)+'">@'+esc(m.handle)+'</a>'+(m.city?' · '+esc(m.city):'')+'</p></div></div>'+
+    '<div class="hero" style="margin-top:16px"><a href="#settings" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,72)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+'<div><h2 style="font-size:1.875rem">'+esc(m.display_name)+(m.verified?VB:'')+'</h2><p class="sub" style="margin:2px 0 0"><a class="link" href="#u-'+esc(m.handle)+'">@'+esc(m.handle)+'</a>'+(m.city?' · '+esc(m.city):'')+'</p></div></div>'+
     fstatsHTML(m.id)+
     (m.role==='admin'?'<div class="row" style="margin-top:16px"><a class="btn primary" href="#admin">'+t('admin_open')+'</a></div>':'')+
     toRateHTML()+inviteHTML()+
@@ -1537,7 +1590,7 @@ function viewSettings(){
       '<form class="card form2" data-form="email"><div class="field"><label for="s-mail">'+t('set_email')+'</label><input id="s-mail" name="email" type="email" required autocomplete="email" value="'+esc(S.user.email||'')+'"></div><p class="sub" style="margin:0">'+t('set_email_hint')+'</p><div id="s-mail-msg" class="sub" role="status" style="margin:0"></div><div><button class="btn" type="submit">'+t('save')+'</button></div></form>'+
       '<div class="row" style="margin-top:12px"><a class="btn small" href="#newpw">'+t('change_pw')+'</a></div></div>'+
     '<div class="sec"><h2>'+t('inbox_t')+'</h2>'+swRow('notify_tickets')+swRow('notify_new')+swRow('notify_reminder')+'</div>'+
-    '<div class="sec"><h2>'+t('set_privacy')+'</h2>'+swRow('dm_open')+swRow('going_visible')+'<h3 style="margin:18px 0 6px;font-size:14px">'+t('set_blocked')+'</h3>'+bl+'</div>'+
+    '<div class="sec"><h2>'+t('set_privacy')+'</h2>'+swRow('dm_open')+swRow('going_visible')+'<h3 style="margin:18px 0 6px;font-size:0.875rem">'+t('set_blocked')+'</h3>'+bl+'</div>'+
     '<div class="sec"><h2>'+t('set_session')+'</h2><div class="row"><button type="button" class="btn" data-act="logout">'+t('logout')+'</button></div></div>'+
     '<div class="sec danger"><h2>'+t('del_t')+'</h2><p class="sub">'+t('del_sub')+'</p><button type="button" class="btn small" data-act="delacct">'+t('del_btn')+'</button></div>';
 }
@@ -1581,7 +1634,7 @@ function viewNew(){
     '<div class="field"><label for="n-title">'+t('f_title')+'</label><input id="n-title" name="title" type="text" maxlength="140"></div>'+
     '<div class="field vpick"><label for="n-venue-q">'+t('f_venue')+'</label><input id="n-venue-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="n-venue-list" aria-describedby="n-venue-hint" autocomplete="off" placeholder="'+esc(t('f_venue_search'))+'">'+
       '<input type="hidden" id="n-venue" name="venue"><ul id="n-venue-list" class="vlist" role="listbox" aria-label="'+esc(t('f_venue'))+'" hidden></ul><span id="n-venue-st" class="sr" role="status" aria-live="polite"></span>'+
-      '<p id="n-venue-hint" class="sub" style="margin:4px 0 0;font-size:13px">'+t('f_venue_missing')+'</p></div>'+
+      '<p id="n-venue-hint" class="sub" style="margin:4px 0 0;font-size:0.8125rem">'+t('f_venue_missing')+'</p></div>'+
     '<div class="form2"><div class="field"><label for="n-date">'+t('f_date')+'</label><input id="n-date" name="date" type="date" min="'+TODAY+'"></div>'+
     '<div class="field"><label for="n-time">'+t('f_time')+'</label><input id="n-time" name="time" type="time" value="23:00"></div></div>'+
     '<div class="field"><label for="n-end">'+t('f_end')+'</label><input id="n-end" name="end" type="date" min="'+TODAY+'"></div>'+
@@ -1593,7 +1646,7 @@ function viewNew(){
     '<div class="field"><label for="n-ts">'+t('f_tstatus')+'</label><select id="n-ts" name="tstatus"><option value="">'+t('tix_unknown')+'</option><option value="available">'+t('tix_available')+'</option><option value="few">'+t('tix_few')+'</option><option value="sold_out">'+t('tix_sold_out')+'</option></select></div></div>'+
     '<label class="row" style="gap:10px"><input type="checkbox" name="nophone" style="width:20px;height:20px;accent-color:#e4262e"> '+t('f_nophone')+'</label>'+
     '<div id="form-err" class="sub" style="color:var(--accent);margin:0" role="alert"></div>'+
-    (S.tier.tier==='admin'||S.tier.trusted?'':'<p class="sub" id="n-review" style="margin:0;font-size:13px">'+t('f_review_hint')+'</p>')+
+    (S.tier.tier==='admin'||S.tier.trusted?'':'<p class="sub" id="n-review" style="margin:0;font-size:0.8125rem">'+t('f_review_hint')+'</p>')+
     '<div><button class="btn primary" type="submit"'+(S.tier.tier==='admin'||S.tier.trusted?'':' aria-describedby="n-review"')+'>'+t('f_submit')+'</button></div></form>';
 }
 /* Club-Suche im Event-Formular (Combobox nach WAI-ARIA): tippen filtert VENUES nach Name/Stadt,
@@ -1733,7 +1786,7 @@ function sheetHTML(){
     '<p class="kicker" style="margin:0 0 6px">'+esc(v.city)+(v.kind!=='club'?' · '+esc(t('kind_'+v.kind)):'')+'</p>'+
     '<h2><a href="#club-'+v.id+'">'+esc(v.name)+'</a></h2>'+ratingLine(v.id)+
     '<p class="addr">'+esc(v.addr||v.city)+(v.approx?' · '+t('approx'):'')+'</p>'+
-    (rows?'<div class="sheet-evs">'+rows+'</div>'+(more>0?'<p class="addr">+ '+evCountLabel(more)+'</p>':''):'<p class="sub" style="font-size:14px">'+t('no_ev_here')+'</p>')+
+    (rows?'<div class="sheet-evs">'+rows+'</div>'+(more>0?'<p class="addr">+ '+evCountLabel(more)+'</p>':''):'<p class="sub" style="font-size:0.875rem">'+t('no_ev_here')+'</p>')+
     '<div class="row" style="margin-top:12px"><a class="btn small primary" href="#club-'+v.id+'">'+t('open_club')+' →</a>'+
     '<a class="btn small" href="'+esc(routeUrl(v))+'" target="_blank" rel="noopener">'+t('route')+' ↗</a>'+
     '<button type="button" class="btn small'+(vf?' on':'')+'" data-act="vfollow" data-id="'+v.id+'" aria-pressed="'+vf+'">'+(vf?'✓ '+t('following'):'+ '+t('follow'))+'</button></div>';
@@ -1994,7 +2047,7 @@ function render(scroll){
   updateBell();
   updateTabDot();
   /* Fokus in Such-/Chatfeldern über Neuzeichnen behalten */
-  if(aid&&/^(msg-b|pk-q|rv-q|grp-name|dir-q|art-q)$/.test(aid)){ var ne=document.getElementById(aid); if(ne){ ne.focus(); try{ if(asel!=null) ne.setSelectionRange(asel,asel); }catch(e){} } }
+  if(aid&&/^(msg-b|pk-q|rv-q|grp-name|dir-q|art-q|gif-q)$/.test(aid)){ var ne=document.getElementById(aid); if(ne){ ne.focus(); try{ if(asel!=null) ne.setSelectionRange(asel,asel); }catch(e){} } }
   if(r.map) mountMap();
   if(scroll) window.scrollTo(0,0);
   jumpRate();
@@ -2032,6 +2085,11 @@ document.addEventListener('click',function(ev){
     ['profile','crew','rides','chat'].forEach(function(k){ for(var x in cache[k]){ if(cache[k][x]==='error') delete cache[k][x]; } });
     render(false); return; }
   if(act==='sendheart'){ sendMsg(+id,'❤️'); return; }
+  if(act==='tray'){ var tt=el.getAttribute('data-t')||null; S.tray=S.tray===tt?null:tt; if(S.tray==='gif'&&GIFS.items===null) gifSearch(''); if(S.tray==='gif'){ try{ localStorage.setItem('rs-gif-ok','1'); }catch(e){ S.gifOk=true; } }
+    var atE=chatAtEnd(); render(false); if(atE) chatToEnd(); var q=document.getElementById(S.tray==='gif'?'gif-q':S.tray?'tray':'msg-b'); if(q&&S.tray!=='stk') q.focus(); return; }
+  if(act==='sendstk'){ if(chatCid()&&STICKERS.indexOf(id)>=0){ S.tray=null; sendMsg(chatCid(),'[[sticker:'+id+']]'); } return; }
+  if(act==='sendgif'){ if(chatCid()&&/^[A-Za-z0-9]{4,40}$/.test(id||'')){ S.tray=null; sendMsg(chatCid(),'[[gif:'+id+']]'); } return; }
+  if(act==='gifok'){ try{ localStorage.setItem('rs-gif-ok','1'); }catch(e){ S.gifOk=true; } render(false); return; }
   if(act==='dirtab'){ S.dir={tab:id,q:'',cc:'',city:'',kind:''}; render(false); return; }
   if(act==='dirjump'){ ev.preventDefault(); var dl=document.getElementById('dl-'+id); if(dl) dl.scrollIntoView({behavior:'smooth',block:'start'}); return; }
   if(act==='artsave'){ var as=artSaved(), ai=as.indexOf(id); if(ai>=0) as.splice(ai,1); else as.push(id); lsSet('rs-artsave',JSON.stringify(as)); buzz(); render(false); return; }
@@ -2150,12 +2208,15 @@ document.addEventListener('change',function(ev){
 document.addEventListener('input',function(ev){
   if(ev.target.id==='msg-b'&&chatCid()){ S.draft=S.draft||{}; S.draft[chatCid()]=ev.target.value; }
   if(ev.target.id==='grp-name') S.grpName=ev.target.value;
+  if(ev.target.id==='gif-q'){ var gv=ev.target.value; clearTimeout(GIFT); GIFT=setTimeout(function(){ gifSearch(gv); },350); }
   if(ev.target.id==='pk-q'||ev.target.id==='rv-q') runPeopleSearch(ev.target);
   if(ev.target.id==='n-venue-q'){ document.getElementById('n-venue').value=''; vpickRender(ev.target); }
   if(ev.target.id==='f-q'){ S.q=ev.target.value; var l=document.getElementById('evlist'); if(l) l.innerHTML=eventsListHTML(); }
   if(ev.target.id==='dir-q'){ S.dir.q=ev.target.value; render(false); }
   if(ev.target.id==='art-q'){ S.art.q=ev.target.value; render(false); }
 });
+/* Esc schließt das Sticker-/GIF-Fach */
+document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&S.tray&&chatCid()){ S.tray=null; render(false); var mb=document.getElementById('msg-b'); if(mb) mb.focus(); } });
 /* Doppelklick/-tipp auf eine Nachricht = ❤️ (wie bei Instagram) */
 document.addEventListener('dblclick',function(ev){
   var m=ev.target.closest&&ev.target.closest('.msg[data-mid]'); if(!m||ev.target.closest('a,button')||!chatCid()) return;
