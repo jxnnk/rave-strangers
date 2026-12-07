@@ -470,7 +470,7 @@ function viewInbox(){
   var items=newsItems(), n=newsCount();
   return '<a class="back" href="#connect">← '+t('connect_title')+'</a><h1>'+t('news_t')+'</h1>'+
     (n?'<div class="row"><button type="button" class="btn small" data-act="readall">✓ '+t('read_all')+'</button></div>':'')+
-    '<div class="sec">'+(items.length?newsHTML(items):emptyBox(t('news_empty')))+'</div><p class="sub" style="font-size:13px">'+t('inbox_note')+'</p>';
+    '<div class="sec">'+(items.length?newsHTML(items):emptyBox(t('news_empty')))+'</div><p class="sub" style="font-size:0.8125rem">'+t('inbox_note')+'</p>';
 }
 /* Kompakt oben auf Connect: die neuesten Neuigkeiten */
 function newsBoxHTML(){
@@ -638,7 +638,7 @@ function ticketsHTML(e){
   var head='<div class="tix tix-'+st+'"><span class="tix-dot" aria-hidden="true"></span><strong>'+t('tix_'+st)+'</strong>'+(e.price?'<span class="tix-price">'+t('tix_price')+': '+esc(priceTxt(e.price))+'</span>':'')+'</div>';
   var links='<div class="row" style="margin-top:12px">'+(off?'<a class="btn'+(st!=='sold_out'?' primary':'')+'" href="'+esc(off)+'" target="_blank" rel="noopener">'+t('tix_official')+' ↗</a>':'')+
     (e.resale?'<a class="btn" href="'+esc(e.resale)+'" target="_blank" rel="noopener">'+t('tix_resale_off')+' ↗</a>':'')+
-    '<a class="btn" href="'+esc(swapUrl(e))+'" target="_blank" rel="noopener nofollow">'+t('tix_swap',{v:(venue(e.v)||{}).name||''})+' ↗</a></div><p class="sub" style="font-size:13px">'+t('tix_swap_note')+'</p>';
+    '<a class="btn" href="'+esc(swapUrl(e))+'" target="_blank" rel="noopener nofollow">'+t('tix_swap',{v:(venue(e.v)||{}).name||''})+' ↗</a></div><p class="sub" style="font-size:0.8125rem">'+t('tix_swap_note')+'</p>';
   return head+(needsAlarm(e)?'<p class="sub" style="margin-top:12px">'+t('alarm_note')+'</p><div class="row">'+alarmBtn(e,false)+'</div>':'')+links+scamHTML();
 }
 function awareHTML(v){ var a=v&&v.rules&&v.rules.aware; return '<div class="nophone" style="margin-top:0"><div>'+t('aware_d')+(a?'<br><b>'+esc(t('aware_team',{x:a}))+'</b>':'')+'</div></div>'; }
@@ -743,7 +743,7 @@ function loadHome(){
 }
 function postHTML(p){
   var a=p.profiles||{};
-  return '<article class="card" style="margin-bottom:10px"><p class="sub" style="margin:0 0 6px;font-size:13px"><span class="tag'+(p.kind==='news'?' hot':'')+'">'+t('kind_'+p.kind)+'</span> '+
+  return '<article class="card" style="margin-bottom:10px"><p class="sub" style="margin:0 0 6px;font-size:0.8125rem"><span class="tag'+(p.kind==='news'?' hot':'')+'">'+t('kind_'+p.kind)+'</span> '+
     (a.handle?'<a class="link" href="#u-'+esc(a.handle)+'">'+esc(a.display_name)+'</a>'+(a.verified?VB:''):'')+' · '+esc(relTime(p.created_at))+'</p>'+
     '<h3 style="margin:0 0 6px">'+esc(p.title)+'</h3>'+(p.body?'<p style="color:var(--text);white-space:pre-line;margin:0">'+esc(p.body)+'</p>':'')+
     (safeUrl(p.link)?'<p style="margin:8px 0 0"><a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener nofollow">'+esc(host(p.link))+' ↗</a></p>':'')+'</article>';
@@ -778,7 +778,7 @@ function viewHome(){
   fy.sort(function(a,b){ return (isNew(b)?1:0)-(isNew(a)?1:0)||a.off-b.off; }); fy=fy.slice(0,6);
   var h=cache.home, isAdmin=S.me&&S.me.role==='admin', canPost=isAdmin||(S.me&&S.me.role==='artist'&&S.me.verified);
   var news=h==='loading'||!h?loadingBox():(h.posts.length?h.posts.map(postHTML).join(''):emptyBox(t('no_posts')));
-  var ticker=h==='loading'||!h?'':(headlinesFor(h).length?'<div class="people">'+headlinesFor(h).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div><p class="sub" style="font-size:13px">'+t('ticker_note')+'</p>':'');
+  var ticker=h==='loading'||!h?'':(headlinesFor(h).length?'<div class="people">'+headlinesFor(h).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div><p class="sub" style="font-size:0.8125rem">'+t('ticker_note')+'</p>':'');
   var form=canPost?'<details class="more"><summary>+ '+t('post_write')+'</summary><form class="form" data-form="post" style="margin-top:8px">'+
     '<div class="field"><label for="p-title">'+t('post_title')+'</label><input id="p-title" name="title" type="text" maxlength="140" required></div>'+
     '<div class="field"><label for="p-body">'+t('post_body')+'</label><textarea id="p-body" name="body" maxlength="4000"></textarea></div>'+
@@ -838,7 +838,7 @@ function evReviewsHTML(e){
   if(!S.user) form='<p class="sub"><a class="link" href="#login" data-act="loginhere">'+t('er_login')+'</a></p>';
   else if(mine||canRate(e)) form='<details class="more"'+(mine?'':' open')+'><summary>'+(mine?'✎ '+t('rev_edit'):'★ '+t('er_write'))+'</summary>'+
     '<form class="form" data-form="review" data-v="'+e.v+'" data-ev="'+e.id+'" data-rid="'+(mine?mine.id:'')+'" style="margin-top:8px" novalidate>'+
-    '<p class="sub" style="margin:0;font-size:13px">'+t('er_rules')+'</p>'+revStars('r-stars',mine&&mine.stars,t('rev_overall'))+
+    '<p class="sub" style="margin:0;font-size:0.8125rem">'+t('er_rules')+'</p>'+revStars('r-stars',mine&&mine.stars,t('rev_overall'))+
     '<div class="form2">'+revStars('r-lineup',mine&&mine.lineup,t('er_lineup'))+revStars('r-sound',mine&&mine.sound,t('rev_sound'))+'</div>'+
     '<div class="form2">'+revStars('r-crowd',mine&&mine.crowd,t('rev_crowd'))+revStars('r-door',mine&&mine.door,t('rev_door'))+'</div>'+
     '<div class="form2">'+revStars('r-safety',mine&&mine.safety,t('er_safety'))+revStars('r-aware',mine&&mine.awareness,t('er_aware'))+'</div>'+
@@ -847,7 +847,7 @@ function evReviewsHTML(e){
   else form='<p class="sub">'+t(has(S.going,e.id)?'er_closed':'er_only_go')+'</p>';
   var items=c.list.filter(function(x){ return x.body; }).slice(0,20).map(function(x){ var p=x.profiles||{};
     return '<div class="review">'+starsHTML(x.stars)+(x.verified?'<span class="vtick">✓ '+t('er_was_there')+'</span>':'')+'<p>'+esc(x.body)+'</p><p class="addr">'+(p.handle?'<a class="link" href="#u-'+esc(p.handle)+'">'+esc(p.display_name)+'</a>'+(p.verified?VB:''):'')+' · '+esc(relTime(x.created_at))+'</p></div>'; }).join('');
-  return '<div class="sec" id="rate"><h2>'+t('er_t')+'</h2>'+sum+form+(items?'<div class="reviews">'+items+'</div>':'')+'<p class="sub" style="font-size:13px"><a class="link" href="legal/nutzungsbedingungen.html#bewertungen" target="_blank" rel="noopener">'+t('er_how')+'</a></p></div>';
+  return '<div class="sec" id="rate"><h2>'+t('er_t')+'</h2>'+sum+form+(items?'<div class="reviews">'+items+'</div>':'')+'<p class="sub" style="font-size:0.8125rem"><a class="link" href="legal/nutzungsbedingungen.html#bewertungen" target="_blank" rel="noopener">'+t('er_how')+'</a></p></div>';
 }
 function distM(a,b,c,d){ var R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2); return 2*R*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y)); }
 function jumpRate(){ if(!/^#event-\d+-rate$/.test(location.hash)) return; var el=document.getElementById('rate'); if(el&&el.scrollIntoView) setTimeout(function(){ el.scrollIntoView({block:'start'}); },50); }
@@ -871,7 +871,7 @@ function reviewsHTML(v){
     return '<div class="review">'+starsHTML(x.stars)+'<p>'+esc(x.body)+'</p><p class="addr">'+(p.handle?'<a class="link" href="#u-'+esc(p.handle)+'">'+esc(p.display_name)+'</a>'+(p.verified?VB:''):'')+' · '+esc(relTime(x.created_at))+'</p></div>'; }).join('');
   var form=!S.user?'<p class="sub"><a class="link" href="#login" data-act="loginhere">'+t('rev_login')+'</a></p>':
     '<details class="more"'+(mine?'':'')+'><summary>'+(mine?'✎ '+t('rev_edit'):'★ '+t('rev_write'))+'</summary><form class="form" data-form="review" data-v="'+v.id+'" data-rid="'+(mine?mine.id:'')+'" style="margin-top:8px" novalidate>'+
-    '<p class="sub" style="margin:0;font-size:13px">'+t('rev_rules')+'</p>'+
+    '<p class="sub" style="margin:0;font-size:0.8125rem">'+t('rev_rules')+'</p>'+
     revStars('r-stars',mine&&mine.stars,t('rev_overall'))+
     '<div class="form2">'+revStars('r-sound',mine&&mine.sound,t('rev_sound'))+revStars('r-crowd',mine&&mine.crowd,t('rev_crowd'))+'</div>'+
     '<div class="form2">'+revStars('r-door',mine&&mine.door,t('rev_door'))+revStars('r-safety',mine&&mine.safety,t('rev_safety'))+'</div>'+
@@ -886,7 +886,7 @@ function viewClub(id){
   var facts=RULE_KEYS.map(function(k){ var x=v.rules[k]; return '<div><dt>'+t(RULE_LABEL[k])+'</dt><dd'+(x?'':' style="color:var(--muted);font-weight:400"')+'>'+(x?esc(ruleVal(x)):t('not_set'))+'</dd></div>'; }).join('');
   var vf=has(S.vfollow,v.id);
   return '<a class="back" href="#map-'+v.id+'">← '+t('back')+'</a><h1>'+esc(v.name)+'</h1><p style="margin:10px 0 0">'+ratingLine(v.id)+'</p><p class="sub">'+esc(v.addr||v.city)+(v.approx?' · '+t('approx'):'')+'</p>'+(v.kind!=='club'?'<p class="sub"><span class="tag">'+t('kind_'+v.kind)+'</span> '+t('kind_note')+'</p>':'')+
-    '<div class="row" style="margin-top:16px"><button type="button" class="btn '+(vf?'on':'primary')+'" data-act="vfollow" data-id="'+v.id+'" aria-pressed="'+vf+'">'+(vf?'✓ '+t('followed_club'):'+ '+t('follow_club'))+'</button><a class="btn" href="#map-'+v.id+'">'+t('show_map')+'</a></div>'+(vf?'<p class="sub" style="font-size:13px">'+t('push_note')+'</p>':'')+
+    '<div class="row" style="margin-top:16px"><button type="button" class="btn '+(vf?'on':'primary')+'" data-act="vfollow" data-id="'+v.id+'" aria-pressed="'+vf+'">'+(vf?'✓ '+t('followed_club'):'+ '+t('follow_club'))+'</button><a class="btn" href="#map-'+v.id+'">'+t('show_map')+'</a></div>'+(vf?'<p class="sub" style="font-size:0.8125rem">'+t('push_note')+'</p>':'')+
     '<div class="sec"><h2>'+t('rev_t')+'</h2>'+reviewsHTML(v)+'</div>'+
     '<div class="sec"><h2>'+t('rules_t')+'</h2><dl class="facts" style="margin-top:0">'+facts+'</dl></div>'+
     '<div class="sec"><h2>'+t('aware_t')+'</h2>'+awareHTML(v)+'</div>'+
@@ -961,7 +961,7 @@ function viewArtist(name){
   return back+'<div class="hero">'+(p?av(p,84):av(a.name,84))+'<div><p class="kicker" style="margin:0">'+t('art_kicker')+'</p><h1>'+esc(p?p.display_name:a.name)+(p&&p.verified?VB:'')+'</h1>'+
     '<p class="sub" style="margin-top:6px">'+(p&&p.city?esc(p.city)+' · ':'')+(a.glist.length?esc(a.glist.slice(0,3).join(', ')):t('art_no_genre'))+'</p></div></div>'+
     (cc.length?'<p class="sub">'+t('art_plays_in')+': '+esc(cc.join(', '))+'</p>':'')+
-    (p?socialsHTML(p.socials):'<p class="sub" style="font-size:13px">'+t('art_unclaimed')+'</p>')+
+    (p?socialsHTML(p.socials):'<p class="sub" style="font-size:0.8125rem">'+t('art_unclaimed')+'</p>')+
     '<div class="row" style="margin-top:14px">'+btn+'</div>'+
     '<div class="sec"><h2>'+t('art_next')+'</h2>'+(up.length?'<div class="list" style="margin-top:0">'+up.map(eventCard).join('')+'</div>':emptyBox(t('art_none')))+'</div>'+
     '<div class="sec"><h2>'+t('past_t')+'</h2>'+past+'</div>';
@@ -1362,7 +1362,7 @@ function searchPeople(q,cb){
     .then(function(r){ PEOPLEQ[s]=r; cb(r); }).catch(function(err){ if(window.console) console.error(err); cb('error'); });
 }
 function peopleResHTML(list,mode){
-  if(list===null) return '<p class="sub" style="font-size:13px">'+t('rv_min')+'</p>';
+  if(list===null) return '<p class="sub" style="font-size:0.8125rem">'+t('rv_min')+'</p>';
   if(list==='error') return errBox();
   if(!list.length) return emptyBox(t('rv_none'));
   return '<div class="people">'+list.map(function(p){
@@ -1441,7 +1441,7 @@ function viewLogin(gate){
     '<form class="form wform" data-form="'+(login?'login':'signup')+'" novalidate>'+
     (login?'':wi('<label class="sr" for="a-name">'+t('display_name')+'</label><input id="a-name" name="name" type="text" maxlength="60" autocomplete="nickname" required placeholder="'+esc(t('display_name'))+'">'))+
     wi('<label class="sr" for="a-mail">'+t('email')+'</label><input id="a-mail" name="email" type="email" autocomplete="email" required placeholder="'+esc(t('email'))+'">')+
-    wi('<label class="sr" for="a-pw">'+t('password')+'</label><input id="a-pw" name="password" type="password" minlength="8" autocomplete="'+(login?'current-password':'new-password')+'" required placeholder="'+esc(t('password'))+'">'+(login?'':'<p class="sub" style="margin:6px 0 0;font-size:13px">'+t('pw_hint')+'</p>'))+
+    wi('<label class="sr" for="a-pw">'+t('password')+'</label><input id="a-pw" name="password" type="password" minlength="8" autocomplete="'+(login?'current-password':'new-password')+'" required placeholder="'+esc(t('password'))+'">'+(login?'':'<p class="sub" style="margin:6px 0 0;font-size:0.8125rem">'+t('pw_hint')+'</p>'))+
     (login?'':wi('<label class="row" style="gap:10px"><input type="checkbox" name="age" required style="width:20px;height:20px;accent-color:var(--accent)"> '+t('age_ok')+'</label>'))+
     '<div id="auth-err" class="sub" style="color:var(--accent);margin:0" role="alert">'+esc(S.authErr)+'</div>'+
     wi('<button class="btn primary wbig" type="submit">'+(login?t('login_btn'):t('signup_btn'))+'</button>')+
@@ -1476,7 +1476,7 @@ function viewMe(){
   var subs=cache.subs==='loading'?loadingBox():cache.subs==='error'?errBox():(cache.subs.length?'<div class="people">'+cache.subs.map(function(s){ var p=berlinParts(new Date(s.starts_at));
     return '<div class="person"><div class="grow"><strong>'+esc(s.title)+'</strong><p>'+esc(p.date)+'</p></div><span class="tag'+(s.status==='pending'?' hot':'')+'">'+(s.status==='pending'?t('pending'):esc(s.status))+'</span></div>'; }).join('')+'</div>':emptyBox(t('none_yet')));
   return '<div class="row" style="justify-content:space-between"><h1>'+t('me_title')+'</h1><div class="row"><a class="btn small" href="#settings">⚙ '+t('settings')+'</a></div></div>'+
-    '<div class="hero" style="margin-top:16px"><a href="#settings" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,72)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+'<div><h2 style="font-size:30px">'+esc(m.display_name)+(m.verified?VB:'')+'</h2><p class="sub" style="margin:2px 0 0"><a class="link" href="#u-'+esc(m.handle)+'">@'+esc(m.handle)+'</a>'+(m.city?' · '+esc(m.city):'')+'</p></div></div>'+
+    '<div class="hero" style="margin-top:16px"><a href="#settings" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,72)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+'<div><h2 style="font-size:1.875rem">'+esc(m.display_name)+(m.verified?VB:'')+'</h2><p class="sub" style="margin:2px 0 0"><a class="link" href="#u-'+esc(m.handle)+'">@'+esc(m.handle)+'</a>'+(m.city?' · '+esc(m.city):'')+'</p></div></div>'+
     fstatsHTML(m.id)+
     (m.role==='admin'?'<div class="row" style="margin-top:16px"><a class="btn primary" href="#admin">'+t('admin_open')+'</a></div>':'')+
     toRateHTML()+inviteHTML()+
@@ -1537,7 +1537,7 @@ function viewSettings(){
       '<form class="card form2" data-form="email"><div class="field"><label for="s-mail">'+t('set_email')+'</label><input id="s-mail" name="email" type="email" required autocomplete="email" value="'+esc(S.user.email||'')+'"></div><p class="sub" style="margin:0">'+t('set_email_hint')+'</p><div id="s-mail-msg" class="sub" role="status" style="margin:0"></div><div><button class="btn" type="submit">'+t('save')+'</button></div></form>'+
       '<div class="row" style="margin-top:12px"><a class="btn small" href="#newpw">'+t('change_pw')+'</a></div></div>'+
     '<div class="sec"><h2>'+t('inbox_t')+'</h2>'+swRow('notify_tickets')+swRow('notify_new')+swRow('notify_reminder')+'</div>'+
-    '<div class="sec"><h2>'+t('set_privacy')+'</h2>'+swRow('dm_open')+swRow('going_visible')+'<h3 style="margin:18px 0 6px;font-size:14px">'+t('set_blocked')+'</h3>'+bl+'</div>'+
+    '<div class="sec"><h2>'+t('set_privacy')+'</h2>'+swRow('dm_open')+swRow('going_visible')+'<h3 style="margin:18px 0 6px;font-size:0.875rem">'+t('set_blocked')+'</h3>'+bl+'</div>'+
     '<div class="sec"><h2>'+t('set_session')+'</h2><div class="row"><button type="button" class="btn" data-act="logout">'+t('logout')+'</button></div></div>'+
     '<div class="sec danger"><h2>'+t('del_t')+'</h2><p class="sub">'+t('del_sub')+'</p><button type="button" class="btn small" data-act="delacct">'+t('del_btn')+'</button></div>';
 }
@@ -1581,7 +1581,7 @@ function viewNew(){
     '<div class="field"><label for="n-title">'+t('f_title')+'</label><input id="n-title" name="title" type="text" maxlength="140"></div>'+
     '<div class="field vpick"><label for="n-venue-q">'+t('f_venue')+'</label><input id="n-venue-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="n-venue-list" aria-describedby="n-venue-hint" autocomplete="off" placeholder="'+esc(t('f_venue_search'))+'">'+
       '<input type="hidden" id="n-venue" name="venue"><ul id="n-venue-list" class="vlist" role="listbox" aria-label="'+esc(t('f_venue'))+'" hidden></ul><span id="n-venue-st" class="sr" role="status" aria-live="polite"></span>'+
-      '<p id="n-venue-hint" class="sub" style="margin:4px 0 0;font-size:13px">'+t('f_venue_missing')+'</p></div>'+
+      '<p id="n-venue-hint" class="sub" style="margin:4px 0 0;font-size:0.8125rem">'+t('f_venue_missing')+'</p></div>'+
     '<div class="form2"><div class="field"><label for="n-date">'+t('f_date')+'</label><input id="n-date" name="date" type="date" min="'+TODAY+'"></div>'+
     '<div class="field"><label for="n-time">'+t('f_time')+'</label><input id="n-time" name="time" type="time" value="23:00"></div></div>'+
     '<div class="field"><label for="n-end">'+t('f_end')+'</label><input id="n-end" name="end" type="date" min="'+TODAY+'"></div>'+
@@ -1593,7 +1593,7 @@ function viewNew(){
     '<div class="field"><label for="n-ts">'+t('f_tstatus')+'</label><select id="n-ts" name="tstatus"><option value="">'+t('tix_unknown')+'</option><option value="available">'+t('tix_available')+'</option><option value="few">'+t('tix_few')+'</option><option value="sold_out">'+t('tix_sold_out')+'</option></select></div></div>'+
     '<label class="row" style="gap:10px"><input type="checkbox" name="nophone" style="width:20px;height:20px;accent-color:#e4262e"> '+t('f_nophone')+'</label>'+
     '<div id="form-err" class="sub" style="color:var(--accent);margin:0" role="alert"></div>'+
-    (S.tier.tier==='admin'||S.tier.trusted?'':'<p class="sub" id="n-review" style="margin:0;font-size:13px">'+t('f_review_hint')+'</p>')+
+    (S.tier.tier==='admin'||S.tier.trusted?'':'<p class="sub" id="n-review" style="margin:0;font-size:0.8125rem">'+t('f_review_hint')+'</p>')+
     '<div><button class="btn primary" type="submit"'+(S.tier.tier==='admin'||S.tier.trusted?'':' aria-describedby="n-review"')+'>'+t('f_submit')+'</button></div></form>';
 }
 /* Club-Suche im Event-Formular (Combobox nach WAI-ARIA): tippen filtert VENUES nach Name/Stadt,
@@ -1733,7 +1733,7 @@ function sheetHTML(){
     '<p class="kicker" style="margin:0 0 6px">'+esc(v.city)+(v.kind!=='club'?' · '+esc(t('kind_'+v.kind)):'')+'</p>'+
     '<h2><a href="#club-'+v.id+'">'+esc(v.name)+'</a></h2>'+ratingLine(v.id)+
     '<p class="addr">'+esc(v.addr||v.city)+(v.approx?' · '+t('approx'):'')+'</p>'+
-    (rows?'<div class="sheet-evs">'+rows+'</div>'+(more>0?'<p class="addr">+ '+evCountLabel(more)+'</p>':''):'<p class="sub" style="font-size:14px">'+t('no_ev_here')+'</p>')+
+    (rows?'<div class="sheet-evs">'+rows+'</div>'+(more>0?'<p class="addr">+ '+evCountLabel(more)+'</p>':''):'<p class="sub" style="font-size:0.875rem">'+t('no_ev_here')+'</p>')+
     '<div class="row" style="margin-top:12px"><a class="btn small primary" href="#club-'+v.id+'">'+t('open_club')+' →</a>'+
     '<a class="btn small" href="'+esc(routeUrl(v))+'" target="_blank" rel="noopener">'+t('route')+' ↗</a>'+
     '<button type="button" class="btn small'+(vf?' on':'')+'" data-act="vfollow" data-id="'+v.id+'" aria-pressed="'+vf+'">'+(vf?'✓ '+t('following'):'+ '+t('follow'))+'</button></div>';
