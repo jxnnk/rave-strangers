@@ -1,5 +1,6 @@
 // Community building blocks: crew finder, rides, 1:1 chat. Same tables and rules as the web app.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -561,6 +562,39 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
+  /// Sticker-Fach (wie im Web): Antippen schickt den Sticker sofort.
+  void _stickers() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: C.surface,
+      shape: const RoundedRectangleBorder(),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(t('stk_t').toUpperCase(), style: display(18)),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 4,
+              runSpacing: 4,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final k in stickerKeys)
+                  InkWell(
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      _send('[[sticker:$k]]');
+                    },
+                    child: Padding(padding: const EdgeInsets.all(4), child: StickerChip(k, size: 17)),
+                  ),
+              ],
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
   Future<void> _send([String? text]) async {
     final b = (text ?? _ctrl.text).trim();
     if (b.isEmpty || _sending) return;
@@ -804,8 +838,8 @@ class _ChatScreenState extends State<ChatScreen> {
           opacity: m['tmp'] == true ? 0.6 : 1,
           child: Container(
             constraints: BoxConstraints(maxWidth: w * 0.72),
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-            color: me ? C.accent : C.surface2,
+            padding: msgIsBare(m['body'] as String? ?? '') ? const EdgeInsets.symmetric(vertical: 2) : const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+            color: msgIsBare(m['body'] as String? ?? '') ? null : (me ? C.accent : C.surface2),
             child: _MsgBody(m['body'] as String? ?? '', me: me, onEvent: _openEvent),
           ),
         ),
@@ -920,6 +954,20 @@ class _ChatScreenState extends State<ChatScreen> {
             margin: const EdgeInsets.fromLTRB(12, 6, 12, 10),
             decoration: BoxDecoration(color: C.surface, border: Border.all(color: C.line2)),
             child: Row(children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 5),
+                child: Material(
+                  color: C.accent,
+                  child: InkWell(
+                    onTap: _sending ? null : _stickers,
+                    child: SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: Tooltip(message: t('stk_t'), child: const Icon(Icons.sticky_note_2_outlined, color: C.ink, size: 22)),
+                    ),
+                  ),
+                ),
+              ),
               Expanded(
                 child: TextField(
                   controller: _ctrl,
@@ -958,6 +1006,96 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 }
 
+/// Sticker und GIFs stehen als Kürzel im Text (wie im Web): [[sticker:<key>]], [[gif:<GIPHY-ID>]].
+const stickerKeys = ['bin_da', 'wo', 'bar', 'floor', 'after', 'wasser', 'akku', 'raus', 'garderobe', 'bahn', 'home', 'bass'];
+final _stkRe = RegExp(r'^\[\[sticker:([a-z_]+)\]\]$');
+final _gifRe = RegExp(r'^\[\[gif:([A-Za-z0-9]{4,40})\]\]$');
+final _emoRe = RegExp(r'^(\p{Extended_Pictographic}|\p{Emoji_Modifier}|\u200d|\ufe0f|\s)+$', unicode: true);
+bool _emojiOnly(String s) => s.isNotEmpty && s.length <= 16 && _emoRe.hasMatch(s) && !RegExp(r'^[0-9#*\s]+$').hasMatch(s);
+
+/// Ohne Blase anzeigen: Sticker, GIF, nur Emojis.
+bool msgIsBare(String text) {
+  final s = text.trim();
+  final sk = _stkRe.firstMatch(s);
+  return (sk != null && stickerKeys.contains(sk.group(1))) || _gifRe.hasMatch(s) || _emojiOnly(s);
+}
+
+/// Vorschau in der Chatliste.
+String msgPreview(String text) {
+  final s = text.trim();
+  if (s.startsWith('[[event:')) return t('event_msg');
+  if (_gifRe.hasMatch(s)) return t('gif_prev');
+  final sk = _stkRe.firstMatch(s);
+  if (sk != null && stickerKeys.contains(sk.group(1))) return t('stk_${sk.group(1)}');
+  return text;
+}
+
+class StickerChip extends StatelessWidget {
+  final String k;
+  final double size;
+  const StickerChip(this.k, {super.key, this.size = 26});
+  @override
+  Widget build(BuildContext context) {
+    final i = math.max(0, stickerKeys.indexOf(k));
+    final v = i % 4;
+    const bgs = [C.accent, C.text, C.bg, C.surface2];
+    const fgs = [C.ink, C.bg, C.text, C.accent];
+    final border = v == 2 ? Border.all(color: C.accent, width: 2) : (v == 3 ? Border.all(color: C.text, width: 2) : null);
+    return Transform.rotate(
+      angle: ((i % 3) - 1) * 3 * math.pi / 180,
+      child: Container(
+        margin: const EdgeInsets.all(6),
+        padding: EdgeInsets.fromLTRB(size * 0.55, size * 0.38, size * 0.55, size * 0.3),
+        decoration: BoxDecoration(
+          color: bgs[v],
+          border: border,
+          boxShadow: const [BoxShadow(color: Color(0x73000000), offset: Offset(4, 4))],
+        ),
+        child: Text(t('stk_$k').toUpperCase(), style: display(size, color: fgs[v])),
+      ),
+    );
+  }
+}
+
+/// GIF lädt erst nach Antippen (geht an GIPHY, USA). Gilt danach für die ganze Sitzung.
+bool gifConsent = false;
+
+class _GifMsg extends StatefulWidget {
+  final String id;
+  const _GifMsg(this.id);
+  @override
+  State<_GifMsg> createState() => _GifMsgState();
+}
+
+class _GifMsgState extends State<_GifMsg> {
+  @override
+  Widget build(BuildContext context) {
+    final w = math.min(240.0, MediaQuery.of(context).size.width * 0.6);
+    if (!gifConsent) {
+      return InkWell(
+        onTap: () => setState(() => gifConsent = true),
+        child: Container(
+          width: w,
+          height: 120,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: C.surface, border: Border.all(color: C.line2)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text('GIF', style: display(28, color: C.accent)),
+            Text(t('gif_tap'), style: body(14, weight: FontWeight.w600)),
+            Text(t('gif_tap_sub'), style: body(12, color: C.muted)),
+          ]),
+        ),
+      );
+    }
+    return Image.network(
+      'https://i.giphy.com/media/${widget.id}/200w.webp',
+      width: w,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => SizedBox(width: w, height: 80, child: Center(child: Text('GIF', style: body(13, color: C.muted)))),
+    );
+  }
+}
+
 /// Message text; "[[event:123]]" becomes an event card with a ticket button.
 class _MsgBody extends StatelessWidget {
   final String text;
@@ -967,7 +1105,13 @@ class _MsgBody extends StatelessWidget {
   static final _re = RegExp(r'^\[\[event:(\d+)\]\]$');
   @override
   Widget build(BuildContext context) {
-    final m = _re.firstMatch(text.trim());
+    final s = text.trim();
+    final sk = _stkRe.firstMatch(s);
+    if (sk != null && stickerKeys.contains(sk.group(1))) return StickerChip(sk.group(1)!);
+    final g = _gifRe.firstMatch(s);
+    if (g != null) return _GifMsg(g.group(1)!);
+    if (_emojiOnly(s)) return Text(s, style: const TextStyle(fontSize: 44, height: 1.1));
+    final m = _re.firstMatch(s);
     final e = m == null ? null : store.events.where((x) => x.id == int.parse(m.group(1)!)).firstOrNull;
     if (e == null) {
       return Text(m != null ? t('event_gone') : text, style: body(15.5, color: me ? C.ink : C.text));

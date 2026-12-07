@@ -136,7 +136,7 @@ class _ChatTile extends StatelessWidget {
                           ? t('unread_n', {'n': unread})
                           : last == null
                               ? (group ? t('members_n', {'n': c['members'] ?? 1}) : t('chat_start'))
-                              : '${mineLast ? '${t('you')}: ' : (group ? '${c['last_sender_name'] ?? ''}: ' : '')}${last.startsWith('[[event:') ? t('event_msg') : last}',
+                              : '${mineLast ? '${t('you')}: ' : (group ? '${c['last_sender_name'] ?? ''}: ' : '')}${msgPreview(last)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: body(14, color: unread > 0 ? C.text : C.muted, weight: unread > 0 ? FontWeight.w600 : FontWeight.w400)),
