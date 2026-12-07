@@ -615,3 +615,56 @@ body.chatpage{padding-bottom:0}
 .sendwrap .sendbar{position:static;margin:0}
 .sendwrap .ice{margin:0 0 8px}
 @media (max-width:720px){body.chatpage nav.tabs{display:none}.chathead{top:58px}}
+
+/* Chat 2: Insta-Aufbau im Rave-Strngrs-Look. Kopf und Eingabe schweben als Glas-Overlay über dem Verlauf,
+   Sticker/GIFs/große Emojis ohne Blase, Sticker-/GIF-Fach über der Eingabe. Kanten bleiben eckig (DESIGN.md). */
+.chathead{background:rgba(17,17,19,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.06);padding:8px 2px}
+.chathead .cback,.chmenu>summary{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line-2);background:rgba(25,25,28,.7);font-size:1.125rem}
+.chathead .chwho{padding:4px 12px 4px 4px;border:1px solid var(--line-2);background:rgba(25,25,28,.7);flex:0 1 auto;margin-right:auto}
+.chathead .chwho[href]::after{content:"›";color:var(--muted);font-size:1.25rem;line-height:1;margin-left:2px}
+.sendwrap{background:linear-gradient(to top,rgba(17,17,19,.96) 55%,rgba(17,17,19,0));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:14px}
+.sendbar{padding:5px 4px 5px 5px;background:rgba(25,25,28,.88)}
+.stkbtn{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.stkbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.stkbtn[aria-expanded=true]{background:var(--text)}
+.gifbtn{flex:none;border:1.5px solid var(--text);background:none;color:var(--text);font:700 0.6875rem/1 var(--mono);padding:5px 6px;margin:0 6px;cursor:pointer;letter-spacing:.04em}
+.sendbar input:not(:placeholder-shown)~.gifbtn{display:none}
+/* ohne Blase: Sticker, GIF, nur Emojis */
+.msg.bare,.msg.me.bare{background:none;padding:2px 0}
+.bigemo{font-size:2.75rem!important;line-height:1.1!important;margin:0}
+.stk{display:inline-block;font-family:var(--display);text-transform:uppercase;font-size:1.625rem;line-height:1;padding:10px 14px 8px;transform:rotate(var(--r,0deg));letter-spacing:.01em;box-shadow:4px 4px 0 rgba(0,0,0,.45);white-space:nowrap}
+.stk-0{background:var(--accent);color:var(--accent-ink)}
+.stk-1{background:var(--text);color:var(--bg)}
+.stk-2{background:var(--bg);color:var(--text);border:2px solid var(--accent)}
+.stk-3{background:var(--surface-2);color:var(--accent);border:2px solid var(--text)}
+.msg.bare .stk{margin:6px 4px}
+.gifmsg{display:block;width:min(240px,60vw);height:auto;background:var(--surface-2);min-height:120px}
+.gifph{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:min(240px,60vw);min-height:120px;justify-content:center;padding:14px;border:1px dashed var(--line-2);background:var(--surface);color:var(--text);cursor:pointer;text-align:left}
+.gifph strong{font-family:var(--display);font-weight:400;font-size:1.75rem;color:var(--accent);line-height:1}
+.gifph span{font-weight:600}
+.gifph small{color:var(--muted);font-size:0.75rem}
+/* geteiltes Event wie ein geteilter Beitrag */
+.msg .evmsg{border-left:3px solid currentColor;padding:2px 0 2px 10px}
+/* Sticker-/GIF-Fach */
+.tray{border:1px solid var(--line-2);border-top:2px solid var(--accent);background:rgba(25,25,28,.97);margin:0 0 8px;padding:8px 10px 10px;animation:trayup .16s ease-out}
+@keyframes trayup{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.tray{animation:none}}
+.traytabs{display:flex;gap:4px;align-items:center;margin-bottom:8px}
+.traytabs button{border:0;background:none;color:var(--muted);font-family:var(--display);text-transform:uppercase;font-size:1rem;padding:6px 10px;cursor:pointer;letter-spacing:.03em}
+.traytabs button[aria-selected=true]{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.traytabs .trayx{margin-left:auto;font-family:var(--body);font-size:1rem}
+.trayscroll{max-height:min(42vh,320px);overflow-y:auto;overscroll-behavior:contain}
+.stkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.stkgrid button{border:0;background:none;padding:12px 4px;cursor:pointer;display:grid;place-items:center}
+.stkgrid button:hover,.stkgrid button:focus-visible{background:var(--surface-2)}
+.stkgrid .stk{font-size:1.125rem;padding:8px 10px 6px;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+#gif-q{width:100%;box-sizing:border-box;margin-bottom:8px}
+.gifgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gifgrid button{border:0;padding:0;background:var(--surface-2);cursor:pointer;aspect-ratio:1;overflow:hidden}
+.gifgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.gifgrid button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.traynote{font-size:0.71875rem;color:var(--muted);margin:8px 0 0}
+.msg span.stk{display:inline-block;margin:6px 4px;font-family:var(--display);font-size:1.625rem;color:inherit}
+.msg span.stk.stk-0{color:var(--accent-ink)}.msg span.stk.stk-1{color:var(--bg)}.msg span.stk.stk-2{color:var(--text)}.msg span.stk.stk-3{color:var(--accent)}
+.gifph span,.gifph small{margin:0;font-family:var(--body)}
+.msg .gifph span{color:var(--text);font-size:0.875rem}.msg .gifph small{color:var(--muted);font-size:0.75rem}
