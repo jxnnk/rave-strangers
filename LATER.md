@@ -85,3 +85,16 @@ Stand 26.11.: Raver (kostenlos) und Promoter (Abo) sind gebaut (Web + Flutter). 
 - **Offen:** Sprachnachrichten in der App nur abspielen (öffnet den Player). Aufnehmen bräuchte Mikrofon-Rechte in `prepare_ios.sh`/`prepare_android.sh` und ein Audio-Paket.
 - **Offen:** Datenschutzerklärung ergänzen: Fotos/Sprachnachrichten im Chat (Speicherort Supabase, Löschen beim Zurückziehen), Aktivitätsstatus, Lesebestätigungen.
 - Gruppe erstellen/umbenennen/Leute hinzufügen gibt es weiter nur im Web.
+
+## Sicherheits-Check (Stand 08.12.2026)
+Geprüft: alle RLS-Policies, Rechte pro Spalte, SECURITY-DEFINER-Funktionen, Storage, Web (XSS, Links, CSP), App (Links).
+Behoben: DB 037 (Profil-Längen, Wiederverkaufs-Link braucht neue Prüfung, Bewertung nicht verschiebbar, Ref-Zähler-Deckel),
+036 (Online-Status nicht über offene Event-Chats), Web (Club-Name im Ticket-Tausch-Knopf escaped, CSP ohne `'unsafe-inline'`
+für Skripte, Deep-Links beim Kaltstart), App (nur http/https-Links öffnen).
+Offen:
+- **Jannik:** im Supabase-Dashboard „Leaked password protection“ einschalten (Authentication → Passwords). Nur ein Haken.
+- `conversation_members`: Mitglieder eines Chats können die Zeilen der anderen lesen (last_read_at, muted_until, archived_at,
+  pinned_at). Damit lässt sich „Gesehen aus“ umgehen und man sieht, ob jemand den Chat stumm/archiviert hat. Fix braucht
+  Rechte pro Spalte + Umbau der Abfragen in Web und App (eigene Werte über my_inbox); alte App-Versionen fragen last_read_at
+  direkt ab und würden sonst brechen. Erst machen, wenn alle auf der 036-App sind.
+- Fehlermeldungen in der App (debugPrint) landen auch im Release-Log; später durch eine stille Log-Funktion ersetzen.

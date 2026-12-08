@@ -11,9 +11,13 @@ import 'theme.dart';
 /// Global tab index of the bottom navigation (0 Home, 1 Events, 2 Karte, 3 Profil).
 final tabIndex = ValueNotifier<int>(0);
 
+/// Opens only http(s) links. Links from chats, profiles or events can come from other users:
+/// other schemes (intent:, file:, tel: ...) are ignored.
 Future<void> openUrl(String url) async {
   try {
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    final u = Uri.parse(url.trim());
+    if (u.scheme != 'https' && u.scheme != 'http') return;
+    await launchUrl(u, mode: LaunchMode.externalApplication);
   } catch (_) {}
 }
 

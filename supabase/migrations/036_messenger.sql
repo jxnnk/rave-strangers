@@ -102,7 +102,7 @@ begin
 end $$;
 
 -- Wer darf meinen Status sehen? Beide haben den Schalter an, keine Blockierung,
--- und man hat einen gemeinsamen Chat oder folgt sich gegenseitig. Wer den Schalter ausmacht, sieht auch andere nicht.
+-- und man hat einen gemeinsamen Chat (1:1 oder Gruppe, nicht Event-Chat) oder folgt sich gegenseitig. Wer den Schalter ausmacht, sieht auch andere nicht.
 create or replace function public.activity_of(p_ids uuid[]) returns table(profile_id uuid, last_active_at timestamptz)
 language sql stable security definer set search_path = public, private as $$
   select a.profile_id, a.last_active_at from user_activity a
@@ -112,6 +112,7 @@ language sql stable security definer set search_path = public, private as $$
     and coalesce((select s.show_activity from user_settings s where s.profile_id = a.profile_id), true)
     and not private.is_blocked_between(auth.uid(), a.profile_id)
     and (exists (select 1 from conversation_members x join conversation_members y on y.conversation_id = x.conversation_id
+                 join conversations cx on cx.id = x.conversation_id and cx.event_id is null  -- Event-Chats sind offen: kein Status an Fremde
                  where x.profile_id = auth.uid() and y.profile_id = a.profile_id)
          or (exists (select 1 from follows f where f.follower = auth.uid() and f.artist = a.profile_id)
              and exists (select 1 from follows f where f.follower = a.profile_id and f.artist = auth.uid())));
