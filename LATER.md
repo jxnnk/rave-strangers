@@ -75,4 +75,13 @@ Stand 26.11.: Raver (kostenlos) und Promoter (Abo) sind gebaut (Web + Flutter). 
 - Web-Chat hat jetzt Glas-Overlay (Kopf + Eingabe), 12 eigene Rave-Sticker (DE/EN), große Emojis ohne Blase, Sticker-/GIF-Fach über der Eingabe. Gespeichert wird nur ein Kürzel im Text: `[[sticker:<key>]]`, `[[gif:<GIPHY-ID>]]` – keine DB-Änderung nötig.
 - **GIFs sind aus, bis Jannik einen GIPHY-API-Key einträgt:** `GIPHY_KEY` oben im Chat-Teil von `app/app.js` (Key von developers.giphy.com, öffentlicher Client-Key). CSP erlaubt `api.giphy.com` schon.
 - Datenschutz: GIFs laden erst nach Antippen bzw. nach dem ersten Öffnen des GIF-Fachs (Merker `rs-gif-ok` im Browser). Vor dem Einschalten Abschnitt „GIPHY (USA)“ in die Datenschutzerklärung.
-- **Flutter offen:** Die App zeigt Sticker/GIFs noch als Kürzel-Text. `_MsgBody` in `social.dart` + Vorschau in `community.dart` brauchen dieselben Fälle (Sticker-Texte wie im Web, Keys `stk_*`).
+- Flutter zeigt Sticker/GIFs inzwischen auch (Commit 1667418).
+
+## Messenger wie Instagram-DMs (Stand 08.12.2026, Web + App, DB 036)
+- **Migration `036_messenger.sql` einspielen** (braucht 033 + 034). Ohne 036 läuft alles im alten Modus weiter (nur Text, Sticker, Events, Reaktionen).
+- Neu: Postfach mit Suche (Chats, Leute, Nachrichten), Crew-Reihe, Filter, Anfragen-Ordner (Leute, denen du nicht folgst), Archiv, Anpinnen, Stumm, Chat löschen (nur für dich), Antworten mit Zitat (Wischen), Bearbeiten (15 Min.), Zurückziehen, Weiterleiten, Kopieren, Fotos (privater Bucket `chat-media`, Links 1 h gültig), Sprachnachrichten (Aufnahme nur Web, max. 2 Min.), Tippt-gerade, Online/zuletzt aktiv (abschaltbar), Lesebestätigungen (abschaltbar), Links klickbar, Datums-Trenner, Event als Karte teilen.
+- Fotos werden vor dem Hochladen ohne Standort-/Kameradaten gespeichert (Web: neu als JPEG gezeichnet, App: EXIF entfernt bzw. neu gezeichnet).
+- **Offen:** Push aufs Handy braucht Firebase (FCM) + APNs. Bis dahin: Browser-Benachrichtigung im Web (nur solange ein Tab offen ist) und Zähler/Realtime in der App.
+- **Offen:** Sprachnachrichten in der App nur abspielen (öffnet den Player). Aufnehmen bräuchte Mikrofon-Rechte in `prepare_ios.sh`/`prepare_android.sh` und ein Audio-Paket.
+- **Offen:** Datenschutzerklärung ergänzen: Fotos/Sprachnachrichten im Chat (Speicherort Supabase, Löschen beim Zurückziehen), Aktivitätsstatus, Lesebestätigungen.
+- Gruppe erstellen/umbenennen/Leute hinzufügen gibt es weiter nur im Web.

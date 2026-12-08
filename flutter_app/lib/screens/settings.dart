@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../avatar_upload.dart';
 import '../data.dart';
+import '../messenger.dart' show v36, mt;
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -48,6 +49,10 @@ class SettingsScreen extends StatelessWidget {
               _Head(t('set_privacy')),
               _Switch(t('set_dm'), t('set_dm_sub'), 'dm_open'),
               _Switch(t('set_going'), t('set_going_sub'), 'going_visible'),
+              if (v36 == true) ...[
+                _Switch(mt('set_activity'), mt('set_activity_sub'), 'show_activity'),
+                _Switch(mt('set_receipts'), mt('set_receipts_sub'), 'read_receipts'),
+              ],
               _Row(
                 icon: Icons.block,
                 title: t('set_blocked'),
