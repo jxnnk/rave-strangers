@@ -216,12 +216,13 @@ function fmtShort(d){ return d.toLocaleDateString(locale(),{weekday:'short',day:
 function hue(n){ var h=0; for(var i=0;i<n.length;i++){ h=(h*31+n.charCodeAt(i))%360; } return h; }
 function initials(n){ var p=String(n||'?').trim().split(/\s+/); return (p[0][0]+(p[1]?p[1][0]:'')).toUpperCase(); }
 function av(p,size){ var name=p&&typeof p==='object'?p.display_name:p, url=p&&typeof p==='object'?p.avatar_url:null;
-  return '<span class="av" style="--h:'+hue(name||'?')+';--s:'+(size||40)+'px" aria-hidden="true">'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy" onerror="this.remove()">':'')+esc(initials(name))+'</span>'; }
+  return '<span class="av" style="--h:'+hue(name||'?')+';--s:'+(size||40)+'px" aria-hidden="true">'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy">':'')+esc(initials(name))+'</span>'; }
 var VB='<svg class="vb" viewBox="0 0 24 24" role="img" aria-label="verified"><circle cx="12" cy="12" r="11" fill="#e4262e"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function host(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
 function safeUrl(u){ return /^https?:\/\//i.test(u||'')?u:null; }
-function venue(id){ for(var i=0;i<VENUES.length;i++){ if(VENUES[i].id===id) return VENUES[i]; } return null; }
-function evt(id){ for(var i=0;i<EVENTS.length;i++){ if(EVENTS[i].id===id) return EVENTS[i]; } for(var j=0;j<PAST.length;j++){ if(PAST[j].id===id) return PAST[j]; } return null; }
+var VIDX={}, EIDX={}; /* id -> venue / event, built in loadBase */
+function venue(id){ return VIDX[id]||null; }
+function evt(id){ return EIDX[id]||null; }
 function genreTags(g){ return g.map(function(x){ return '<span class="tag">'+esc(x)+'</span>'; }).join(' '); }
 function isTemporary(e){ var v=venue(e.v); return e.type==='festival'||(v&&v.kind!=='club'); }
 function upcoming(e){ if(e.endOff<0) return false; if(isTemporary(e)&&e.off>LEAD_DAYS) return false; return true; }
@@ -279,8 +280,10 @@ function loadBase(){
     data(sb.from('events').select('id,venue_id,title,starts_at,ends_at,created_at,time_known,kind,genres,no_phone,ticket_url,source_url,lineup_more,status,created_by,price_text,ticket_status,resale_url,image_url,image_credit,event_lineup(position,name,artist_id)').eq('status','published').gte('starts_at',since).order('starts_at',{ascending:true}))
   ]).then(function(res){
     VENUES=res[0].map(mapVenue).filter(function(v){ return !(v.rules&&v.rules.hidden); }); /* hidden = checked: not a club */
+    VIDX={}; VENUES.forEach(function(v){ VIDX[v.id]=v; });
     var allEv=res[1].map(mapEvent).filter(function(e){ return venue(e.v); });
     EVENTS=allEv.filter(function(e){ return e.endOff>=0; }); PAST=allEv.filter(function(e){ return e.endOff<0; });
+    EIDX={}; allEv.forEach(function(e){ EIDX[e.id]=e; });
     S.ready=true; S.loadErr=false;
     loadRatings().then(function(){ if(S.ready) render(false); });
     loadCrewCounts(); loadOrgs(); loadFeaturedVenues(); autoLocate();
@@ -643,7 +646,7 @@ function ticketsHTML(e){
   var head='<div class="tix tix-'+st+'"><span class="tix-dot" aria-hidden="true"></span><strong>'+t('tix_'+st)+'</strong>'+(e.price?'<span class="tix-price">'+t('tix_price')+': '+esc(priceTxt(e.price))+'</span>':'')+'</div>';
   var links='<div class="row" style="margin-top:12px">'+(off?'<a class="btn'+(st!=='sold_out'?' primary':'')+'" href="'+esc(off)+'" target="_blank" rel="noopener">'+t('tix_official')+' ↗</a>':'')+
     (e.resale?'<a class="btn" href="'+esc(e.resale)+'" target="_blank" rel="noopener">'+t('tix_resale_off')+' ↗</a>':'')+
-    '<a class="btn" href="'+esc(swapUrl(e))+'" target="_blank" rel="noopener nofollow">'+t('tix_swap',{v:(venue(e.v)||{}).name||''})+' ↗</a></div><p class="sub" style="font-size:0.8125rem">'+t('tix_swap_note')+'</p>';
+    '<a class="btn" href="'+esc(swapUrl(e))+'" target="_blank" rel="noopener nofollow">'+esc(t('tix_swap',{v:(venue(e.v)||{}).name||''}))+' ↗</a></div><p class="sub" style="font-size:0.8125rem">'+t('tix_swap_note')+'</p>';
   return head+(needsAlarm(e)?'<p class="sub" style="margin-top:12px">'+t('alarm_note')+'</p><div class="row">'+alarmBtn(e,false)+'</div>':'')+links+scamHTML();
 }
 function awareHTML(v){ var a=v&&v.rules&&v.rules.aware; return '<div class="nophone" style="margin-top:0"><div>'+t('aware_d')+(a?'<br><b>'+esc(t('aware_team',{x:a}))+'</b>':'')+'</div></div>'; }
@@ -698,7 +701,7 @@ function viewEvent(id){
   else if(cache.att[e.id]===undefined){ who=loadingBox(); loadAttendees(e.id); }
   else who=cache.att[e.id].length?cache.att[e.id].map(function(p){ return personRow(p,'@'+esc(p.handle)+(p.city?' · '+esc(p.city):'')+(p.id!==S.user.id?' · '+t('conn_say'):''),true); }).join(''):emptyBox(t('nobody'));
   var fr=friendsAt(e.id), cdx=cdHTML(e);
-  var hero=e.img?'<figure class="evbanner"><img src="'+esc(e.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.evbanner\').remove()"><figcaption>'+t('banner_by')+': '+esc(e.imgCredit||host(e.src||e.img))+'</figcaption></figure>':'';
+  var hero=e.img?'<figure class="evbanner"><img src="'+esc(e.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption>'+t('banner_by')+': '+esc(e.imgCredit||host(e.src||e.img))+'</figcaption></figure>':'';
   return '<a class="back" href="#events">← '+t('back')+'</a>'+hero+(cdx?'<p class="kicker">'+cdx+'</p>':'')+'<h1>'+esc(e.title)+'</h1>'+
     '<div class="chips" style="margin-top:12px">'+genreTags(e.genres)+(e.type==='festival'?' <span class="tag hot">'+t('fest_tag')+'</span>':'')+'</div>'+orgChips(e)+
     '<dl class="facts"><div><dt>'+t('date')+'</dt><dd>'+esc(fmtLong(d))+(e.endDate&&e.endDate!==e.date?' – '+esc(fmtLong(dayOf(e.endOff))):'')+'</dd></div><div><dt>'+t('time')+'</dt><dd>'+(e.time?esc(e.time):t('tba'))+'</dd></div>'+
@@ -983,7 +986,7 @@ function viewProfile(handle){
       .catch(function(err){ cache.profile[key]='error'; if(location.hash.toLowerCase()==='#u-'+key) render(false); fail(err); });
   }
   var p=cache.profile[key];
-  var back='<a class="back" href="javascript:history.back()">← '+t('back')+'</a>';
+  var back='<a class="back" href="#" data-act="c-back">← '+t('back')+'</a>';
   if(p==='loading') return back+loadingBox();
   if(p==='error') return back+errBox();
   if(!p) return back+'<div class="empty">'+t('profile_nf')+'</div>';
@@ -1018,7 +1021,7 @@ function viewFollowList(id,followers){
     var q=followers?sb.from('follows').select('follower,profiles!follows_follower_fkey(id,handle,display_name,avatar_url,verified)').eq('artist',id):sb.from('follows').select('artist,profiles!follows_artist_fkey(id,handle,display_name,avatar_url,verified)').eq('follower',id);
     data(q.limit(500)).then(function(r){ FLIST[key]=r.map(function(x){ return x.profiles; }).filter(Boolean); render(false); }).catch(function(err){ FLIST[key]=[]; fail(err); }); rows='loading'; }
   var list=rows==='loading'?loadingBox():(rows.length?'<div class="people">'+rows.map(function(p){ return '<a class="person" href="#u-'+esc(p.handle)+'">'+av(p)+'<div class="grow"><strong>'+esc(p.display_name)+(p.verified?VB:'')+'</strong><p>@'+esc(p.handle)+'</p></div></a>'; }).join('')+'</div>':emptyBox(t('none_yet')));
-  return '<a class="back" href="javascript:history.back()">← '+t('back')+'</a><h1>'+(followers?t('followers_l'):t('following_l'))+'</h1><div class="sec">'+list+'</div>';
+  return '<a class="back" href="#" data-act="c-back">← '+t('back')+'</a><h1>'+(followers?t('followers_l'):t('following_l'))+'</h1><div class="sec">'+list+'</div>';
 }
 
 /* ---------- Views: Chats (Messenger wie die Instagram-DMs, DB 033 + 036) ----------
@@ -2800,6 +2803,7 @@ document.addEventListener('click',function(ev){
   if(act==='c-accept'){ setMine(+id,{accepted_at:new Date().toISOString()}).then(function(){ var cc=cache.chat[+id]; if(cc&&typeof cc==='object') markRead(+id,cc.msgs,cc.mine,chatRow(+id)); }); return; }
   if(act==='c-notif'||act==='c-notif2'){ lsSet('rs-notif-ask','1'); if('Notification' in window) Notification.requestPermission().then(function(p){ if(p==='granted') toast(t('m_notif_ok')); else if(p==='denied') toast(t('m_notif_denied')); render(false); }); return; }
   if(act==='c-notifx'){ lsSet('rs-notif-ask','1'); render(false); return; }
+  if(act==='c-back'){ ev.preventDefault(); if(history.length>1) history.back(); else location.hash='#home'; return; }
   if(act==='c-hintx'){ lsSet('rs-hint-chat','1'); render(false); return; }
   if(act==='c-jumpto'){ S.jump=+id; S.cq=''; setTimeout(function(){ jumpTo(+id); },400); return; } /* Link öffnet den Chat */
   if(act==='c-jump'){ jumpTo(+id); return; }
@@ -2995,6 +2999,8 @@ window.addEventListener('hashchange',function(ev){
   if(S.jump!=null&&/^chat-/.test(nh)) setTimeout(function(){ if(S.jump!=null) jumpTo(S.jump); },60);
   if(nh==='connect'&&/^(newgroup|newmsg|chat-|chats|u-|following-|followers-|requests|archive|inbox)/.test(oldH)&&CONNY) window.scrollTo(0,CONNY); });
 
+/* Bilder, die nicht laden (Avatar, Event-Banner), entfernen. Ohne onerror-Attribute, damit die CSP kein 'unsafe-inline' braucht */
+document.addEventListener('error',function(ev){ var el=ev.target; if(!el||el.tagName!=='IMG') return; var b=el.closest('.evbanner'); if(b) b.remove(); else if(el.closest('.av')) el.remove(); },true);
 render(false);
 var first=true;
 sb.auth.onAuthStateChange(function(evName,session){
