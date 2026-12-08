@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'messenger.dart' show fetchInbox, unreadOf, startMessenger;
 import 'strings.dart';
 
 const sbUrl = 'https://wnmxloykrnbrpvzxhnsb.supabase.co';
@@ -389,6 +390,7 @@ class Store extends ChangeNotifier {
       settings = {};
       notes = [];
       unreadChats = 0;
+      startMessenger(); // Realtime fürs Postfach beenden
       profile = null;
       tier = null;
       notifyListeners();
@@ -445,6 +447,7 @@ class Store extends ChangeNotifier {
 
   /// Notifications and unread chats (badge numbers).
   Future<void> loadInbox() async {
+    startMessenger(); // Realtime fürs Postfach (einmal je Konto)
     if (user == null) return;
     try {
       final r = await sb
@@ -458,8 +461,8 @@ class Store extends ChangeNotifier {
       debugPrint('notifications failed: $e');
     }
     try {
-      final c = await sb.rpc('my_chats2') as List;
-      unreadChats = c.fold<int>(0, (a, m) => a + ((m['unread'] as int?) ?? 0));
+      final c = await fetchInbox(); // DB 036: my_inbox, sonst my_chats2
+      unreadChats = unreadOf(c);
     } catch (_) {}
     notifyListeners();
   }

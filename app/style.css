@@ -257,6 +257,7 @@ details.more[open] summary{border-color:var(--accent);color:var(--accent)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 footer{color:var(--dim);font-family:var(--mono);font-size:0.75rem;letter-spacing:0;line-height:1.7;padding:26px 0 8px;border-top:1px solid var(--line);margin-top:48px}
 #view>*{animation:rise .35s var(--ease) both}
+#view.same>*{animation:none}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -427,6 +428,10 @@ nav.tabs a[aria-current="page"]{color:var(--accent)}
 .linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:0.875rem;padding:12px 0;cursor:pointer}
 .linkbtn.strong{color:var(--text);font-weight:700}
 .wlegal{font-size:0.71875rem;color:var(--muted);text-align:center;margin:6px 0 0}
+nav.legal{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}
+nav.legal a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+nav.legal a:hover{color:var(--text)}
+.welcome nav.legal{justify-content:center;font-size:0.75rem;margin:6px 0 0}
 .welcome.gate{min-height:calc(100vh - 140px);justify-content:center}
 .welcome.gate .wlogo{animation:wlogogate 1.6s cubic-bezier(.2,.8,.2,1) both}
 .welcome.gate .wtag{animation-delay:1s}
@@ -591,13 +596,13 @@ body.chatpage .banner,body.chatpage footer{display:none}
 .mcol .seen{font-style:normal;font-size:0.71875rem;color:var(--muted);margin-top:3px}
 .sendbar{align-items:center;gap:0;border:1px solid var(--line-2);background:var(--surface);padding:0 4px 0 0;margin:8px 0 10px}
 .sendbar input{border:0;background:transparent;padding:13px 14px;min-width:0}
-.sendbar input:focus{outline:0}
+.sendbar input:focus,.sendbar input:focus-visible{outline:0;box-shadow:none;border:0}
 .sendbar:focus-within{border-color:var(--text)}
 .sbtn,.hbtn{border:0;background:none;cursor:pointer;padding:8px 12px;font-weight:700;font-size:0.9375rem}
 .sbtn{color:var(--accent)}
 .hbtn{font-size:1.25rem}
-.sendbar input:placeholder-shown~.sbtn{display:none}
-.sendbar input:not(:placeholder-shown)~.hbtn{display:none}
+.sendbar #msg-b:placeholder-shown~.sbtn{display:none}
+.sendbar #msg-b:not(:placeholder-shown)~.hbtn{display:none}
 .chatsh{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .chatl{margin-top:8px}
 .crow{display:flex;align-items:center;gap:14px;padding:10px 4px}
@@ -628,7 +633,7 @@ body.chatpage{padding-bottom:0}
 .stkbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .stkbtn[aria-expanded=true]{background:var(--text)}
 .gifbtn{flex:none;border:1.5px solid var(--text);background:none;color:var(--text);font:700 0.6875rem/1 var(--mono);padding:5px 6px;margin:0 6px;cursor:pointer;letter-spacing:.04em}
-.sendbar input:not(:placeholder-shown)~.gifbtn{display:none}
+.sendbar #msg-b:not(:placeholder-shown)~.gifbtn{display:none}
 /* ohne Blase: Sticker, GIF, nur Emojis */
 .msg.bare,.msg.me.bare{background:none;padding:2px 0}
 .bigemo{font-size:2.75rem!important;line-height:1.1!important;margin:0}
@@ -668,3 +673,156 @@ body.chatpage{padding-bottom:0}
 .msg span.stk.stk-0{color:var(--accent-ink)}.msg span.stk.stk-1{color:var(--bg)}.msg span.stk.stk-2{color:var(--text)}.msg span.stk.stk-3{color:var(--accent)}
 .gifph span,.gifph small{margin:0;font-family:var(--body)}
 .msg .gifph span{color:var(--text);font-size:0.875rem}.msg .gifph small{color:var(--muted);font-size:0.75rem}
+
+/* ---------- Messenger (Chats wie Instagram-DMs, DB 036) ----------
+   Postfach mit Kopf, Suche, Crew-Reihe, Filtern; Chat mit Antworten, Fotos, Sprachnachrichten,
+   Menü-Sheet und Vollbild. Eckig wie überall (DESIGN.md), runde Formen nur für Bilder, Punkte und Badges. */
+.ibtn{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line-2);background:rgba(25,25,28,.7);color:var(--text);cursor:pointer;padding:0}
+.ibtn:hover{background:var(--surface-2)}
+.ibtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+.ibadge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:700 0.625rem/18px var(--body);text-align:center}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mhead-a{display:flex;gap:8px}
+.msearch{margin:16px 0 4px}
+.msearch input{width:100%;box-sizing:border-box;padding:12px 14px 12px 40px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8881' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 13px 50%/17px;border:1px solid var(--line-2)}
+.msearch input:focus{border-color:var(--text);outline:0}
+mark{background:none;color:var(--accent);font-weight:700}
+.nask{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 0;border-left:3px solid var(--accent)}
+/* Crew-Reihe */
+.crewrow{display:flex;gap:6px;overflow-x:auto;padding:16px 2px 12px;margin:0 -2px;scrollbar-width:none;overscroll-behavior-x:contain}
+.crewrow::-webkit-scrollbar{display:none}
+.crewrow>div{flex:none}
+.crew{display:flex;flex-direction:column;align-items:center;gap:6px;width:74px;padding:4px 2px;border:0;background:none;color:var(--text);cursor:pointer}
+.crew .cn{font-size:0.75rem;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crew:hover .cn{color:var(--accent)}
+.avw{position:relative;display:inline-block;flex:none;line-height:0}
+.odot{position:absolute;right:1px;bottom:1px;width:28%;height:28%;max-width:15px;max-height:15px;min-width:9px;min-height:9px;border-radius:50%;background:#3ddc84;border:2px solid var(--bg)}
+.ontxt{color:#3ddc84;font-weight:600}
+.evav{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:var(--s);height:var(--s);flex:none;background:var(--accent);color:var(--accent-ink);line-height:1}
+.evav b{font-family:var(--display);font-weight:400;font-size:calc(var(--s) * .42)}
+.evav small{font-size:calc(var(--s) * .2);font-weight:700;text-transform:uppercase;margin-top:1px}
+/* Filter + Anfragen */
+.mfilt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 2px;flex-wrap:wrap}
+.mfilt .chips{margin:0}
+.mreq{font-weight:700;font-size:0.875rem;color:var(--muted);padding:6px 2px}
+.mreq.on{color:var(--accent)}
+/* Chatliste */
+.crow{position:relative;padding:0;gap:0;-webkit-touch-callout:none}
+.crow .cmain{display:flex;align-items:center;gap:14px;flex:1;min-width:0;padding:10px 4px;color:inherit}
+.crow.msr{padding:10px 4px;gap:14px}
+.cmeta{display:flex;align-items:center;gap:6px;flex:none}
+.cico{display:inline-flex;color:var(--muted)}
+.cico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.cmore{flex:none;width:36px;height:40px;border:0;background:none;color:var(--muted);cursor:pointer;opacity:0;display:grid;place-items:center}
+.cmore svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round}
+.crow:hover .cmore,.cmore:focus-visible{opacity:1}
+@media (hover:none){.cmore{opacity:.7;width:30px}}
+.crow.typ .cl{color:var(--accent)}
+/* Sheet (Menü unten) */
+.msheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60}
+.msheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:85vh;overflow:auto;background:var(--surface);border-top:2px solid var(--accent);z-index:61;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));animation:trayup .16s ease-out}
+@media (prefers-reduced-motion:reduce){.msheet{animation:none}}
+.msheet-t{margin:4px 4px 8px;color:var(--muted);font-size:0.8125rem;text-align:center}
+.msheet-emo{display:flex;justify-content:space-around;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.msheet-emo button{border:0;background:none;font-size:1.75rem;padding:6px;cursor:pointer;line-height:1}
+.msheet-emo button:hover,.msheet-emo button:focus-visible{background:var(--surface-2)}
+.msheet-l{display:flex;flex-direction:column}
+.msheet-l button{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);padding:14px 6px;text-align:left;cursor:pointer;font-size:1rem}
+.msheet-l button:hover,.msheet-l button:focus-visible{background:var(--surface-2)}
+.msheet-l button.danger{color:var(--accent)}
+.msheet-l .mi{display:inline-grid;place-items:center;width:22px;font-size:1.0625rem}
+.msheet-l .mi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7}
+.msheet-x{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid var(--line-2);background:none;color:var(--text);font-weight:700;cursor:pointer}
+.msheet .form{margin-top:4px}
+/* Chatkopf */
+.chathead .chwho small{color:var(--muted)}
+.chathead .ibtn{margin-left:4px}
+/* Nachrichten */
+.tsep{display:flex;align-items:center;gap:10px;margin:20px 0 8px}
+.tsep::before,.tsep::after{content:"";flex:1;height:1px;background:var(--line)}
+.tsep span{font-size:0.75rem;font-weight:600;color:var(--muted)}
+.tsep.small::before,.tsep.small::after{background:none}
+.mrow{transition:transform .12s ease-out;-webkit-touch-callout:none}
+.mrow.swp .mcol::before{content:"↩";position:absolute;margin:8px 0 0 -30px;color:var(--accent);font-weight:700}
+.mrow.hl .msg{outline:2px solid var(--text);outline-offset:2px}
+.mcol{position:relative}
+.mline{display:flex;align-items:center;gap:4px;max-width:100%}
+.mrow.me .mline{flex-direction:row-reverse}
+.msg{-webkit-user-select:text;user-select:text;min-width:0}
+@media (hover:none){.msg{-webkit-user-select:none;user-select:none}}
+.mmore{flex:none;width:28px;height:28px;border:0;background:none;color:var(--muted);cursor:pointer;opacity:0;display:grid;place-items:center;padding:0}
+.mmore svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round}
+.mrow:hover .mmore,.mmore:focus-visible{opacity:1}
+@media (hover:none){.mmore{display:none}}
+.msg .mlink{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.msg.del{background:none!important;border:1px solid var(--line-2)!important}
+.mdel{font-style:italic;color:var(--muted)!important;font-size:0.875rem!important}
+.mfwd{font-size:0.71875rem;color:var(--muted);margin:0 2px 3px}
+.medit{font-style:normal;font-size:0.6875rem;color:var(--muted);margin-top:2px}
+.mquote{display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:100%;border:0;border-left:3px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--muted);padding:5px 10px;margin:0 0 3px;cursor:pointer;text-align:left;font-size:0.8125rem}
+.mrow.me .mquote{border-left:0;border-right:3px solid var(--accent);text-align:right;align-items:flex-end}
+.mquote b{color:var(--text);font-size:0.75rem}
+.mquote span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(60vw,360px)}
+.mquote.static{cursor:default;margin:12px 0 0}
+/* Fotos */
+.msg.bare .mimg{margin:0}
+.mimg{display:block;width:min(260px,62vw);max-height:360px;padding:0;border:1px solid var(--line);background:var(--surface-2);cursor:zoom-in;overflow:hidden}
+.mimg img{display:block;width:100%;height:100%;object-fit:cover}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.mgrid button{aspect-ratio:1;padding:0;border:0;background:var(--surface-2);cursor:zoom-in;overflow:hidden}
+.mgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.lbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:16px}
+.lbox img{max-width:100%;max-height:100%;object-fit:contain}
+.lbx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border:1px solid var(--line-2);background:rgba(25,25,28,.8);color:var(--text);font-size:1.125rem;cursor:pointer}
+/* Sprachnachricht */
+.mvoice{display:flex;align-items:center;gap:10px;min-width:min(220px,58vw)}
+.msg .mvoice span{display:flex;margin:0;color:inherit;font-size:0.75rem}
+.vplay{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:var(--text);color:var(--bg);cursor:pointer;padding:0}
+.msg.me .vplay{background:var(--accent-ink);color:var(--accent)}
+.vplay svg{width:14px;height:14px}
+.msg .mvoice .vbars{flex:1;align-items:center;gap:2px;height:26px;--p:0%;background:linear-gradient(90deg,currentColor var(--p),transparent var(--p));-webkit-background-clip:text}
+.vbars i{flex:1;min-width:2px;background:currentColor;opacity:.45}
+.msg .mvoice .vdur{font-variant-numeric:tabular-nums;font-weight:600}
+/* Tippt gerade */
+.typing[hidden]{display:none}
+.tdots{display:flex;gap:4px;padding:12px 14px;background:var(--surface-2)}
+.tdots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tdot 1.2s infinite ease-in-out}
+.tdots i:nth-child(2){animation-delay:.15s}.tdots i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tdots i{animation:none}}
+/* Eingabe */
+.sendbar .ibtn{width:38px;height:38px;border:0;background:none}
+.sendbar #msg-b:not(:placeholder-shown)~.eb{display:none}
+.ctxbar{display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-bottom:0;background:rgba(25,25,28,.95);padding:8px 8px 8px 12px;font-size:0.8125rem}
+.ctxbar .ctxi svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:1.8}
+.ctxbar .grow{display:flex;flex-direction:column;min-width:0}
+.ctxbar small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctxbar button{border:0;background:none;color:var(--text);font-size:1rem;width:36px;height:36px;cursor:pointer}
+.recbar{display:flex;align-items:center;gap:10px;border:1px solid var(--accent);background:rgba(25,25,28,.95);padding:8px 10px}
+.recdot{width:12px;height:12px;border-radius:50%;background:var(--accent);animation:blink 1s steps(1) infinite}
+.rect{font-variant-numeric:tabular-nums;font-weight:700}
+.reqbar{border:1px solid var(--line-2);border-top:2px solid var(--accent);background:rgba(25,25,28,.97);padding:12px}
+.reqbar p{margin:0 0 10px;font-size:0.875rem;color:var(--muted)}
+.reqbar p b{color:var(--text)}
+/* Events im Fach */
+.evpick{display:flex;flex-direction:column}
+.evpick button{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);padding:8px 4px;text-align:left;cursor:pointer}
+.evpick button:hover,.evpick button:focus-visible{background:var(--surface-2)}
+.evpick .grow{display:flex;flex-direction:column;min-width:0}
+.evpick small{color:var(--muted);font-size:0.75rem}
+/* Übersichtlich (Feedback 08.12.): ein klarer Knopf oben, Suche, Liste. Extras nur, wenn es sie gibt. */
+.mnew{display:inline-flex;align-items:center;gap:8px}
+.mnew svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9}
+.mline-link{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-weight:700;color:var(--text)}
+.mline-link.on{color:var(--accent)}
+.mhint{margin:10px 0 2px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface);font-size:0.875rem;color:var(--muted)}
+.mhint .linkbtn{border:0;background:none;color:var(--text);font-weight:700;text-decoration:underline;cursor:pointer;padding:0 2px}
+.mempty{margin:22px 0 6px;padding:22px 18px;border:1px solid var(--line-2)}
+.mempty h2{margin:0 0 6px}
+.mempty p{margin:0 0 14px;color:var(--muted)}
+@media (hover:none){.cmore{display:none}}
+/* Eingabe: das Feld ist die Hauptsache, Sticker/Foto/Sprache dezent daneben */
+.sendbar .stkbtn{background:none;color:var(--muted);border:0}
+.sendbar .stkbtn:hover,.sendbar .ibtn:hover{color:var(--text)}
+.sendbar .ibtn{color:var(--muted)}
+.sendbar #msg-b{font-size:1rem;padding:15px 12px}
