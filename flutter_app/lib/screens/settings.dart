@@ -1,9 +1,11 @@
 // Settings: profile, account, notifications, privacy, app, logout/delete.
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../avatar_upload.dart';
 import '../data.dart';
+import '../locate.dart' show locateCity;
 import '../messenger.dart' show v36, mt;
 import '../strings.dart';
 import '../theme.dart';
@@ -49,6 +51,7 @@ class SettingsScreen extends StatelessWidget {
               _Head(t('set_privacy')),
               _Switch(t('set_dm'), t('set_dm_sub'), 'dm_open'),
               _Switch(t('set_going'), t('set_going_sub'), 'going_visible'),
+              const _LocRow(),
               if (v36 == true) ...[
                 _Switch(mt('set_activity'), mt('set_activity_sub'), 'show_activity'),
                 _Switch(mt('set_receipts'), mt('set_receipts_sub'), 'read_receipts'),
@@ -345,6 +348,88 @@ class _BlockedScreenState extends State<_BlockedScreen> {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Standort-Zeile: zeigt an/aus und führt zum richtigen Schalter. Nichts wird gespeichert (Regel 7).
+class _LocRow extends StatefulWidget {
+  const _LocRow();
+  @override
+  State<_LocRow> createState() => _LocRowState();
+}
+
+class _LocRowState extends State<_LocRow> with WidgetsBindingObserver {
+  bool? _on;
+  bool _forever = false, _service = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _check();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s == AppLifecycleState.resumed) _check();
+  }
+
+  Future<void> _check() async {
+    try {
+      final service = await Geolocator.isLocationServiceEnabled();
+      final p = await Geolocator.checkPermission();
+      if (!mounted) return;
+      setState(() {
+        _service = service;
+        _forever = p == LocationPermission.deniedForever;
+        _on = service && (p == LocationPermission.whileInUse || p == LocationPermission.always);
+      });
+    } catch (_) {
+      if (mounted) setState(() => _on = false);
+    }
+  }
+
+  Future<void> _turnOn() async {
+    try {
+      if (!_service) {
+        await Geolocator.openLocationSettings();
+      } else if (_forever) {
+        await Geolocator.openAppSettings();
+      } else {
+        final p = await Geolocator.requestPermission();
+        if ((p == LocationPermission.whileInUse || p == LocationPermission.always) && mounted) {
+          await locateCity(context);
+        }
+      }
+    } catch (_) {}
+    await _check();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final on = _on == true;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.line))),
+      child: Row(children: [
+        Icon(on ? Icons.location_on : Icons.location_off_outlined, color: on ? C.accent : C.muted, size: 21),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(t('loc_row'), style: body(15.5)),
+            Text(_on == null ? '…' : (on ? t('loc_on') : t('loc_off_s')), style: body(13, color: C.muted)),
+          ]),
+        ),
+        if (_on == false)
+          RsButton(_forever || !_service ? t('loc_open_set') : t('loc_turn_on'), small: true, primary: true, onTap: _turnOn),
+      ]),
     );
   }
 }

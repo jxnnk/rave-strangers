@@ -119,7 +119,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
   Widget build(BuildContext context) {
     final logoMove = _step(widget.embedded ? 0 : 0.18, widget.embedded ? 0.3 : 0.45);
     final logoIn = _step(0, widget.embedded ? 0.2 : 0.22);
-    final tag = _step(widget.embedded ? 0.05 : 0.3, widget.embedded ? 0.35 : 0.55);
     final items = <Widget>[
       if (!_login) _input(t('name'), _name, fill: AutofillHints.nickname),
       _input(t('email'), _mail, type: TextInputType.emailAddress, fill: AutofillHints.email),
@@ -206,8 +205,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
                       ),
                     ),
                   ),
-                  const SizedBox(height: 14),
-                  Opacity(opacity: tag.value, child: Text(t('tagline'), style: body(16, color: C.muted))),
                   const SizedBox(height: 36),
                   for (var i = 0; i < items.length; i++) ...[
                     _in(i + 1, items[i]),

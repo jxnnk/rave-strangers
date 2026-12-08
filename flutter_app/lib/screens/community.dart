@@ -13,7 +13,28 @@ import 'person.dart';
 class CommunityScreen extends StatelessWidget {
   const CommunityScreen({super.key});
   @override
-  Widget build(BuildContext context) => const MessengerHome(footer: _CrewFeed());
+  Widget build(BuildContext context) => const MessengerHome(footer: _CrewLink());
+}
+
+/// Kleine Zeile unter der Chatliste: Crew-Suche als eigene Seite, damit der Start übersichtlich bleibt.
+class _CrewLink extends StatelessWidget {
+  const _CrewLink();
+  @override
+  Widget build(BuildContext context) => InkWell(
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => Scaffold(
+                  appBar: AppBar(title: Text(t('crew_feed').toUpperCase(), style: display(20))),
+                  body: ListView(padding: const EdgeInsets.fromLTRB(18, 0, 18, 40), children: const [_CrewFeed()]),
+                ))),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 2),
+          decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.line))),
+          child: Row(children: [
+            Expanded(child: Text(t('crew_feed'), style: body(15, weight: FontWeight.w700))),
+            const Icon(Icons.chevron_right, color: C.muted),
+          ]),
+        ),
+      );
 }
 
 /// Crew-Suche aus allen kommenden Events (crew_posts).
@@ -51,7 +72,7 @@ class _CrewFeedState extends State<_CrewFeed> {
 
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Section(2, t('crew_feed')),
+        const SizedBox(height: 8),
         if (_feed != null && _feed!.isEmpty) EmptyBox(t('crew_feed_empty')),
         for (final p in _feed ?? const <Map<String, dynamic>>[]) _FeedTile(p),
       ]);

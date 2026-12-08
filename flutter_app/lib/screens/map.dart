@@ -282,9 +282,31 @@ class _MapScreenState extends State<MapScreen> {
                     _MapBtn(Icons.remove, () => _zoomBy(-1)),
                     Container(width: 42, height: 1, color: C.line2),
                     _MapBtn(Icons.crop_free, () => _useApple ? _apple.currentState?.reset() : _ctrl.move(const LatLng(51.15, 10.4), 5.7)),
-                    Container(width: 42, height: 1, color: C.line2),
-                    _MapBtn(Icons.my_location, _locate, label: t('loc_me')),
                   ]),
+                ),
+              ),
+            ),
+          ),
+          // own location: separate round button with label, bottom right
+          Positioned(
+            right: 12,
+            bottom: 34,
+            child: SafeArea(
+              child: Material(
+                color: C.text,
+                shape: const StadiumBorder(),
+                elevation: 4,
+                child: InkWell(
+                  customBorder: const StadiumBorder(),
+                  onTap: _locate,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 11, 18, 11),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.my_location, size: 20, color: C.bg),
+                      const SizedBox(width: 8),
+                      Text(t('loc_me'), style: body(14.5, color: C.bg, weight: FontWeight.w600)),
+                    ]),
+                  ),
                 ),
               ),
             ),
@@ -343,11 +365,10 @@ class _Dot extends StatelessWidget {
 class _MapBtn extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
-  final String? label;
-  const _MapBtn(this.icon, this.onTap, {this.label});
+  const _MapBtn(this.icon, this.onTap);
   @override
   Widget build(BuildContext context) => Material(
         color: const Color(0xEB111113),
-        child: InkWell(onTap: onTap, child: SizedBox(width: 42, height: 42, child: Icon(icon, size: 20, color: C.text, semanticLabel: label))),
+        child: InkWell(onTap: onTap, child: SizedBox(width: 42, height: 42, child: Icon(icon, size: 20, color: C.text))),
       );
 }

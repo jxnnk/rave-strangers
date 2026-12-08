@@ -9,6 +9,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'data.dart';
@@ -45,7 +46,7 @@ const Map<String, Map<String, String>> _m = {
     'voice_play': 'Antippen zum Abspielen', 'cancel': 'Abbrechen', 'info': 'Chat-Infos', 'media': 'Geteilte Fotos',
     'find': 'Im Chat suchen', 'find_none': 'Nichts gefunden.', 'people': 'Leute', 'msgs': 'Nachrichten', 'sugg': 'Vorschläge',
     'events': 'Events', 'ev_none': 'Merk dir Events oder sag „Ich gehe hin“, dann kannst du sie hier teilen.',
-    'quote_gone': 'Nachricht nicht mehr verfügbar', 'crew': 'Deine Crew', 'min2': 'Mindestens 2 Zeichen.', 'find_ph': 'Name oder @nutzername',
+    'quote_gone': 'Nachricht nicht mehr verfügbar', 'crew': 'Deine Crew', 'min2': 'Mindestens 2 Zeichen.', 'find_ph': 'Name oder @nutzername', 'tray': 'Sticker und Events', 'empty_t': 'Noch keine Chats', 'empty_p': 'Hier schreibst du mit Ravern, zum Beispiel mit Leuten, die zum selben Event gehen wie du.', 'find_ravers': 'Raver suchen', 'sugg_ev': 'Gehen auch zu deinen Events', 'goes_too': 'geht auch zu {e}', 'say_hi': 'Hallo sagen', 'hint': 'Tipp: Halt einen Chat gedrückt, dann kannst du ihn anpinnen, stummschalten oder archivieren.', 'hint_ok': 'Verstanden',
     'members': 'Mitglieder', 'leave': 'Gruppe verlassen', 'block': 'Blockieren', 'more': 'Mehr', 'settings': 'Einstellungen',
     'event_group': 'Event-Gruppe', 'seen': 'Gesehen', 'seen_n': 'Gesehen von {n}',
     'set_chats': 'Chats', 'set_activity': 'Aktivitätsstatus zeigen',
@@ -74,7 +75,7 @@ const Map<String, Map<String, String>> _m = {
     'voice_play': 'Tap to play', 'cancel': 'Cancel', 'info': 'Chat info', 'media': 'Shared photos',
     'find': 'Search in chat', 'find_none': 'Nothing found.', 'people': 'People', 'msgs': 'Messages', 'sugg': 'Suggestions',
     'events': 'Events', 'ev_none': 'Save events or tap “I’m going”, then you can share them here.',
-    'quote_gone': 'Message no longer available', 'crew': 'Your crew', 'min2': 'At least 2 characters.', 'find_ph': 'Name or @username',
+    'quote_gone': 'Message no longer available', 'crew': 'Your crew', 'min2': 'At least 2 characters.', 'find_ph': 'Name or @username', 'tray': 'Stickers and events', 'empty_t': 'No chats yet', 'empty_p': 'This is where you message ravers, for example people going to the same event as you.', 'find_ravers': 'Find ravers', 'sugg_ev': 'Also going to your events', 'goes_too': 'also going to {e}', 'say_hi': 'Say hi', 'hint': 'Tip: press and hold a chat to pin, mute or archive it.', 'hint_ok': 'Got it',
     'members': 'Members', 'leave': 'Leave group', 'block': 'Block', 'more': 'More', 'settings': 'Settings',
     'event_group': 'Event group', 'seen': 'Seen', 'seen_n': 'Seen by {n}',
     'set_chats': 'Chats', 'set_activity': 'Show activity status',
@@ -657,7 +658,8 @@ class MessengerHome extends StatefulWidget {
 
 class _MessengerHomeState extends State<MessengerHome> {
   List<Map<String, dynamic>>? _chats;
-  String _filter = 'all';
+  List<Map<String, dynamic>>? _sugg; // Leute von deinen Events
+  bool _hintSeen = true;
   final _q = TextEditingController();
   Timer? _deb;
   List<Map<String, dynamic>>? _people, _found;
@@ -667,6 +669,9 @@ class _MessengerHomeState extends State<MessengerHome> {
   void initState() {
     super.initState();
     inboxTick.addListener(_load);
+    SharedPreferences.getInstance().then((p) {
+      if (mounted && p.getBool('hint_chat') != true) setState(() => _hintSeen = false);
+    }).catchError((_) {});
   }
 
   @override
@@ -726,61 +731,86 @@ class _MessengerHomeState extends State<MessengerHome> {
     });
   }
 
-  List<Widget> _crewRow() {
-    final evs = store.visibleEvents.where((e) => store.going.contains(e.id)).take(6).toList();
-    final ppl = store.following.entries.toList()
-      ..sort((a, b) => (isOnline(b.key) ? 1 : 0) - (isOnline(a.key) ? 1 : 0));
-    if (evs.isEmpty && ppl.isEmpty) return [];
-    Widget cell(Widget pic, String label, VoidCallback onTap, String sem) => Semantics(
-          button: true,
-          label: sem,
-          child: InkWell(
-            onTap: onTap,
-            child: SizedBox(
-              width: 76,
-              child: Column(children: [
-                pic,
-                const SizedBox(height: 6),
-                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: body(12)),
-              ]),
-            ),
-          ),
-        );
+  /// Leute, die zu denselben Events gehen (für neue Raver ohne Chats).
+  Future<void> _loadSugg() async {
+    if (_sugg != null) return;
+    final evs = {for (final e in store.visibleEvents) if (store.going.contains(e.id)) e.id};
+    final byPerson = <String, int>{};
+    for (final a in store.attRows) {
+      final pid = a['profile_id'] as String?;
+      if (pid != null && pid != myId && evs.contains(a['event_id'])) byPerson[pid] ??= (a['event_id'] as num).toInt();
+    }
+    if (byPerson.isEmpty) {
+      if (mounted) setState(() => _sugg = []);
+      return;
+    }
+    try {
+      final r = await sb.from('profiles').select('id,handle,display_name,avatar_url,verified').inFilter('id', byPerson.keys.take(8).toList());
+      if (!mounted) return;
+      setState(() => _sugg = [for (final p in r) {...p, '_ev': byPerson[p['id']]}]);
+      loadActivity(byPerson.keys);
+    } catch (_) {
+      if (mounted) setState(() => _sugg = []);
+    }
+  }
+
+  Widget _lineLink(String label, bool hot, VoidCallback onTap) => InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 2),
+          decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.line))),
+          child: Row(children: [
+            Expanded(child: Text(label, style: body(15, color: hot ? C.accent : C.text, weight: FontWeight.w700))),
+            Icon(Icons.chevron_right, color: hot ? C.accent : C.muted),
+          ]),
+        ),
+      );
+
+  List<Widget> _empty() {
+    final hasEv = store.visibleEvents.any((e) => store.going.contains(e.id));
+    _loadSugg();
     return [
-      const SizedBox(height: 14),
-      SizedBox(
-        height: 96,
-        child: ListView(scrollDirection: Axis.horizontal, children: [
-          for (final e in evs) cell(EventTile(e, size: 60), e.title, () => openEventGroup(context, e), '${mt('event_group')}: ${e.title}'),
-          for (final p in ppl.take(24))
-            cell(
-              AvatarDot(personName(p.value), size: 60, uid: p.key, url: p.value['avatar_url'] as String? ?? store.avatars[p.key]),
-              personName(p.value),
-              () => openChat(context, p.key, personName(p.value)),
-              '${mt('new')}: ${personName(p.value)}',
-            ),
+      Container(
+        margin: const EdgeInsets.only(top: 18),
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(border: Border.all(color: C.line2)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(mt('empty_t').toUpperCase(), style: display(22)),
+          const SizedBox(height: 6),
+          Text(mt('empty_p'), style: body(15, color: C.muted)),
+          const SizedBox(height: 14),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            RsButton(mt('find_ravers'), primary: true, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NewMessageScreen()))),
+            if (!hasEv) RsButton(t('tab_events'), onTap: () => tabIndex.value = 1),
+          ]),
         ]),
       ),
+      if ((_sugg ?? []).isNotEmpty) ...[
+        Section(1, mt('sugg_ev')),
+        for (final p in _sugg!)
+          Builder(builder: (context) {
+            final id = p['id'] as String;
+            final name = personName(p);
+            final ev = store.events.where((e) => e.id == p['_ev']).firstOrNull;
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(children: [
+                InkWell(onTap: () => openPerson(context, id), child: AvatarDot(name, size: 44, uid: id, url: p['avatar_url'] as String?)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(name, style: body(15, weight: FontWeight.w700)),
+                    if (ev != null) Text(mt('goes_too', {'e': ev.title}), maxLines: 1, overflow: TextOverflow.ellipsis, style: body(13, color: C.muted)),
+                  ]),
+                ),
+                RsButton(mt('say_hi'), small: true, primary: true, onTap: () => openChat(context, id, name)),
+              ]),
+            );
+          }),
+      ],
     ];
   }
 
-  Widget _chip(String k, String label) {
-    final on = _filter == k;
-    return Padding(
-      padding: const EdgeInsets.only(right: 6),
-      child: Material(
-        color: on ? C.text : Colors.transparent,
-        child: InkWell(
-          onTap: () => setState(() => _filter = k),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(border: Border.all(color: on ? C.text : C.line2)),
-            child: Text(label, style: body(13.5, color: on ? C.bg : C.text, weight: FontWeight.w600)),
-          ),
-        ),
-      ),
-    );
-  }
 
   List<Widget> _results() {
     final q = _q.text.trim().toLowerCase();
@@ -837,10 +867,12 @@ class _MessengerHomeState extends State<MessengerHome> {
         final all = _chats ?? [];
         final reqs = all.where((c) => c['is_request'] == true).toList();
         final arch = all.where((c) => c['archived_at'] != null && c['is_request'] != true).toList();
-        var list = all.where((c) => c['is_request'] != true && c['archived_at'] == null).toList();
-        if (_filter == 'unread') list = list.where((c) => ((c['unread'] as num?) ?? 0) > 0).toList();
-        if (_filter == 'groups') list = list.where((c) => c['is_group'] == true).toList();
+        final list = all.where((c) => c['is_request'] != true && c['archived_at'] == null).toList();
         final searching = _q.text.trim().isNotEmpty;
+        final empty = _chats != null && list.isEmpty;
+        final nn = store.unreadNotes;
+        void go(Widget w) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w)).then((_) => _load());
+        // Wie bei Insta: oben Titel + ein klarer Knopf, darunter Suche, dann die Liste. Extras nur, wenn es etwas gibt.
         return SafeArea(
           bottom: false,
           child: RefreshIndicator(
@@ -855,13 +887,8 @@ class _MessengerHomeState extends State<MessengerHome> {
               children: [
                 Row(children: [
                   Expanded(child: Semantics(header: true, child: Text(mt('chats').toUpperCase(), style: display(30)))),
-                  if (store.user != null) ...[
-                    _SqIcon(Icons.notifications_none, t('inbox_t'), badge: store.unreadNotes,
-                        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const InboxScreen()))),
-                    const SizedBox(width: 8),
-                    _SqIcon(Icons.edit_outlined, mt('new'),
-                        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NewMessageScreen()))),
-                  ],
+                  if (store.user != null)
+                    RsButton(mt('new'), small: true, primary: !empty, icon: Icons.edit_outlined, onTap: () => go(const NewMessageScreen())),
                 ]),
                 if (store.user == null) ...[
                   const SizedBox(height: 20),
@@ -893,38 +920,30 @@ class _MessengerHomeState extends State<MessengerHome> {
                   if (searching)
                     ..._results()
                   else ...[
-                    ..._crewRow(),
                     const SizedBox(height: 6),
-                    Row(children: [
-                      _chip('all', mt('f_all')),
-                      _chip('unread', mt('f_unread')),
-                      _chip('groups', mt('f_groups')),
-                      const Spacer(),
-                      if (reqs.isNotEmpty)
-                        TextButton(
-                          onPressed: () => Navigator.of(context)
-                              .push(MaterialPageRoute(builder: (_) => const ChatListScreen(mode: 'requests')))
-                              .then((_) => _load()),
-                          child: Text(mt('req_n', {'n': reqs.length}),
-                              style: body(14, color: C.accent, weight: FontWeight.w700)),
-                        ),
-                    ]),
-                    const SizedBox(height: 4),
+                    if (nn > 0) _lineLink('${t('inbox_t')} ($nn)', true, () => go(const InboxScreen())),
+                    if (reqs.isNotEmpty) _lineLink(mt('req_n', {'n': reqs.length}), true, () => go(const ChatListScreen(mode: 'requests'))),
                     if (_chats == null) const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator())),
-                    if (_chats != null && list.isEmpty) EmptyBox(_filter == 'all' ? t('no_chats') : mt('f_empty')),
-                    for (final c in list) ChatTile(c, onBack: _load),
-                    if (arch.isNotEmpty) ...[
-                      const SizedBox(height: 14),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: RsButton(mt('arch_n', {'n': arch.length}),
-                            small: true,
-                            icon: Icons.archive_outlined,
-                            onTap: () => Navigator.of(context)
-                                .push(MaterialPageRoute(builder: (_) => const ChatListScreen(mode: 'archive')))
-                                .then((_) => _load())),
+                    if (empty) ..._empty(),
+                    if (!_hintSeen && list.isNotEmpty && v36 == true)
+                      Container(
+                        margin: const EdgeInsets.only(top: 10, bottom: 2),
+                        padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+                        decoration: const BoxDecoration(color: C.surface, border: Border(left: BorderSide(color: C.accent, width: 3))),
+                        child: Row(children: [
+                          Expanded(child: Text(mt('hint'), style: body(13.5, color: C.muted))),
+                          TextButton(
+                            onPressed: () {
+                              setState(() => _hintSeen = true);
+                              SharedPreferences.getInstance().then((p) => p.setBool('hint_chat', true)).catchError((_) => false);
+                            },
+                            child: Text(mt('hint_ok'), style: body(13.5, weight: FontWeight.w700)),
+                          ),
+                        ]),
                       ),
-                    ],
+                    for (final c in list) ChatTile(c, onBack: _load),
+                    if (arch.isNotEmpty) _lineLink(mt('arch_n', {'n': arch.length}), false, () => go(const ChatListScreen(mode: 'archive'))),
+                    if (nn == 0) _lineLink(t('inbox_t'), false, () => go(const InboxScreen())),
                     if (widget.footer != null) widget.footer!,
                   ],
                 ],
@@ -935,43 +954,6 @@ class _MessengerHomeState extends State<MessengerHome> {
       },
     );
   }
-}
-
-class _SqIcon extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final int badge;
-  const _SqIcon(this.icon, this.label, {required this.onTap, this.badge = 0});
-  @override
-  Widget build(BuildContext context) => Semantics(
-        button: true,
-        label: badge > 0 ? '$label ($badge)' : label,
-        child: InkWell(
-          onTap: onTap,
-          child: Stack(clipBehavior: Clip.none, children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(border: Border.all(color: C.line2)),
-              child: Icon(icon, color: C.text, size: 21),
-            ),
-            if (badge > 0)
-              Positioned(
-                top: -6,
-                right: -6,
-                child: Container(
-                  constraints: const BoxConstraints(minWidth: 18),
-                  height: 18,
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(9)),
-                  child: Text('$badge', style: body(10, color: C.ink, weight: FontWeight.w700)),
-                ),
-              ),
-          ]),
-        ),
-      );
 }
 
 class _PersonRow extends StatelessWidget {
@@ -2102,19 +2084,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         margin: EdgeInsets.fromLTRB(12, _reply != null || _edit != null ? 0 : 6, 12, 10),
         decoration: BoxDecoration(color: C.surface, border: Border.all(color: C.line2)),
         child: Row(children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 5),
-            child: Material(
-              color: C.accent,
-              child: InkWell(
-                onTap: _sending ? null : _tray,
-                child: SizedBox(
-                  width: 40,
-                  height: 40,
-                  child: Tooltip(message: t('stk_t'), child: const Icon(Icons.sticky_note_2_outlined, color: C.ink, size: 22)),
-                ),
-              ),
-            ),
+          IconButton(
+            tooltip: mt('tray'),
+            onPressed: _sending ? null : _tray,
+            icon: const Icon(Icons.sticky_note_2_outlined, color: C.muted, size: 22),
           ),
           Expanded(
             child: TextField(
@@ -2143,18 +2116,20 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             IconButton(
               tooltip: mt('img_send'),
               onPressed: _sending ? null : _pickImage,
-              icon: const Icon(Icons.photo_camera_outlined, color: C.text),
+              icon: const Icon(Icons.photo_camera_outlined, color: C.muted),
             ),
           typing || _edit != null
               ? TextButton(
                   onPressed: _sending ? null : () => _send(),
                   child: Text(_edit != null ? t('save') : t('send'), style: body(15, color: C.accent, weight: FontWeight.w700)),
                 )
-              : IconButton(
+              : v36 == true
+                  ? const SizedBox(width: 6)
+                  : IconButton(
                   tooltip: t('send_heart'),
                   onPressed: _sending ? null : () => _send('❤️'),
                   icon: const Text('❤️', style: TextStyle(fontSize: 22)),
-                ),
+                    ),
         ]),
       ),
     ]);

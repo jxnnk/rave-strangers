@@ -810,3 +810,19 @@ mark{background:none;color:var(--accent);font-weight:700}
 .evpick button:hover,.evpick button:focus-visible{background:var(--surface-2)}
 .evpick .grow{display:flex;flex-direction:column;min-width:0}
 .evpick small{color:var(--muted);font-size:0.75rem}
+/* Übersichtlich (Feedback 08.12.): ein klarer Knopf oben, Suche, Liste. Extras nur, wenn es sie gibt. */
+.mnew{display:inline-flex;align-items:center;gap:8px}
+.mnew svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9}
+.mline-link{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-weight:700;color:var(--text)}
+.mline-link.on{color:var(--accent)}
+.mhint{margin:10px 0 2px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface);font-size:0.875rem;color:var(--muted)}
+.mhint .linkbtn{border:0;background:none;color:var(--text);font-weight:700;text-decoration:underline;cursor:pointer;padding:0 2px}
+.mempty{margin:22px 0 6px;padding:22px 18px;border:1px solid var(--line-2)}
+.mempty h2{margin:0 0 6px}
+.mempty p{margin:0 0 14px;color:var(--muted)}
+@media (hover:none){.cmore{display:none}}
+/* Eingabe: das Feld ist die Hauptsache, Sticker/Foto/Sprache dezent daneben */
+.sendbar .stkbtn{background:none;color:var(--muted);border:0}
+.sendbar .stkbtn:hover,.sendbar .ibtn:hover{color:var(--text)}
+.sendbar .ibtn{color:var(--muted)}
+.sendbar #msg-b{font-size:1rem;padding:15px 12px}
