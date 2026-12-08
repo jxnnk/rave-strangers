@@ -176,6 +176,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
           ),
       ]),
       Text(t('legal_hint'), textAlign: TextAlign.center, style: body(11.5, color: C.muted)),
+      const LegalLinks(imprint: true, indent: 0, center: true),
     ];
 
     final content = SafeArea(

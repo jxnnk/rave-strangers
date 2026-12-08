@@ -88,6 +88,8 @@ class _Me extends StatelessWidget {
         const SizedBox(height: 30),
         RsButton(t('settings'), icon: Icons.settings_outlined,
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()))),
+        const SizedBox(height: 18),
+        const LegalLinks(imprint: true, indent: 0),
       ],
     );
   }

@@ -427,6 +427,10 @@ nav.tabs a[aria-current="page"]{color:var(--accent)}
 .linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:0.875rem;padding:12px 0;cursor:pointer}
 .linkbtn.strong{color:var(--text);font-weight:700}
 .wlegal{font-size:0.71875rem;color:var(--muted);text-align:center;margin:6px 0 0}
+nav.legal{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}
+nav.legal a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+nav.legal a:hover{color:var(--text)}
+.welcome nav.legal{justify-content:center;font-size:0.75rem;margin:6px 0 0}
 .welcome.gate{min-height:calc(100vh - 140px);justify-content:center}
 .welcome.gate .wlogo{animation:wlogogate 1.6s cubic-bezier(.2,.8,.2,1) both}
 .welcome.gate .wtag{animation-delay:1s}

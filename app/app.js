@@ -84,7 +84,7 @@ var T={
     f_title:'Name des Events',f_venue:'Club',f_venue_missing:'Dein Club fehlt? Schreib es in den Namen, wir legen ihn an.',f_venue_search:'Club oder Stadt tippen …',f_venue_none:'Kein Club gefunden.',f_venue_n:'{n} Treffer, mit Pfeiltasten wählen',f_venue_sel:'Gewählt: {v}',f_date:'Datum',f_time:'Beginn',f_genres:'Genres',
     f_lineup:'Line-up (Namen mit Komma trennen)',f_link:'Link zu Tickets oder Flyer',f_nophone:'Auf dem Event gilt ein Foto- und Videoverbot',f_kind:'Art',f_submit:'Event einreichen',
     f_err:'Bitte Name, Club und Datum ausfüllen.',sub_ok_pub:'Event ist online.',sub_ok_pend:'Danke! Dein Event wird geprüft und erscheint danach.',f_review_hint:'Dein Event wird vor der Veröffentlichung kurz von uns geprüft. Danach ist es für alle sichtbar.',adm_by:'Eingetragen von {u}',
-    footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.'
+    footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.',legal_t:'Rechtliches',privacy_p:'Datenschutz',terms_p:'Nutzungsbedingungen',imprint_p:'Impressum'
   },
   en:{
     org_label:'Label',org_collective:'Collective',org_series:'Event series',org_promoter:'Promoter',org_festival:'Festival',by_org:'Hosted by',org_dates:'Next dates',org_none:'No dates with us right now. Follow and we will let you know.',org_next_n:'{n} dates',org_follow_toast:'We will let you know when new dates come up.',orgs_t:'Promoters, clubs & agencies',org_agency:'Booking agency',org_ig:'Promoter on Instagram',dir_sub:'All promoters, collectives, clubs, agencies and labels from our events. A to Z.',dir_tab_orgs:'Promoters & collectives',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking agencies',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Featured',dir_busy:'Lots of dates right now',dir_search:'Search',dir_search_ph:'Name or city',dir_country:'Country',dir_type:'Type',dir_all:'All',dir_count:'{n} entries',dir_next:'Next event: {d}, {c}',dir_no_next:'No date with us right now',dir_agency_none:'No booking agencies listed yet. You are one? Write to us.',past_t:'Past events',past_none:'No past events with us yet.',art_search_ph:'Artist name',art_genre:'Genre',art_plays_in:'Plays in',art_saved_f:'Saved ({n})',art_count:'{n} artists',art_more:'use search to see all',art_kicker:'Artist',art_no_genre:'Genre unknown',art_unclaimed:'This profile comes from the line-ups of our events. Instagram and SoundCloud show up once the artist verifies their profile.',art_save:'Save',art_saved:'Saved',art_profile:'View profile',art_next:'Next gigs',art_none:'No gigs with us right now.',orgs_search:'e.g. UNREAL, 44 Label, Teletech',note_new_org:'New from {o}: {e}',follow:'Follow',following_btn:'Following',
@@ -151,7 +151,7 @@ var T={
     f_title:'Event name',f_venue:'Club',f_venue_missing:'Your club is missing? Put it in the name, we will add it.',f_venue_search:'Type a club or city …',f_venue_none:'No club found.',f_venue_n:'{n} results, use the arrow keys to pick',f_venue_sel:'Selected: {v}',f_date:'Date',f_time:'Start',f_genres:'Genres',
     f_lineup:'Line-up (separate names with commas)',f_link:'Link to tickets or flyer',f_nophone:'This event has a no-photo, no-video rule',f_kind:'Type',f_submit:'Submit event',
     f_err:'Please fill in name, club and date.',sub_ok_pub:'Event is live.',sub_ok_pend:'Thanks! Your event will be checked and then appear.',f_review_hint:'We quickly check your event before it goes live. After that everyone can see it.',adm_by:'Added by {u}',
-    footer:'Rave Strngrs · Beta · Event data from public sources, no guarantee. Club addresses and positions: © OpenStreetMap contributors.'
+    footer:'Rave Strngrs · Beta · Event data from public sources, no guarantee. Club addresses and positions: © OpenStreetMap contributors.',legal_t:'Legal',privacy_p:'Privacy policy',terms_p:'Terms of use',imprint_p:'Imprint'
   }
 };
 
@@ -1502,7 +1502,7 @@ function viewLogin(gate){
     wi('<button type="button" class="btn wbig2" data-act="authtab" data-id="'+(login?'signup':'login')+'">'+(login?t('new_here'):t('have_account'))+'</button>')+
     wi('<div class="wrow">'+(login?'<button type="button" class="linkbtn" data-act="forgot">'+t('reset_open')+'</button>':'<span></span>')+
       (gate?'<button type="button" class="linkbtn strong" data-act="skipwelcome">'+t('skip')+' →</button>':'')+'</div>')+
-    wi('<p class="wlegal">'+t('legal_hint')+'</p>')+
+    wi('<p class="wlegal">'+t('legal_hint')+'</p>'+legalLinks())+
   '</div>';
 }
 
@@ -1591,6 +1591,7 @@ function viewSettings(){
       '<div class="row" style="margin-top:12px"><a class="btn small" href="#newpw">'+t('change_pw')+'</a></div></div>'+
     '<div class="sec"><h2>'+t('inbox_t')+'</h2>'+swRow('notify_tickets')+swRow('notify_new')+swRow('notify_reminder')+'</div>'+
     '<div class="sec"><h2>'+t('set_privacy')+'</h2>'+swRow('dm_open')+swRow('going_visible')+'<h3 style="margin:18px 0 6px;font-size:0.875rem">'+t('set_blocked')+'</h3>'+bl+'</div>'+
+    '<div class="sec"><h2>'+t('legal_t')+'</h2>'+legalLinks()+'</div>'+
     '<div class="sec"><h2>'+t('set_session')+'</h2><div class="row"><button type="button" class="btn" data-act="logout">'+t('logout')+'</button></div></div>'+
     '<div class="sec danger"><h2>'+t('del_t')+'</h2><p class="sub">'+t('del_sub')+'</p><button type="button" class="btn small" data-act="delacct">'+t('del_btn')+'</button></div>';
 }
@@ -2024,6 +2025,8 @@ function route(){
     default: return {tab:'home',html:viewHome()};
   }
 }
+/* Datenschutz, Nutzungsbedingungen, Impressum: von jeder Seite mit einem Klick erreichbar */
+function legalLinks(){ return '<nav class="legal" aria-label="'+esc(t('legal_t'))+'"><a href="legal/datenschutz.html" target="_blank" rel="noopener">'+t('privacy_p')+'</a><a href="legal/nutzungsbedingungen.html" target="_blank" rel="noopener">'+t('terms_p')+'</a><a href="legal/impressum.html" target="_blank" rel="noopener">'+t('imprint_p')+'</a></nav>'; }
 function render(scroll){
   document.documentElement.lang=S.lang;
   document.getElementById('banner').textContent=t('banner');
@@ -2043,7 +2046,7 @@ function render(scroll){
   document.body.classList.toggle('chatpage',r.html.indexOf('<div class="chatwrap"')===0);
   document.getElementById('tabs').innerHTML=['home','events','map','connect','me'].map(function(k){
     return '<a href="#'+k+'"'+(r.tab===k?' aria-current="page"':'')+'>'+ICONS[k]+'<span>'+t('nav_'+k)+'</span></a>'; }).join('');
-  view.innerHTML=r.html+'<footer>'+t('footer')+'</footer>';
+  view.innerHTML=r.html+'<footer>'+legalLinks()+t('footer')+'</footer>';
   updateBell();
   updateTabDot();
   /* Fokus in Such-/Chatfeldern über Neuzeichnen behalten */

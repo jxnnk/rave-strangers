@@ -365,8 +365,11 @@ Ev pickHighlight(List<Ev> l) {
 }
 
 /// Links zu Nutzungsbedingungen und Datenschutz (unter der Zustimmung bei der Registrierung).
+/// Mit [imprint] zusätzlich Impressum, z. B. unten im „Ich“-Tab (von jedem Screen über die Tab-Leiste erreichbar).
 class LegalLinks extends StatelessWidget {
-  const LegalLinks({super.key});
+  const LegalLinks({super.key, this.imprint = false, this.indent = 48, this.center = false});
+  final bool imprint, center;
+  final double indent;
   @override
   Widget build(BuildContext context) {
     Widget link(String label, String url) => InkWell(
@@ -377,8 +380,16 @@ class LegalLinks extends StatelessWidget {
           ),
         );
     return Padding(
-      padding: const EdgeInsets.only(left: 48),
-      child: Wrap(spacing: 16, children: [link(t('terms_p'), termsUrl), link(t('privacy_p'), privacyUrl)]),
+      padding: EdgeInsets.only(left: indent),
+      child: Wrap(
+        spacing: 16,
+        alignment: center ? WrapAlignment.center : WrapAlignment.start,
+        children: [
+          link(t('privacy_p'), privacyUrl),
+          link(t('terms_p'), termsUrl),
+          if (imprint) link(t('imprint_p'), imprintUrl),
+        ],
+      ),
     );
   }
 }
