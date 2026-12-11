@@ -886,10 +886,6 @@ mark{background:none;color:var(--accent);font-weight:700}
 .chatwrap.ig .sendbar .ibtn:hover{background:rgba(255,255,255,.06)}
 .chatwrap.ig .sendbar .stkb[aria-expanded=true]{color:var(--accent)}
 .chatwrap.ig .sendbar .sbtn{color:var(--accent);font-weight:700;padding:8px 14px 8px 8px}
-.chatwrap.ig .sendbar.dicting .dictb,.chatwrap.ig .dictb[aria-pressed=true]{color:#fff;background:var(--accent)}
-.chatwrap.ig .sendbar.dicting .dictb{animation:dictp 1.2s ease-in-out infinite}
-.chatwrap.ig .sendbar.dicting #msg-b:not(:placeholder-shown)~.dictb{display:inline-grid}
-@keyframes dictp{50%{box-shadow:0 0 0 6px rgba(255,43,28,.25)}}
 /* Aufnahme wie bei Instagram: Mülleimer, Welle, Zeit, Senden */
 .chatwrap.ig .recbar{border:0;border-radius:26px;background:var(--accent);color:#fff;padding:6px;min-height:52px;gap:10px}
 .chatwrap.ig .recx,.chatwrap.ig .recsend{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;cursor:pointer;padding:0}
@@ -905,7 +901,7 @@ mark{background:none;color:var(--accent);font-weight:700}
 .chatwrap.ig .ctxbar{border:0;border-radius:18px 18px 0 0;background:#1f1f23}
 .chatwrap.ig .ctxbar+.sendbar{border-top-left-radius:0;border-top-right-radius:0}
 .chatwrap.ig .ice .chip{border-radius:999px}
-@media (prefers-reduced-motion:reduce){.chatwrap.ig .recwave i,.chatwrap.ig .sendbar.dicting .dictb{animation:none}}
+@media (prefers-reduced-motion:reduce){.chatwrap.ig .recwave i{animation:none}}
 .chatwrap.ig .chathead{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 .chatwrap.ig .avw .av{line-height:1}
 @media (max-width:720px){body.chatpage header.top,body.chatpage .banner{display:none}body.chatpage .chatwrap.ig .chathead{top:0}}

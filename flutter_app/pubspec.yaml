@@ -23,7 +23,6 @@ dependencies:
   record: ^6.1.1 # Sprachnachrichten im Chat aufnehmen (AAC/m4a)
   audioplayers: ^6.5.0 # Sprachnachrichten im Chat abspielen
   path_provider: ^2.1.5 # Zwischenablage für die Aufnahme
-  speech_to_text: ^7.3.0 # Spracheingabe (Diktieren) im Chat, Spracherkennung des Handys
 
 dev_dependencies:
   flutter_test:

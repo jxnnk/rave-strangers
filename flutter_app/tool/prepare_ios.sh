@@ -33,8 +33,7 @@ pb NSLocationWhenInUseUsageDescription string "Damit wir dir automatisch die Eve
 pb NSLocationAlwaysAndWhenInUseUsageDescription string "Rave Strngrs nutzt deinen Standort nie im Hintergrund, nur während die App geöffnet ist."
 pb NSPhotoLibraryUsageDescription string "Damit du ein Profilbild oder ein Foto im Chat aus deiner Galerie auswählen kannst. Nur das gewählte Bild wird hochgeladen."
 pb NSCameraUsageDescription string "Damit du im Chat ein Foto aufnehmen und senden kannst. Fotos werden nur gesendet, wenn du es willst."
-pb NSMicrophoneUsageDescription string "Damit du im Chat Sprachnachrichten aufnehmen und Nachrichten diktieren kannst. Aufgenommen wird nur, solange du die Aufnahme bzw. Spracheingabe aktiv nutzt."
-pb NSSpeechRecognitionUsageDescription string "Für die Spracheingabe im Chat: Deine Sprache wird von der Spracherkennung deines iPhones (Apple) in Text umgewandelt. Wir speichern davon nichts."
+pb NSMicrophoneUsageDescription string "Damit du im Chat Sprachnachrichten aufnehmen kannst. Aufgenommen wird nur, solange du die Aufnahme-Taste nutzt, und gesendet erst, wenn du auf Senden tippst."
 plutil -lint "$P"
 
 # 3) App-Icon (1024 px, ohne Transparenz; Xcode erzeugt alle Größen)

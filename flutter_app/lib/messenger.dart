@@ -15,7 +15,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart' as rec;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'data.dart';
@@ -49,7 +48,7 @@ const Map<String, Map<String, String>> _m = {
     'edited': 'Bearbeitet', 'unsend': 'Zurückziehen', 'unsend_q': 'Nachricht für alle zurückziehen?', 'unsent': 'Nachricht zurückgezogen',
     'report': 'Melden', 'sent': 'Gesendet', 'sending': 'Wird gesendet …', 'img': 'Foto', 'img_send': 'Foto senden',
     'img_cam': 'Kamera', 'img_gal': 'Galerie', 'img_err': 'Foto konnte nicht gesendet werden.', 'voice': 'Sprachnachricht',
-    'voice_play': 'Antippen zum Abspielen', 'rec_on': 'Aufnahme läuft', 'rec_del': 'Aufnahme löschen', 'rec_send': 'Sprachnachricht senden', 'rec_rec': 'Sprachnachricht aufnehmen', 'mic_no': 'Kein Zugriff aufs Mikrofon. Du kannst es in den Einstellungen des Handys erlauben.', 'rec_err': 'Sprachnachricht konnte nicht gesendet werden.', 'voice_err': 'Sprachnachricht lässt sich hier nicht abspielen.', 'dict': 'Spracheingabe', 'dict_on': 'Ich höre zu …', 'dict_no': 'Spracheingabe geht auf diesem Handy gerade nicht.', 'dict_note': 'Spracheingabe nutzt die Spracherkennung deines Handys (Apple bzw. Google). Wir speichern davon nichts.', 'gal': 'Foto aus der Galerie', 'gif_t': 'GIFs', 'gif_ph': 'GIPHY durchsuchen', 'gif_none': 'Keine GIFs gefunden.', 'gif_err': 'GIFs konnten nicht geladen werden.', 'gif_by': 'Powered by GIPHY · Suche geht an GIPHY (USA)', 'cancel': 'Abbrechen', 'info': 'Chat-Infos', 'media': 'Geteilte Fotos',
+    'voice_play': 'Antippen zum Abspielen', 'rec_on': 'Aufnahme läuft', 'rec_del': 'Aufnahme löschen', 'rec_send': 'Sprachnachricht senden', 'rec_rec': 'Sprachnachricht aufnehmen', 'mic_no': 'Kein Zugriff aufs Mikrofon. Du kannst es in den Einstellungen des Handys erlauben.', 'rec_err': 'Sprachnachricht konnte nicht gesendet werden.', 'voice_err': 'Sprachnachricht lässt sich hier nicht abspielen.', 'gal': 'Foto aus der Galerie', 'gif_t': 'GIFs', 'gif_ph': 'GIPHY durchsuchen', 'gif_none': 'Keine GIFs gefunden.', 'gif_err': 'GIFs konnten nicht geladen werden.', 'gif_by': 'Powered by GIPHY · Suche geht an GIPHY (USA)', 'cancel': 'Abbrechen', 'info': 'Chat-Infos', 'media': 'Geteilte Fotos',
     'find': 'Im Chat suchen', 'find_none': 'Nichts gefunden.', 'people': 'Leute', 'msgs': 'Nachrichten', 'sugg': 'Vorschläge',
     'events': 'Events', 'ev_none': 'Merk dir Events oder sag „Ich gehe hin“, dann kannst du sie hier teilen.',
     'quote_gone': 'Nachricht nicht mehr verfügbar', 'crew': 'Deine Crew', 'min2': 'Mindestens 2 Zeichen.', 'find_ph': 'Name oder @nutzername', 'tray': 'Sticker und Events', 'empty_t': 'Noch keine Chats', 'empty_p': 'Hier schreibst du mit Ravern, zum Beispiel mit Leuten, die zum selben Event gehen wie du.', 'find_ravers': 'Raver suchen', 'sugg_ev': 'Gehen auch zu deinen Events', 'goes_too': 'geht auch zu {e}', 'say_hi': 'Hallo sagen', 'hint': 'Tipp: Halt einen Chat gedrückt, dann kannst du ihn anpinnen, stummschalten oder archivieren.', 'hint_ok': 'Verstanden',
@@ -78,7 +77,7 @@ const Map<String, Map<String, String>> _m = {
     'edited': 'Edited', 'unsend': 'Unsend', 'unsend_q': 'Unsend this message for everyone?', 'unsent': 'Message unsent',
     'report': 'Report', 'sent': 'Sent', 'sending': 'Sending …', 'img': 'Photo', 'img_send': 'Send photo',
     'img_cam': 'Camera', 'img_gal': 'Gallery', 'img_err': 'Couldn’t send the photo.', 'voice': 'Voice message',
-    'voice_play': 'Tap to play', 'rec_on': 'Recording', 'rec_del': 'Delete recording', 'rec_send': 'Send voice message', 'rec_rec': 'Record voice message', 'mic_no': 'No microphone access. You can allow it in your phone settings.', 'rec_err': 'Couldn’t send the voice message.', 'voice_err': 'This voice message can’t be played here.', 'dict': 'Dictate', 'dict_on': 'Listening …', 'dict_no': 'Dictation doesn’t work on this phone right now.', 'dict_note': 'Dictation uses your phone’s speech recognition (Apple or Google). We don’t store any of it.', 'gal': 'Photo from gallery', 'gif_t': 'GIFs', 'gif_ph': 'Search GIPHY', 'gif_none': 'No GIFs found.', 'gif_err': 'Couldn’t load GIFs.', 'gif_by': 'Powered by GIPHY · searches go to GIPHY (USA)', 'cancel': 'Cancel', 'info': 'Chat info', 'media': 'Shared photos',
+    'voice_play': 'Tap to play', 'rec_on': 'Recording', 'rec_del': 'Delete recording', 'rec_send': 'Send voice message', 'rec_rec': 'Record voice message', 'mic_no': 'No microphone access. You can allow it in your phone settings.', 'rec_err': 'Couldn’t send the voice message.', 'voice_err': 'This voice message can’t be played here.', 'gal': 'Photo from gallery', 'gif_t': 'GIFs', 'gif_ph': 'Search GIPHY', 'gif_none': 'No GIFs found.', 'gif_err': 'Couldn’t load GIFs.', 'gif_by': 'Powered by GIPHY · searches go to GIPHY (USA)', 'cancel': 'Cancel', 'info': 'Chat info', 'media': 'Shared photos',
     'find': 'Search in chat', 'find_none': 'Nothing found.', 'people': 'People', 'msgs': 'Messages', 'sugg': 'Suggestions',
     'events': 'Events', 'ev_none': 'Save events or tap “I’m going”, then you can share them here.',
     'quote_gone': 'Message no longer available', 'crew': 'Your crew', 'min2': 'At least 2 characters.', 'find_ph': 'Name or @username', 'tray': 'Stickers and events', 'empty_t': 'No chats yet', 'empty_p': 'This is where you message ravers, for example people going to the same event as you.', 'find_ravers': 'Find ravers', 'sugg_ev': 'Also going to your events', 'goes_too': 'also going to {e}', 'say_hi': 'Say hi', 'hint': 'Tip: press and hold a chat to pin, mute or archive it.', 'hint_ok': 'Got it',
@@ -1480,10 +1479,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   rec.AudioRecorder? _recorder;
   DateTime? _recStart;
   Timer? _recTimer;
-  // Spracheingabe (Diktieren)
-  stt.SpeechToText? _stt;
-  bool _dict = false;
-  String _dictBase = '';
   static const _emojis = ['❤️', '🔥', '😂', '😮', '🙌', '👍'];
 
   int get _cid => widget.conversationId;
@@ -1564,7 +1559,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         if (f != null) File(f).delete().catchError((_) => File(f));
       }).catchError((_) => null).whenComplete(r.dispose);
     }
-    _stt?.stop();
     _VoicePlayer.stop();
     if (_rt != null) sb.removeChannel(_rt!);
     if (_typ != null) sb.removeChannel(_typ!);
@@ -1849,7 +1843,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   // ------------------------------------------------ Sprachnachricht (wie Instagram: Mülleimer, Welle, Zeit, Senden)
   Future<void> _startRec() async {
     if (v36 != true || _sending || _recorder != null) return;
-    if (_dict) await _stopDict();
     final r = rec.AudioRecorder();
     try {
       if (!await r.hasPermission()) {
@@ -1970,60 +1963,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       }
     }
     if (mounted) setState(() => _sending = false);
-  }
-
-  // ------------------------------------------------ Spracheingabe: Spracherkennung des Handys schreibt ins Textfeld
-  Future<void> _toggleDict() async {
-    if (_dict) return _stopDict();
-    final s = _stt ??= stt.SpeechToText();
-    bool ok = false;
-    try {
-      ok = await s.initialize(
-        onStatus: (st) {
-          if ((st == 'done' || st == 'notListening') && mounted && _dict) setState(() => _dict = false);
-        },
-        onError: (_) {
-          if (mounted && _dict) setState(() => _dict = false);
-        },
-      );
-    } catch (e) {
-      debugPrint('speech init failed: $e');
-    }
-    if (!mounted) return;
-    if (!ok) {
-      toast(context, mt('dict_no'));
-      return;
-    }
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool('dict_ok') != true) {
-      await prefs.setBool('dict_ok', true);
-      if (mounted) toast(context, mt('dict_note'));
-    }
-    _dictBase = _ctrl.text.trim();
-    setState(() => _dict = true);
-    try {
-      await s.listen(
-        onResult: (r) {
-          final w = r.recognizedWords.trim();
-          var txt = _dictBase.isEmpty ? w : (w.isEmpty ? _dictBase : '$_dictBase $w');
-          if (txt.length > 2000) txt = txt.substring(0, 2000);
-          _ctrl.value = TextEditingValue(text: txt, selection: TextSelection.collapsed(offset: txt.length));
-        },
-        localeId: appLang == 'de' ? 'de_DE' : 'en_US',
-        listenFor: const Duration(minutes: 1),
-        pauseFor: const Duration(seconds: 4),
-      );
-    } catch (e) {
-      debugPrint('speech listen failed: $e');
-      if (mounted) setState(() => _dict = false);
-    }
-  }
-
-  Future<void> _stopDict() async {
-    try {
-      await _stt?.stop();
-    } catch (_) {}
-    if (mounted) setState(() => _dict = false);
   }
 
   /// Ein Emoji pro Person und Nachricht, nochmal dasselbe nimmt es weg.
@@ -2678,7 +2617,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     );
   }
 
-  /// Eingabe wie bei Instagram: Pille mit Kamera-Kreis links, rechts Spracheingabe, Mikrofon, Galerie, Sticker;
+  /// Eingabe wie bei Instagram: Pille mit Kamera-Kreis links, rechts Mikrofon, Galerie, Sticker;
   /// sobald Text da ist, steht dort „Senden“.
   Widget _inputBar() {
     if (_recorder != null) return _recBar();
@@ -2733,7 +2672,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => _send(),
               decoration: InputDecoration(
-                hintText: _dict ? mt('dict_on') : t('chat_ph'),
+                hintText: t('chat_ph'),
                 hintStyle: body(15.5, color: const Color(0xFF9A978F)),
                 counterText: '',
                 border: InputBorder.none,
@@ -2745,7 +2684,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               ),
             ),
           ),
-          if (_dict || (!typing && !editing)) ico(Icons.keyboard_voice_outlined, mt('dict'), _toggleDict, on: _dict),
           if (!typing && media) ico(Icons.mic_none, mt('rec_rec'), _sending ? null : _startRec),
           if (!typing && media) ico(Icons.photo_outlined, mt('gal'), _sending ? null : () => _pickImage('gal')),
           if (!typing && !editing) ico(Icons.sticky_note_2_outlined, mt('tray'), _sending ? null : _tray),
