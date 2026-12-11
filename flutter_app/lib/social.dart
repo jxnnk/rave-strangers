@@ -560,11 +560,11 @@ class MsgBody extends StatelessWidget {
     final e = m == null ? null : store.events.where((x) => x.id == int.parse(m.group(1)!)).firstOrNull;
     if (e == null) {
       return m != null
-          ? Text(t('event_gone'), style: body(15.5, color: me ? C.ink : C.text))
-          : LinkText(text, style: body(15.5, color: me ? C.ink : C.text));
+          ? Text(t('event_gone'), style: body(15.5, color: me ? Colors.white : C.text))
+          : LinkText(text, style: body(15.5, color: me ? Colors.white : C.text));
     }
     final v = store.venues[e.venueId];
-    final fg = me ? C.ink : C.text;
+    final fg = me ? Colors.white : C.text;
     return InkWell(
       onTap: () => onEvent(e.id),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

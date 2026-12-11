@@ -826,3 +826,129 @@ mark{background:none;color:var(--accent);font-weight:700}
 .sendbar .stkbtn:hover,.sendbar .ibtn:hover{color:var(--text)}
 .sendbar .ibtn{color:var(--muted)}
 .sendbar #msg-b{font-size:1rem;padding:15px 12px}
+
+/* ---------- Chat im Instagram-Layout (.chatwrap.ig): runde Blasen, Verlauf, Pillen-Eingabe ---------- */
+.chatwrap.ig{--ig-other:#26262a;--ig-r:22px;--ig-s:6px}
+.chatwrap.ig .chathead{gap:6px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.chatwrap.ig .chathead .cback{width:40px;height:40px;border:0;background:none;color:var(--text)}
+.chatwrap.ig .chathead .cback svg,.chatwrap.ig .chathead .ibtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chatwrap.ig .chathead .chwho{border:0;background:none;padding:2px 6px 2px 0;gap:10px}
+.chatwrap.ig .chathead .chwho::after{display:none}
+.chatwrap.ig .chathead .chwho .av{border-radius:50%}
+.chatwrap.ig .chathead .chwho strong{font-size:1rem;font-weight:700}
+.chatwrap.ig .chathead .chwho small{font-size:0.75rem}
+.chatwrap.ig .chathead .ibtn{border:0;background:none;margin-left:auto}
+.chatwrap.ig .av,.chatwrap.ig .mav img{border-radius:50%}
+.chatwrap.ig .chintro{border-bottom:0;padding:34px 0 26px}
+.chatwrap.ig .chintro .btn{border-radius:10px;background:var(--ig-other);border-color:var(--ig-other);font-weight:700}
+.chatwrap.ig .tsep::before,.chatwrap.ig .tsep::after{display:none}
+.chatwrap.ig .tsep{justify-content:center;margin:22px 0 10px}
+.chatwrap.ig .tsep span{font-weight:600;font-size:0.71875rem;color:var(--muted)}
+.chatwrap.ig .mrow{gap:8px;margin-top:2px}
+.chatwrap.ig .mrow.gf{margin-top:8px}
+.chatwrap.ig .mcol{max-width:min(72%,460px)}
+/* Blasen: 22px rund, innen an Folgeblasen kleiner Radius (wie Instagram) */
+.chatwrap.ig .msg{border-radius:var(--ig-r);padding:9px 14px;background:var(--ig-other);color:var(--text)}
+.chatwrap.ig .msg p{font-size:0.96875rem;line-height:1.32}
+.chatwrap.ig .mrow:not(.me) .msg{border-top-left-radius:var(--ig-s);border-bottom-left-radius:var(--ig-s)}
+.chatwrap.ig .mrow:not(.me).gf .msg{border-top-left-radius:var(--ig-r)}
+.chatwrap.ig .mrow:not(.me).gl .msg{border-bottom-left-radius:var(--ig-r)}
+.chatwrap.ig .mrow.me .msg{border-top-right-radius:var(--ig-s);border-bottom-right-radius:var(--ig-s)}
+.chatwrap.ig .mrow.me.gf .msg{border-top-right-radius:var(--ig-r)}
+.chatwrap.ig .mrow.me.gl .msg{border-bottom-right-radius:var(--ig-r)}
+/* eigene Blasen: Verlauf über die ganze Bildschirmhöhe, jede Blase zeigt ihren Ausschnitt (Instagram-Effekt) */
+.chatwrap.ig .msg.me{color:#fff;background:linear-gradient(180deg,#ff6a3d 0%,#ff2b1c 45%,#c2140b 100%) fixed;background-color:#e0241a}
+.chatwrap.ig .msg.me p,.chatwrap.ig .msg.me .mlink{color:#fff}
+.chatwrap.ig .msg.me .vplay{background:#fff;color:#c2140b}
+.chatwrap.ig .msg.bare,.chatwrap.ig .msg.me.bare{background:none!important;padding:2px 0}
+.chatwrap.ig .msg .mimg,.chatwrap.ig .msg .mimg img,.chatwrap.ig .msg .gifmsg{border-radius:18px;overflow:hidden}
+.chatwrap.ig .msg.del{border-radius:var(--ig-r)!important}
+.chatwrap.ig .mquote{border:0;border-radius:16px;background:rgba(255,255,255,.06);padding:7px 12px;margin-bottom:-6px;padding-bottom:12px}
+.chatwrap.ig .mrow.me .mquote{border:0}
+/* Reaktionen: kleine Pille, die unten an der Blase hängt */
+.chatwrap.ig .mcol .reacts{margin:-8px 0 2px 10px;position:relative;z-index:1}
+.chatwrap.ig .mrow.me .mcol .reacts{margin:-8px 10px 2px 0}
+.chatwrap.ig .rchip{border:2px solid var(--bg);background:var(--ig-other);border-radius:999px;padding:0 6px;font-size:0.8125rem;line-height:20px}
+.chatwrap.ig .rchip.on{border-color:var(--bg);background:#3a3a40}
+.chatwrap.ig .mcol .seen{margin:4px 2px 0}
+.chatwrap.ig .tdots{border-radius:var(--ig-r);background:var(--ig-other)}
+.chatwrap.ig .mrow.hl .msg{outline:0;box-shadow:0 0 0 2px var(--text)}
+/* Eingabe: Pille mit Kamera-Kreis links, Symbole rechts, „Senden“ sobald Text da ist */
+.chatwrap.ig .sendwrap{background:linear-gradient(to top,var(--bg) 70%,rgba(17,17,19,0));-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:10px}
+.chatwrap.ig .sendbar{border:0;border-radius:26px;background:var(--ig-other);padding:5px 6px 5px 5px;min-height:52px;gap:2px}
+.chatwrap.ig .sendbar:focus-within{border:0;box-shadow:none}
+.chatwrap.ig .sendbar input{padding:10px 8px 10px 10px;font-size:0.96875rem}
+.chatwrap.ig .sendbar input::placeholder{color:#9a978f}
+.chatwrap.ig .camb{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;padding:0}
+.chatwrap.ig .camb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.chatwrap.ig .sendbar .ibtn{width:38px;height:40px;border:0;background:none;border-radius:50%;color:var(--text)}
+.chatwrap.ig .sendbar .ibtn svg{width:25px;height:25px;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.chatwrap.ig .sendbar .ibtn:hover{background:rgba(255,255,255,.06)}
+.chatwrap.ig .sendbar .stkb[aria-expanded=true]{color:var(--accent)}
+.chatwrap.ig .sendbar .sbtn{color:var(--accent);font-weight:700;padding:8px 14px 8px 8px}
+/* Aufnahme wie bei Instagram: Mülleimer, Welle, Zeit, Senden */
+.chatwrap.ig .recbar{border:0;border-radius:26px;background:var(--accent);color:#fff;padding:6px;min-height:52px;gap:10px}
+.chatwrap.ig .recx,.chatwrap.ig .recsend{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;cursor:pointer;padding:0}
+.chatwrap.ig .recx{background:rgba(0,0,0,.22);color:#fff}
+.chatwrap.ig .recsend{background:#fff;color:var(--accent)}
+.chatwrap.ig .recx svg,.chatwrap.ig .recsend svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chatwrap.ig .recwave{flex:1;display:flex;align-items:center;gap:3px;height:28px;overflow:hidden}
+.chatwrap.ig .recwave i{flex:1;min-width:2px;max-width:4px;height:30%;border-radius:2px;background:#fff;animation:recw .9s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes recw{50%{height:95%}}
+.chatwrap.ig .rect{font-variant-numeric:tabular-nums;font-weight:700;margin-right:2px}
+.chatwrap.ig .tray{border:0;border-radius:20px;background:#1f1f23;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+.chatwrap.ig .traytabs button[aria-selected=true]{border-radius:999px}
+.chatwrap.ig .ctxbar{border:0;border-radius:18px 18px 0 0;background:#1f1f23}
+.chatwrap.ig .ctxbar+.sendbar{border-top-left-radius:0;border-top-right-radius:0}
+.chatwrap.ig .ice .chip{border-radius:999px}
+@media (prefers-reduced-motion:reduce){.chatwrap.ig .recwave i{animation:none}}
+.chatwrap.ig .chathead{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.chatwrap.ig .avw .av{line-height:1}
+@media (max-width:720px){body.chatpage header.top,body.chatpage .banner{display:none}body.chatpage .chatwrap.ig .chathead{top:0}}
+.chatwrap.ig .chwho span.av{display:inline-grid;flex-direction:initial}
+.chatwrap.ig .chwho span.avw{display:inline-block}
+
+/* ---------- Connect / Postfach im Instagram-Layout (.inbox.ig) ---------- */
+.inbox.ig{--ig-other:#26262a}
+.inbox.ig .mhead{padding:6px 0 2px}
+.inbox.ig .mhead h1{font-family:var(--body,inherit);font-size:1.375rem;font-weight:800;letter-spacing:0;text-transform:none;margin:0;display:flex;align-items:center;gap:6px}
+.inbox.ig .mhead h1 .mh-handle::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-4px) rotate(45deg);opacity:0}
+.inbox.ig .mhead .ibtn{border:0;background:none;width:44px;height:44px}
+.inbox.ig .mhead .ibtn svg{width:26px;height:26px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inbox.ig .msearch{margin:12px 0 0}
+.inbox.ig .msearch input{border:0;border-radius:12px;background-color:var(--ig-other);padding:11px 14px 11px 40px;min-height:44px}
+.inbox.ig .msearch input:focus{box-shadow:0 0 0 1px var(--line-2)}
+/* Notizen-Reihe */
+.crewrow.ig{gap:4px;padding:14px 2px 6px}
+.crewrow.ig .crew{position:relative;width:84px;gap:6px;padding:0 2px 4px;color:var(--text);text-decoration:none}
+.crewrow.ig .cnote{display:block;align-self:center;max-width:82px;min-height:30px;margin-bottom:-14px;z-index:2;padding:6px 9px;border-radius:14px;background:#2f2f34;color:var(--text);font-size:0.6875rem;line-height:1.25;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;box-shadow:0 2px 8px rgba(0,0,0,.35);position:relative}
+.crewrow.ig .cnote::after{content:"";position:absolute;left:24px;bottom:-5px;width:9px;height:9px;border-radius:50%;background:#2f2f34}
+.crewrow.ig .cnote.empty{visibility:hidden}
+.crewrow.ig .av,.crewrow.ig .cplus,.crewrow.ig .evav{border-radius:50%}
+.crewrow.ig .av{border:0}
+.crewrow.ig .avw .od{width:16px;height:16px;border:3px solid var(--bg);right:2px;bottom:2px}
+.crewrow.ig .cplus{display:grid;place-items:center;width:64px;height:64px;background:var(--ig-other);color:var(--text);font-size:2rem;font-weight:300;line-height:1}
+.crewrow.ig .evav.ring{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.crewrow.ig .cn{font-size:0.75rem;color:var(--muted);max-width:80px}
+.crewrow.ig .crew:hover .cn{color:var(--text)}
+/* Abschnitt „Nachrichten · Anfragen“ */
+.inbox.ig .msec{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 4px}
+.inbox.ig .msec h2{font-family:inherit;font-size:1rem;font-weight:800;text-transform:none;letter-spacing:0;margin:0}
+.inbox.ig .mreq{font-size:0.9375rem;font-weight:600;color:var(--muted)}
+.inbox.ig .mreq.on{color:var(--accent)}
+/* Chat-Zeilen: runde Bilder, fette Schrift bei Ungelesenem, Punkt rechts */
+.inbox.ig .crow{border-radius:0}
+.inbox.ig .crow:hover{background:rgba(255,255,255,.03)}
+.inbox.ig .crow .cmain{gap:13px;padding:8px 2px}
+.inbox.ig .crow .av,.inbox.ig .crow .evav{border-radius:50%;border:0}
+.inbox.ig .crow strong{font-weight:500;font-size:0.9375rem}
+.inbox.ig .crow p{font-size:0.84375rem}
+.inbox.ig .crow.un strong{font-weight:800}
+.inbox.ig .crow.un p{color:var(--text);font-weight:700}
+.inbox.ig .udot{width:9px;height:9px}
+.inbox.ig .mhint{border:0;border-radius:12px;background:var(--ig-other);margin:8px 0 6px}
+.inbox.ig .mline-link{border:0;color:var(--muted);font-weight:600}
+.inbox.ig .mempty{border-radius:16px}
+.inbox.ig .mempty .btn,.inbox.ig .crow .btn{border-radius:10px}
+.inbox.ig .tag{border-radius:6px}
+.crewrow.ig.nonotes .cnote{display:none}.crewrow.ig.nonotes{padding-top:16px}

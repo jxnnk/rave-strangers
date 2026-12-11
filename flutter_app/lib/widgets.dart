@@ -172,7 +172,8 @@ class Avatar extends StatelessWidget {
   final String name;
   final double size;
   final String? url; // profiles.avatar_url (Supabase Storage), falls vorhanden
-  const Avatar(this.name, {super.key, this.size = 40, this.url});
+  final bool round; // rund wie bei Instagram (Chat und Postfach), sonst eckig wie im Rest der App
+  const Avatar(this.name, {super.key, this.size = 40, this.url, this.round = false});
   @override
   Widget build(BuildContext context) {
     final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
@@ -184,7 +185,9 @@ class Avatar extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       clipBehavior: Clip.hardEdge,
-      decoration: BoxDecoration(color: C.surface2, border: Border.all(color: C.line2)),
+      decoration: round
+          ? const BoxDecoration(color: C.surface2, shape: BoxShape.circle)
+          : BoxDecoration(color: C.surface2, border: Border.all(color: C.line2)),
       child: (u == null || u.isEmpty)
           ? letters
           : Image.network(

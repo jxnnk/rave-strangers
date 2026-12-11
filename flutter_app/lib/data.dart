@@ -13,6 +13,9 @@ const sbUrl = 'https://wnmxloykrnbrpvzxhnsb.supabase.co';
 const sbKey = 'sb_publishable_4vHWXBP7d04RUXs7lOQ9nA_yys9gxdN';
 const webUrl = 'https://jxnnk.github.io/rave-strangers/';
 // Rechtstexte (statisch in app/legal/, auch als URLs für App Store Connect).
+/// Öffentlicher GIPHY-API-Key (developers.giphy.com) für das GIF-Fach im Chat. Leer = kein GIF-Fach.
+/// Trägt nur Jannik ein (CLAUDE.md Regel 6), derselbe Key wie GIPHY_KEY in app/app.js.
+const giphyKey = '';
 const privacyUrl = '${webUrl}legal/datenschutz.html';
 const termsUrl = '${webUrl}legal/nutzungsbedingungen.html';
 const imprintUrl = '${webUrl}legal/impressum.html';
