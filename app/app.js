@@ -2296,7 +2296,7 @@ function viewAdmin(){
 var ML=null, MLDIV=null, MLREADY=false, MLFAIL=false, MLWANT=null;
 var DE_BOUNDS=[[5.6,47.1],[15.3,55.1]];
 var HOME={lon:6.9603,lat:50.9375,z:11.5}; /* Startstadt Köln: Karte startet hier, solange kein Standort freigegeben ist */
-var MAPSTYLE='https://tiles.openfreemap.org/styles/positron';
+var MAPSTYLE='https://tiles.openfreemap.org/styles/liberty';
 function mapEvents(){ return EVENTS.filter(function(e){ return inWindow(e) && (!S.genre || e.genres.indexOf(S.genre)>-1); }).sort(function(a,b){ return a.off-b.off; }); }
 function venueEvents(id,list){ return (list||mapEvents()).filter(function(e){ return e.v===id; }); }
 function evCountLabel(n){ return n===1?t('ev_one'):t('ev_many',{n:n}); }
@@ -2393,23 +2393,18 @@ function venueGeo(){
   }).filter(Boolean)};
 }
 /* Turn the light "positron" style into a steel-grey night map (not pitch black). */
-function greyStyle(st){
-  var C={bg:'#2a2a2f',water:'#1b1d22',green:'#2f3133',build:'#34343a',road:'#45454d',major:'#56565f',rail:'#3c3c44',border:'#77767c',text:'#bdbab3',halo:'#2a2a2f'};
+/* Farbige Karte (OpenFreeMap „Liberty“). Wir ändern nur die Ortsnamen auf die App-Sprache (Deutschland, Niedersachsen …),
+   Rückfall: Name vor Ort. */
+function localStyle(st){
   (st.layers||[]).forEach(function(l){
-    var id=l.id, p=l.paint=l.paint||{};
-    if(l.type==='background') p['background-color']=C.bg;
-    else if(l.type==='fill'){ p['fill-color']=/water|ocean|lake|river/.test(id)?C.water:/build/.test(id)?C.build:/park|wood|forest|grass|landcover|landuse/.test(id)?C.green:C.bg; delete p['fill-pattern']; p['fill-outline-color']=p['fill-color']; }
-    else if(l.type==='line'){ p['line-color']=/water|river|stream|canal/.test(id)?C.water:/boundary|admin/.test(id)?C.border:/rail|transit/.test(id)?C.rail:/motorway|trunk|primary/.test(id)?C.major:C.road; }
-    else if(l.type==='symbol'&&l.layout&&l.layout['text-field']){ p['text-color']=/water/.test(id)?'#6d7480':C.text; p['text-halo-color']=C.halo; p['text-halo-width']=1.2;
-      /* place names in the app language (Deutschland, Niedersachsen …), fallback: local name */
-      if(JSON.stringify(l.layout['text-field']).indexOf('name')>=0) l.layout['text-field']=S.lang==='de'
+    if(l.type==='symbol'&&l.layout&&l.layout['text-field']&&JSON.stringify(l.layout['text-field']).indexOf('name')>=0&&!/shield|ref|housenum/.test(l.id))
+      l.layout['text-field']=S.lang==='de'
         ?['coalesce',['get','name:de'],['get','name_de'],['get','name']]
-        :['coalesce',['get','name:en'],['get','name_en'],['get','name']]; }
-    else if(l.type==='fill-extrusion'){ p['fill-extrusion-color']=C.build; }
+        :['coalesce',['get','name:en'],['get','name_en'],['get','name']];
   });
   return st;
 }
-var FALLBACK_STYLE={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#2a2a2f'}}]};
+var FALLBACK_STYLE={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#f2efe9'}}]};
 function loadML(cb){
   if(window.maplibregl) return cb();
   var css=document.createElement('link'); css.rel='stylesheet'; css.href='vendor/maplibre-gl.css'; document.head.appendChild(css);
@@ -2456,7 +2451,7 @@ function createMap(){
       ['pointerdown','wheel','touchstart','keydown'].forEach(function(n){ MLDIV.addEventListener(n,function(){ MLTOUCHED=true; },{passive:true}); });
     }catch(err){ MLFAIL=true; ML=null; mountMap(); }
   };
-  fetch(MAPSTYLE).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(st){ go(greyStyle(st)); }).catch(function(){ go(FALLBACK_STYLE); });
+  fetch(MAPSTYLE).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(st){ go(localStyle(st)); }).catch(function(){ go(FALLBACK_STYLE); });
 }
 function mountMap(){
   var slot=document.getElementById('mapslot'); if(!slot) return;

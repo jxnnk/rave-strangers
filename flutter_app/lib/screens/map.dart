@@ -23,21 +23,6 @@ class _MapScreenState extends State<MapScreen> {
   double _zoom = 5.5;
 
   /// City name + centre of its venues. At low zoom only cities with several clubs, to keep it calm.
-  List<(String, LatLng)> _cityLabels() {
-    final acc = <String, List<double>>{};
-    for (final v in store.venues.values) {
-      if (v.city.isEmpty || v.city.contains('(')) continue;
-      final a = acc.putIfAbsent(v.city, () => [0, 0, 0]);
-      a[0] += v.lat;
-      a[1] += v.lon;
-      a[2] += 1;
-    }
-    final minN = _zoom < 6.5 ? 8 : (_zoom < 8 ? 4 : (_zoom < 10 ? 2 : 1));
-    return [
-      for (final e in acc.entries)
-        if (e.value[2] >= minN) (e.key, LatLng(e.value[0] / e.value[2], e.value[1] / e.value[2]))
-    ];
-  }
   final _apple = GlobalKey<AppleMapLayerState>();
   // iPhone/iPad: native Apple Maps. Android (and everything else): OpenStreetMap.
   bool get _useApple => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
@@ -152,29 +137,13 @@ class _MapScreenState extends State<MapScreen> {
               },
             ),
             children: [
-              // Esri "Dark Gray Canvas": free, no API key, dark base + separate label layer
+              // Esri "World Street Map": farbige Karte mit Straßen- und Ortsnamen, frei, ohne API-Key
               TileLayer(
                 urlTemplate:
-                    'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+                    'https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
                 maxNativeZoom: 16,
                 userAgentPackageName: 'de.ravestrangers.rave_strangers',
               ),
-              // Esri's label layer is English only ("Germany", "Lower Saxony"), so we draw our own
-              // city names in the local spelling from our venues instead.
-              if (_zoom >= 5.5 && _zoom < 12.5)
-                MarkerLayer(markers: [
-                  for (final c in _cityLabels())
-                    Marker(
-                      point: c.$2,
-                      width: 160,
-                      height: 22,
-                      child: IgnorePointer(
-                        child: Text(c.$1,
-                            textAlign: TextAlign.center,
-                            style: body(_zoom < 8 ? 12 : 13.5, color: const Color(0xFF9A968F), weight: FontWeight.w600)),
-                      ),
-                    ),
-                ]),
               if (_names)
                 MarkerLayer(markers: [
                   for (final v in vs)
@@ -189,8 +158,10 @@ class _MapScreenState extends State<MapScreen> {
                           child: Text(v.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: body(12.5, weight: FontWeight.w700).copyWith(
-                                  shadows: const [Shadow(color: Color(0xFF1A1A1D), blurRadius: 3)])),
+                              style: body(12.5, color: C.bg, weight: FontWeight.w700).copyWith(shadows: const [
+                                Shadow(color: Colors.white, blurRadius: 3),
+                                Shadow(color: Colors.white, blurRadius: 6),
+                              ])),
                         ),
                       ),
                     ),
