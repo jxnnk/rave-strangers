@@ -20,6 +20,10 @@ dependencies:
   qr_flutter: ^4.1.0
   geolocator: ^13.0.2 # 'Meine Stadt finden' (one-time, coarse)
   image_picker: ^1.1.2 # Profilbild aus der Galerie
+  record: ^6.1.1 # Sprachnachrichten im Chat aufnehmen (AAC/m4a)
+  audioplayers: ^6.5.0 # Sprachnachrichten im Chat abspielen
+  path_provider: ^2.1.5 # Zwischenablage für die Aufnahme
+  speech_to_text: ^7.3.0 # Spracheingabe (Diktieren) im Chat, Spracherkennung des Handys
 
 dev_dependencies:
   flutter_test:

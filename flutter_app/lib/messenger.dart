@@ -1,6 +1,8 @@
 // Messenger wie Instagram-DMs (DB 036), gleiche Tabellen und Regeln wie die Web-App.
 // Ohne Migration 036 fällt alles auf den alten Stand zurück (my_chats2, nur Text, Sticker, Events).
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -8,8 +10,12 @@ import 'dart:ui' as ui;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:audioplayers/audioplayers.dart' as ap;
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart' as rec;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'data.dart';
@@ -27,7 +33,7 @@ import 'widgets.dart';
 const Map<String, Map<String, String>> _m = {
   'de': {
     'chats': 'Chats', 'search': 'Suchen', 'search_l': 'Chats, Leute und Nachrichten durchsuchen', 'new': 'Neue Nachricht',
-    'req': 'Anfragen', 'req_n': 'Anfragen ({n})', 'req_t': 'Nachrichtenanfragen',
+    'req': 'Anfragen', 'req_n': 'Anfragen ({n})', 'msgs_h': 'Nachrichten', 'find_short': 'Raver finden', 'req_t': 'Nachrichtenanfragen',
     'req_sub': 'Nachrichten von Leuten, denen du nicht folgst. Sie sehen erst, dass du gelesen hast, wenn du annimmst.',
     'req_none': 'Keine Anfragen.', 'req_banner': '{n} möchte dir schreiben. Du folgst der Person nicht.',
     'req_hint': 'Erst wenn du annimmst, sieht die Person, dass du ihre Nachrichten gelesen hast.',
@@ -43,7 +49,7 @@ const Map<String, Map<String, String>> _m = {
     'edited': 'Bearbeitet', 'unsend': 'Zurückziehen', 'unsend_q': 'Nachricht für alle zurückziehen?', 'unsent': 'Nachricht zurückgezogen',
     'report': 'Melden', 'sent': 'Gesendet', 'sending': 'Wird gesendet …', 'img': 'Foto', 'img_send': 'Foto senden',
     'img_cam': 'Kamera', 'img_gal': 'Galerie', 'img_err': 'Foto konnte nicht gesendet werden.', 'voice': 'Sprachnachricht',
-    'voice_play': 'Antippen zum Abspielen', 'cancel': 'Abbrechen', 'info': 'Chat-Infos', 'media': 'Geteilte Fotos',
+    'voice_play': 'Antippen zum Abspielen', 'rec_on': 'Aufnahme läuft', 'rec_del': 'Aufnahme löschen', 'rec_send': 'Sprachnachricht senden', 'rec_rec': 'Sprachnachricht aufnehmen', 'mic_no': 'Kein Zugriff aufs Mikrofon. Du kannst es in den Einstellungen des Handys erlauben.', 'rec_err': 'Sprachnachricht konnte nicht gesendet werden.', 'voice_err': 'Sprachnachricht lässt sich hier nicht abspielen.', 'dict': 'Spracheingabe', 'dict_on': 'Ich höre zu …', 'dict_no': 'Spracheingabe geht auf diesem Handy gerade nicht.', 'dict_note': 'Spracheingabe nutzt die Spracherkennung deines Handys (Apple bzw. Google). Wir speichern davon nichts.', 'gal': 'Foto aus der Galerie', 'gif_t': 'GIFs', 'gif_ph': 'GIPHY durchsuchen', 'gif_none': 'Keine GIFs gefunden.', 'gif_err': 'GIFs konnten nicht geladen werden.', 'gif_by': 'Powered by GIPHY · Suche geht an GIPHY (USA)', 'cancel': 'Abbrechen', 'info': 'Chat-Infos', 'media': 'Geteilte Fotos',
     'find': 'Im Chat suchen', 'find_none': 'Nichts gefunden.', 'people': 'Leute', 'msgs': 'Nachrichten', 'sugg': 'Vorschläge',
     'events': 'Events', 'ev_none': 'Merk dir Events oder sag „Ich gehe hin“, dann kannst du sie hier teilen.',
     'quote_gone': 'Nachricht nicht mehr verfügbar', 'crew': 'Deine Crew', 'min2': 'Mindestens 2 Zeichen.', 'find_ph': 'Name oder @nutzername', 'tray': 'Sticker und Events', 'empty_t': 'Noch keine Chats', 'empty_p': 'Hier schreibst du mit Ravern, zum Beispiel mit Leuten, die zum selben Event gehen wie du.', 'find_ravers': 'Raver suchen', 'sugg_ev': 'Gehen auch zu deinen Events', 'goes_too': 'geht auch zu {e}', 'say_hi': 'Hallo sagen', 'hint': 'Tipp: Halt einen Chat gedrückt, dann kannst du ihn anpinnen, stummschalten oder archivieren.', 'hint_ok': 'Verstanden',
@@ -56,7 +62,7 @@ const Map<String, Map<String, String>> _m = {
   },
   'en': {
     'chats': 'Chats', 'search': 'Search', 'search_l': 'Search chats, people and messages', 'new': 'New message',
-    'req': 'Requests', 'req_n': 'Requests ({n})', 'req_t': 'Message requests',
+    'req': 'Requests', 'req_n': 'Requests ({n})', 'msgs_h': 'Messages', 'find_short': 'Find ravers', 'req_t': 'Message requests',
     'req_sub': 'Messages from people you don’t follow. They only see that you read them once you accept.',
     'req_none': 'No requests.', 'req_banner': '{n} wants to message you. You don’t follow them.',
     'req_hint': 'Only after you accept will they see that you have read their messages.',
@@ -72,7 +78,7 @@ const Map<String, Map<String, String>> _m = {
     'edited': 'Edited', 'unsend': 'Unsend', 'unsend_q': 'Unsend this message for everyone?', 'unsent': 'Message unsent',
     'report': 'Report', 'sent': 'Sent', 'sending': 'Sending …', 'img': 'Photo', 'img_send': 'Send photo',
     'img_cam': 'Camera', 'img_gal': 'Gallery', 'img_err': 'Couldn’t send the photo.', 'voice': 'Voice message',
-    'voice_play': 'Tap to play', 'cancel': 'Cancel', 'info': 'Chat info', 'media': 'Shared photos',
+    'voice_play': 'Tap to play', 'rec_on': 'Recording', 'rec_del': 'Delete recording', 'rec_send': 'Send voice message', 'rec_rec': 'Record voice message', 'mic_no': 'No microphone access. You can allow it in your phone settings.', 'rec_err': 'Couldn’t send the voice message.', 'voice_err': 'This voice message can’t be played here.', 'dict': 'Dictate', 'dict_on': 'Listening …', 'dict_no': 'Dictation doesn’t work on this phone right now.', 'dict_note': 'Dictation uses your phone’s speech recognition (Apple or Google). We don’t store any of it.', 'gal': 'Photo from gallery', 'gif_t': 'GIFs', 'gif_ph': 'Search GIPHY', 'gif_none': 'No GIFs found.', 'gif_err': 'Couldn’t load GIFs.', 'gif_by': 'Powered by GIPHY · searches go to GIPHY (USA)', 'cancel': 'Cancel', 'info': 'Chat info', 'media': 'Shared photos',
     'find': 'Search in chat', 'find_none': 'Nothing found.', 'people': 'People', 'msgs': 'Messages', 'sugg': 'Suggestions',
     'events': 'Events', 'ev_none': 'Save events or tap “I’m going”, then you can share them here.',
     'quote_gone': 'Message no longer available', 'crew': 'Your crew', 'min2': 'At least 2 characters.', 'find_ph': 'Name or @username', 'tray': 'Stickers and events', 'empty_t': 'No chats yet', 'empty_p': 'This is where you message ravers, for example people going to the same event as you.', 'find_ravers': 'Find ravers', 'sugg_ev': 'Also going to your events', 'goes_too': 'also going to {e}', 'say_hi': 'Say hi', 'hint': 'Tip: press and hold a chat to pin, mute or archive it.', 'hint_ok': 'Got it',
@@ -395,6 +401,219 @@ Future<_ChatImg?> _prepareImage(Uint8List raw) async {
 String _mediaPath(int cid, String ext) =>
     '$cid/$myId/${DateTime.now().millisecondsSinceEpoch.toRadixString(36)}${math.Random().nextInt(1 << 30).toRadixString(36)}.$ext';
 
+// ---------------------------------------------------------------- Instagram-Layout: Farben und Formen
+const _igOther = Color(0xFF26262A); // Blasen der anderen und Eingabe-Pille
+const _igGrad = LinearGradient(
+    begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFF6A3D), Color(0xFFFF2B1C), Color(0xFFC2140B)]);
+
+/// 22 px rund, an Folgeblasen derselben Person innen nur 6 px (wie Instagram).
+BorderRadius _igRadius(bool me, bool first, bool last) {
+  const big = Radius.circular(22), small = Radius.circular(6);
+  return me
+      ? BorderRadius.only(topLeft: big, bottomLeft: big, topRight: first ? big : small, bottomRight: last ? big : small)
+      : BorderRadius.only(topRight: big, bottomRight: big, topLeft: first ? big : small, bottomLeft: last ? big : small);
+}
+
+// ---------------------------------------------------------------- Sprachnachrichten abspielen (ein Player für alle)
+class _VoicePlayer {
+  static final ap.AudioPlayer _p = ap.AudioPlayer();
+  static final ValueNotifier<int> tick = ValueNotifier(0);
+  static String? path;
+  static bool playing = false;
+  static Duration pos = Duration.zero, dur = Duration.zero;
+  static bool _init = false;
+
+  static void _setup() {
+    if (_init) return;
+    _init = true;
+    _p.onPlayerStateChanged.listen((st) {
+      playing = st == ap.PlayerState.playing;
+      tick.value++;
+    });
+    _p.onPositionChanged.listen((d) {
+      pos = d;
+      tick.value++;
+    });
+    _p.onDurationChanged.listen((d) {
+      dur = d;
+      tick.value++;
+    });
+    _p.onPlayerComplete.listen((_) {
+      playing = false;
+      pos = Duration.zero;
+      tick.value++;
+    });
+  }
+
+  static Future<void> toggle(BuildContext context, String mediaPath) async {
+    _setup();
+    if (path == mediaPath) {
+      if (playing) {
+        await _p.pause();
+      } else {
+        await _p.resume();
+      }
+      return;
+    }
+    await ensureUrls([mediaPath]);
+    final u = mediaUrl(mediaPath);
+    if (u == null) {
+      if (context.mounted) toast(context, mt('voice_err'));
+      return;
+    }
+    path = mediaPath;
+    pos = Duration.zero;
+    dur = Duration.zero;
+    tick.value++;
+    try {
+      await _p.stop();
+      await _p.play(ap.UrlSource(u));
+    } catch (e) {
+      // z. B. WebM aus dem Browser auf älteren iPhones: dann über den Player des Handys öffnen
+      debugPrint('voice play failed: $e');
+      playing = false;
+      tick.value++;
+      openUrl(u);
+    }
+  }
+
+  static Future<void> stop() async {
+    if (path == null) return;
+    try {
+      await _p.stop();
+    } catch (_) {}
+    path = null;
+    playing = false;
+    tick.value++;
+  }
+}
+
+// ---------------------------------------------------------------- GIFs über GIPHY (nur wenn giphyKey in data.dart steht)
+Future<List<String>> _gifSearch(String q) async {
+  if (giphyKey.isEmpty) return [];
+  final qs = q.trim();
+  final uri = Uri.https('api.giphy.com', '/v1/gifs/${qs.isEmpty ? 'trending' : 'search'}', {
+    'api_key': giphyKey,
+    'limit': '24',
+    'rating': 'pg-13',
+    'bundle': 'messaging_non_clips',
+    if (qs.isNotEmpty) 'q': qs.length > 50 ? qs.substring(0, 50) : qs,
+    if (qs.isNotEmpty) 'lang': appLang,
+  });
+  final client = HttpClient();
+  try {
+    final req = await client.getUrl(uri);
+    final res = await req.close();
+    if (res.statusCode != 200) throw Exception('giphy ${res.statusCode}');
+    final j = jsonDecode(await res.transform(utf8.decoder).join()) as Map<String, dynamic>;
+    final ok = RegExp(r'^[A-Za-z0-9]{4,40}$');
+    return [
+      for (final g in (j['data'] as List? ?? const []))
+        if (g is Map && g['id'] is String && ok.hasMatch(g['id'] as String)) g['id'] as String
+    ];
+  } finally {
+    client.close();
+  }
+}
+
+class _GifPicker extends StatefulWidget {
+  final void Function(String id) onPick;
+  const _GifPicker({required this.onPick});
+  @override
+  State<_GifPicker> createState() => _GifPickerState();
+}
+
+class _GifPickerState extends State<_GifPicker> {
+  final _q = TextEditingController();
+  Timer? _deb;
+  List<String>? _items;
+  bool _err = false;
+
+  @override
+  void initState() {
+    super.initState();
+    gifConsent = true; // wer das GIF-Fach öffnet, lädt GIFs von GIPHY
+    _run('');
+  }
+
+  @override
+  void dispose() {
+    _deb?.cancel();
+    _q.dispose();
+    super.dispose();
+  }
+
+  Future<void> _run(String q) async {
+    setState(() => _err = false);
+    try {
+      final r = await _gifSearch(q);
+      if (mounted && _q.text.trim() == q.trim()) setState(() => _items = r);
+    } catch (e) {
+      debugPrint('gif search failed: $e');
+      if (mounted) setState(() {
+        _err = true;
+        _items = [];
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final it = _items;
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+        child: TextField(
+          controller: _q,
+          style: body(15),
+          textInputAction: TextInputAction.search,
+          onChanged: (v) {
+            _deb?.cancel();
+            _deb = Timer(const Duration(milliseconds: 350), () => _run(v));
+          },
+          decoration: InputDecoration(
+            hintText: mt('gif_ph'),
+            prefixIcon: const Icon(Icons.search, color: C.muted),
+            filled: true,
+            fillColor: _igOther,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+            contentPadding: const EdgeInsets.symmetric(vertical: 10),
+          ),
+        ),
+      ),
+      Expanded(
+        child: it == null
+            ? const Center(child: CircularProgressIndicator())
+            : it.isEmpty
+                ? Center(child: Text(mt(_err ? 'gif_err' : 'gif_none'), style: body(14, color: C.muted)))
+                : GridView.count(
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 4,
+                    crossAxisSpacing: 4,
+                    padding: const EdgeInsets.all(12),
+                    children: [
+                      for (final id in it)
+                        InkWell(
+                          onTap: () => widget.onPick(id),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: Image.network('https://i.giphy.com/media/$id/200w.webp',
+                                fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: _igOther)),
+                          ),
+                        ),
+                    ],
+                  ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+        child: Text(mt('gif_by'), style: body(11.5, color: C.muted)),
+      ),
+    ]);
+  }
+}
+
 // ---------------------------------------------------------------- Kleine Bausteine
 
 /// Text mit anklickbaren Links.
@@ -453,7 +672,7 @@ class AvatarDot extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<int>(
         valueListenable: actTick,
         builder: (_, __, ___) => Stack(clipBehavior: Clip.none, children: [
-          Avatar(name, size: size, url: url),
+          Avatar(name, size: size, url: url, round: true),
           if (isOnline(uid))
             Positioned(
               right: -2,
@@ -477,7 +696,7 @@ class EventTile extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: size,
         height: size,
-        color: C.accent,
+        decoration: const BoxDecoration(color: C.accent, shape: BoxShape.circle),
         alignment: Alignment.center,
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Text('${e.start.day}', style: display(size * 0.42, color: C.ink).copyWith(height: 1)),
@@ -493,7 +712,7 @@ Widget chatAvatar(Map<String, dynamic> c, {double size = 54}) {
     if (e != null) return EventTile(e, size: size);
   }
   final name = chatName(c);
-  if (c['is_group'] == true) return Avatar(name, size: size);
+  if (c['is_group'] == true) return Avatar(name, size: size, round: true);
   final oid = c['other_id'] as String?;
   return AvatarDot(name, size: size, uid: oid, url: c['other_avatar'] as String? ?? store.avatars[oid]);
 }
@@ -766,6 +985,89 @@ class _MessengerHomeState extends State<MessengerHome> {
         ),
       );
 
+  /// Crew-Reihe wie die Notizen bei Instagram: „Raver finden“, deine nächsten Event-Gruppen, dann Leute von deinen Events.
+  /// Die Blase über dem Bild zeigt echte Daten (Event-Gruppe bzw. gemeinsames Event).
+  Widget _crewRow(void Function(Widget) go) {
+    _loadSugg();
+    final evs = store.visibleEvents.where((e) => store.going.contains(e.id)).take(4).toList();
+    final ppl = (_sugg ?? const <Map<String, dynamic>>[]).take(12).toList();
+    final anyNote = evs.isNotEmpty || ppl.any((p) => p['_ev'] != null);
+    Widget item({required Widget pic, required String label, String? note, required VoidCallback onTap, String? sem}) => Semantics(
+          button: true,
+          label: sem ?? label,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              width: 84,
+              child: ExcludeSemantics(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  if (anyNote)
+                    Container(
+                      height: 30,
+                      constraints: const BoxConstraints(maxWidth: 80),
+                      margin: const EdgeInsets.only(bottom: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(color: note == null ? Colors.transparent : const Color(0xFF2F2F34), borderRadius: BorderRadius.circular(14)),
+                      alignment: Alignment.center,
+                      child: note == null
+                          ? null
+                          : Text(note, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: body(10.5).copyWith(height: 1.15)),
+                    ),
+                  pic,
+                  const SizedBox(height: 6),
+                  Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: body(12, color: C.muted)),
+                ]),
+              ),
+            ),
+          ),
+        );
+    return SizedBox(
+      height: anyNote ? 136 : 104,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.only(top: 14),
+        children: [
+          item(
+            pic: Container(
+              width: 64,
+              height: 64,
+              decoration: const BoxDecoration(color: _igOther, shape: BoxShape.circle),
+              child: const Icon(Icons.add, size: 30, color: C.text),
+            ),
+            label: mt('find_short'),
+            onTap: () => go(const NewMessageScreen()),
+          ),
+          for (final e in evs)
+            item(
+              pic: Container(
+                padding: const EdgeInsets.all(2),
+                decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: C.accent, width: 2)),
+                child: EventTile(e, size: 58),
+              ),
+              label: e.title,
+              note: mt('event_group'),
+              sem: '${mt('event_group')}: ${e.title}',
+              onTap: () => openEventGroup(context, e),
+            ),
+          for (final p in ppl)
+            Builder(builder: (context) {
+              final id = p['id'] as String;
+              final name = personName(p);
+              final ev = store.events.where((x) => x.id == p['_ev']).firstOrNull;
+              return item(
+                pic: AvatarDot(name, size: 64, uid: id, url: p['avatar_url'] as String?),
+                label: name.split(' ').first,
+                note: ev?.title,
+                sem: name,
+                onTap: () => openChat(context, id, name),
+              );
+            }),
+        ],
+      ),
+    );
+  }
+
   List<Widget> _empty() {
     final hasEv = store.visibleEvents.any((e) => store.going.contains(e.id));
     _loadSugg();
@@ -886,9 +1188,23 @@ class _MessengerHomeState extends State<MessengerHome> {
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 48),
               children: [
                 Row(children: [
-                  Expanded(child: Semantics(header: true, child: Text(mt('chats').toUpperCase(), style: display(30)))),
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        (store.profile?['handle'] as String?) ?? mt('chats'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: body(22, weight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
                   if (store.user != null)
-                    RsButton(mt('new'), small: true, primary: !empty, icon: Icons.edit_outlined, onTap: () => go(const NewMessageScreen())),
+                    IconButton(
+                      tooltip: mt('new'),
+                      icon: const Icon(Icons.edit_outlined, size: 26),
+                      onPressed: () => go(const NewMessageScreen()),
+                    ),
                 ]),
                 if (store.user == null) ...[
                   const SizedBox(height: 20),
@@ -905,6 +1221,13 @@ class _MessengerHomeState extends State<MessengerHome> {
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
                       hintText: mt('search'),
+                      filled: true,
+                      fillColor: _igOther,
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.line2)),
                       prefixIcon: const Icon(Icons.search, color: C.muted),
                       suffixIcon: searching
                           ? IconButton(
@@ -920,16 +1243,26 @@ class _MessengerHomeState extends State<MessengerHome> {
                   if (searching)
                     ..._results()
                   else ...[
-                    const SizedBox(height: 6),
+                    _crewRow(go),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8, bottom: 2),
+                      child: Row(children: [
+                        Expanded(child: Text(mt('msgs_h'), style: body(16, weight: FontWeight.w800))),
+                        TextButton(
+                          onPressed: () => go(const ChatListScreen(mode: 'requests')),
+                          child: Text(reqs.isNotEmpty ? mt('req_n', {'n': reqs.length}) : mt('req'),
+                              style: body(15, color: reqs.isNotEmpty ? C.accent : C.muted, weight: FontWeight.w600)),
+                        ),
+                      ]),
+                    ),
                     if (nn > 0) _lineLink('${t('inbox_t')} ($nn)', true, () => go(const InboxScreen())),
-                    if (reqs.isNotEmpty) _lineLink(mt('req_n', {'n': reqs.length}), true, () => go(const ChatListScreen(mode: 'requests'))),
                     if (_chats == null) const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator())),
                     if (empty) ..._empty(),
                     if (!_hintSeen && list.isNotEmpty && v36 == true)
                       Container(
                         margin: const EdgeInsets.only(top: 10, bottom: 2),
                         padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
-                        decoration: const BoxDecoration(color: C.surface, border: Border(left: BorderSide(color: C.accent, width: 3))),
+                        decoration: BoxDecoration(color: _igOther, borderRadius: BorderRadius.circular(12)),
                         child: Row(children: [
                           Expanded(child: Text(mt('hint'), style: body(13.5, color: C.muted))),
                           TextButton(
@@ -1143,6 +1476,14 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   String _sig = '';
   Map<String, dynamic>? _reply, _edit;
   int? _hl;
+  // Sprachnachricht aufnehmen
+  rec.AudioRecorder? _recorder;
+  DateTime? _recStart;
+  Timer? _recTimer;
+  // Spracheingabe (Diktieren)
+  stt.SpeechToText? _stt;
+  bool _dict = false;
+  String _dictBase = '';
   static const _emojis = ['❤️', '🔥', '😂', '😮', '🙌', '👍'];
 
   int get _cid => widget.conversationId;
@@ -1215,6 +1556,16 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     _poll?.cancel();
     _loadDeb?.cancel();
     _typTimer?.cancel();
+    _recTimer?.cancel();
+    final r = _recorder;
+    _recorder = null;
+    if (r != null) {
+      r.stop().then((f) {
+        if (f != null) File(f).delete().catchError((_) => File(f));
+      }).catchError((_) => null).whenComplete(r.dispose);
+    }
+    _stt?.stop();
+    _VoicePlayer.stop();
     if (_rt != null) sb.removeChannel(_rt!);
     if (_typ != null) sb.removeChannel(_typ!);
     _ctrl.dispose();
@@ -1426,12 +1777,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     _load();
   }
 
-  Future<void> _pickImage() async {
+  Future<void> _pickImage([String? source]) async {
     if (v36 != true || _sending) return;
-    final src = await showSheet(context, items: [
-      SheetItem('cam', Icons.photo_camera_outlined, mt('img_cam')),
-      SheetItem('gal', Icons.photo_library_outlined, mt('img_gal')),
-    ]);
+    final src = source ??
+        await showSheet(context, items: [
+          SheetItem('cam', Icons.photo_camera_outlined, mt('img_cam')),
+          SheetItem('gal', Icons.photo_library_outlined, mt('img_gal')),
+        ]);
     if (src == null) return;
     XFile? f;
     try {
@@ -1492,6 +1844,186 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       }
     }
     if (mounted) setState(() => _sending = false);
+  }
+
+  // ------------------------------------------------ Sprachnachricht (wie Instagram: Mülleimer, Welle, Zeit, Senden)
+  Future<void> _startRec() async {
+    if (v36 != true || _sending || _recorder != null) return;
+    if (_dict) await _stopDict();
+    final r = rec.AudioRecorder();
+    try {
+      if (!await r.hasPermission()) {
+        r.dispose();
+        if (mounted) toast(context, mt('mic_no'));
+        return;
+      }
+      final dir = await getTemporaryDirectory();
+      final file = '${dir.path}/rs_voice_${DateTime.now().millisecondsSinceEpoch}.m4a';
+      await r.start(const rec.RecordConfig(encoder: rec.AudioEncoder.aacLc, bitRate: 64000, sampleRate: 44100, numChannels: 1),
+          path: file);
+    } catch (e) {
+      debugPrint('record start failed: $e');
+      r.dispose();
+      if (mounted) toast(context, mt('mic_no'));
+      return;
+    }
+    if (!mounted) {
+      r.stop().whenComplete(r.dispose);
+      return;
+    }
+    HapticFeedback.mediumImpact();
+    _VoicePlayer.stop();
+    setState(() {
+      _recorder = r;
+      _recStart = DateTime.now();
+    });
+    _recTimer = Timer.periodic(const Duration(milliseconds: 250), (_) {
+      if (!mounted || _recStart == null) return;
+      if (DateTime.now().difference(_recStart!).inSeconds >= 120) {
+        _stopRec(true);
+      } else {
+        setState(() {});
+      }
+    });
+  }
+
+  Future<void> _stopRec(bool send) async {
+    final r = _recorder, t0 = _recStart;
+    if (r == null || t0 == null) return;
+    _recTimer?.cancel();
+    setState(() {
+      _recorder = null;
+      _recStart = null;
+    });
+    String? file;
+    try {
+      file = await r.stop();
+    } catch (e) {
+      debugPrint('record stop failed: $e');
+    }
+    r.dispose();
+    final ms = DateTime.now().difference(t0).inMilliseconds;
+    if (file == null) return;
+    final f = File(file);
+    if (!send || ms < 700) {
+      f.delete().catchError((_) => f);
+      return;
+    }
+    Uint8List bytes;
+    try {
+      bytes = await f.readAsBytes();
+    } catch (e) {
+      debugPrint('record read failed: $e');
+      if (mounted) toast(context, mt('rec_err'));
+      return;
+    } finally {
+      f.delete().catchError((_) => f);
+    }
+    if (bytes.length > 8 * 1024 * 1024 || bytes.isEmpty) {
+      if (mounted) toast(context, mt('rec_err'));
+      return;
+    }
+    await _sendVoice(bytes, math.max(1, math.min(120, (ms / 1000).round())));
+  }
+
+  Future<void> _sendVoice(Uint8List bytes, int dur) async {
+    final path = _mediaPath(_cid, 'm4a');
+    final reply = _reply;
+    final tmp = {
+      'id': -DateTime.now().microsecondsSinceEpoch,
+      'tmp': true,
+      'sender': myId,
+      'kind': 'voice',
+      'body': '🎤',
+      'media_path': path,
+      'media_meta': {'dur': dur},
+      'created_at': DateTime.now().toUtc().toIso8601String()
+    };
+    setState(() {
+      _sending = true;
+      _reply = null;
+      _pend.add(tmp);
+    });
+    _toEnd();
+    try {
+      await sb.storage.from('chat-media').uploadBinary(path, bytes,
+          fileOptions: FileOptions(contentType: 'audio/mp4', cacheControl: '3600', upsert: false));
+      await sb.from('messages').insert({
+        'conversation_id': _cid,
+        'sender': myId,
+        'body': '🎤',
+        'kind': 'voice',
+        'media_path': path,
+        'media_meta': {'dur': dur},
+        if (reply != null) 'reply_to': reply['id'],
+      });
+      HapticFeedback.selectionClick();
+      _pend.remove(tmp);
+      _sig = '';
+      await _load();
+      _toEnd();
+    } catch (e) {
+      debugPrint('voice send failed: $e');
+      if (mounted) {
+        setState(() => _pend.remove(tmp));
+        toast(context, mt('rec_err'));
+      }
+    }
+    if (mounted) setState(() => _sending = false);
+  }
+
+  // ------------------------------------------------ Spracheingabe: Spracherkennung des Handys schreibt ins Textfeld
+  Future<void> _toggleDict() async {
+    if (_dict) return _stopDict();
+    final s = _stt ??= stt.SpeechToText();
+    bool ok = false;
+    try {
+      ok = await s.initialize(
+        onStatus: (st) {
+          if ((st == 'done' || st == 'notListening') && mounted && _dict) setState(() => _dict = false);
+        },
+        onError: (_) {
+          if (mounted && _dict) setState(() => _dict = false);
+        },
+      );
+    } catch (e) {
+      debugPrint('speech init failed: $e');
+    }
+    if (!mounted) return;
+    if (!ok) {
+      toast(context, mt('dict_no'));
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool('dict_ok') != true) {
+      await prefs.setBool('dict_ok', true);
+      if (mounted) toast(context, mt('dict_note'));
+    }
+    _dictBase = _ctrl.text.trim();
+    setState(() => _dict = true);
+    try {
+      await s.listen(
+        onResult: (r) {
+          final w = r.recognizedWords.trim();
+          var txt = _dictBase.isEmpty ? w : (w.isEmpty ? _dictBase : '$_dictBase $w');
+          if (txt.length > 2000) txt = txt.substring(0, 2000);
+          _ctrl.value = TextEditingValue(text: txt, selection: TextSelection.collapsed(offset: txt.length));
+        },
+        localeId: appLang == 'de' ? 'de_DE' : 'en_US',
+        listenFor: const Duration(minutes: 1),
+        pauseFor: const Duration(seconds: 4),
+      );
+    } catch (e) {
+      debugPrint('speech listen failed: $e');
+      if (mounted) setState(() => _dict = false);
+    }
+  }
+
+  Future<void> _stopDict() async {
+    try {
+      await _stt?.stop();
+    } catch (_) {}
+    if (mounted) setState(() => _dict = false);
   }
 
   /// Ein Emoji pro Person und Nachricht, nochmal dasselbe nimmt es weg.
@@ -1682,10 +2214,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: C.surface,
-      shape: const RoundedRectangleBorder(),
+      backgroundColor: const Color(0xFF1F1F23),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => DefaultTabController(
-        length: 2,
+        length: giphyKey.isEmpty ? 2 : 3,
         child: SafeArea(
           child: SizedBox(
             height: MediaQuery.of(ctx).size.height * 0.5,
@@ -1694,7 +2226,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 indicatorColor: C.accent,
                 labelColor: C.text,
                 unselectedLabelColor: C.muted,
-                tabs: [Tab(text: t('stk_t')), Tab(text: mt('events'))],
+                tabs: [Tab(text: t('stk_t')), if (giphyKey.isNotEmpty) Tab(text: mt('gif_t')), Tab(text: mt('events'))],
               ),
               Expanded(
                 child: TabBarView(children: [
@@ -1711,6 +2243,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                         ),
                     ]),
                   ),
+                  if (giphyKey.isNotEmpty)
+                    _GifPicker(onPick: (id) {
+                      Navigator.pop(ctx);
+                      _send('[[gif:$id]]');
+                    }),
                   evs.isEmpty
                       ? Padding(padding: const EdgeInsets.all(18), child: Text(mt('ev_none'), style: body(14, color: C.muted)))
                       : ListView(padding: const EdgeInsets.all(12), children: [
@@ -1901,22 +2438,25 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget _content(Map<String, dynamic> m, bool me, double maxW) {
+  Widget _content(Map<String, dynamic> m, bool me, double maxW, {bool first = true, bool last = true}) {
+    final radius = _igRadius(me, first, last);
     if (m['deleted_at'] != null) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-        decoration: BoxDecoration(border: Border.all(color: C.line2)),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        decoration: BoxDecoration(border: Border.all(color: C.line2), borderRadius: BorderRadius.circular(22)),
         child: Text(mt('unsent'), style: body(14, color: C.muted).copyWith(fontStyle: FontStyle.italic)),
       );
     }
     final kind = m['kind'] as String? ?? 'text';
     if (kind == 'image') return _ChatImage(m, maxW: math.min(260, maxW));
-    if (kind == 'voice') return _VoiceMsg(m, me: me);
+    if (kind == 'voice') return _VoiceMsg(m, me: me, radius: radius);
     final b = m['body'] as String? ?? '';
     final bare = msgIsBare(b);
     return Container(
-      padding: bare ? const EdgeInsets.symmetric(vertical: 2) : const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-      color: bare ? null : (me ? C.accent : C.surface2),
+      padding: bare ? const EdgeInsets.symmetric(vertical: 2) : const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+      decoration: bare
+          ? null
+          : BoxDecoration(color: me ? null : _igOther, gradient: me ? _igGrad : null, borderRadius: radius),
       child: MsgBody(b, me: me, onEvent: _openEvent),
     );
   }
@@ -1960,7 +2500,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       final bubble = GestureDetector(
         onDoubleTap: tmp || del ? null : () => _react(mid, '❤️'),
         onLongPress: tmp || del ? null : () => _msgMenu(m),
-        child: Opacity(opacity: tmp ? 0.6 : 1, child: _content(m, me, w * 0.72)),
+        child: Opacity(opacity: tmp ? 0.6 : 1, child: _content(m, me, w * 0.72, first: first, last: lastG)),
       );
       final col = Column(crossAxisAlignment: me ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
         if (widget.isGroup && !me && first)
@@ -1997,7 +2537,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                           alignment: Alignment.bottomLeft,
                           child: InkWell(
                             onTap: () => openPerson(context, m['sender'] as String),
-                            child: Avatar(personName(p), size: 28, url: p?['avatar_url'] as String?),
+                            child: Avatar(personName(p), size: 28, url: p?['avatar_url'] as String?, round: true),
                           ),
                         )
                       : null,
@@ -2022,9 +2562,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (r == null && e == null) return const SizedBox.shrink();
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 0, 12, 0),
-      padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
-      decoration: const BoxDecoration(
-          color: C.surface, border: Border(top: BorderSide(color: C.line2), left: BorderSide(color: C.line2), right: BorderSide(color: C.line2))),
+      padding: const EdgeInsets.fromLTRB(14, 6, 4, 6),
+      decoration: const BoxDecoration(color: Color(0xFF1F1F23), borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
       child: Row(children: [
         Icon(e != null ? Icons.edit_outlined : Icons.reply, size: 18, color: C.accent),
         const SizedBox(width: 10),
@@ -2076,25 +2615,117 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// Aufnahme-Leiste wie bei Instagram: Mülleimer, Welle, Zeit, Senden.
+  Widget _recBar() {
+    final sec = _recStart == null ? 0 : DateTime.now().difference(_recStart!).inSeconds;
+    final ms = DateTime.now().millisecondsSinceEpoch;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(26)),
+      child: Row(children: [
+        Semantics(
+          button: true,
+          label: mt('rec_del'),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () => _stopRec(false),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: const BoxDecoration(color: Color(0x38000000), shape: BoxShape.circle),
+              child: const Icon(Icons.delete_outline, color: Colors.white, size: 22),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: ExcludeSemantics(
+            child: SizedBox(
+              height: 28,
+              child: Row(children: [
+                for (var i = 0; i < 28; i++)
+                  Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 1.2),
+                      height: 6 + 20 * (0.5 + 0.5 * math.sin(ms / 160 + i * 0.9)).abs(),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(2)),
+                    ),
+                  ),
+              ]),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Text('${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}',
+            style: body(15, color: Colors.white, weight: FontWeight.w700), semanticsLabel: mt('rec_on')),
+        const SizedBox(width: 10),
+        Semantics(
+          button: true,
+          label: mt('rec_send'),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () => _stopRec(true),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+              child: const Icon(Icons.arrow_upward, color: C.accent, size: 22),
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  /// Eingabe wie bei Instagram: Pille mit Kamera-Kreis links, rechts Spracheingabe, Mikrofon, Galerie, Sticker;
+  /// sobald Text da ist, steht dort „Senden“.
   Widget _inputBar() {
+    if (_recorder != null) return _recBar();
     final typing = _ctrl.text.trim().isNotEmpty;
+    final editing = _edit != null;
+    final media = v36 == true && !editing;
+    Widget ico(IconData i, String tip, VoidCallback? onTap, {bool on = false}) => IconButton(
+          tooltip: tip,
+          onPressed: onTap,
+          visualDensity: VisualDensity.compact,
+          style: on ? IconButton.styleFrom(backgroundColor: C.accent) : null,
+          icon: Icon(i, size: 25, color: on ? Colors.white : C.text),
+        );
     return Column(mainAxisSize: MainAxisSize.min, children: [
       _ctxBar(),
       Container(
-        margin: EdgeInsets.fromLTRB(12, _reply != null || _edit != null ? 0 : 6, 12, 10),
-        decoration: BoxDecoration(color: C.surface, border: Border.all(color: C.line2)),
-        child: Row(children: [
-          IconButton(
-            tooltip: mt('tray'),
-            onPressed: _sending ? null : _tray,
-            icon: const Icon(Icons.sticky_note_2_outlined, color: C.muted, size: 22),
-          ),
+        margin: EdgeInsets.fromLTRB(12, _reply != null || editing ? 0 : 6, 12, 10),
+        padding: const EdgeInsets.fromLTRB(5, 5, 6, 5),
+        constraints: const BoxConstraints(minHeight: 52),
+        decoration: BoxDecoration(
+          color: _igOther,
+          borderRadius: _reply != null || editing
+              ? const BorderRadius.vertical(bottom: Radius.circular(26))
+              : BorderRadius.circular(26),
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          if (media)
+            Semantics(
+              button: true,
+              label: mt('img_cam'),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: _sending ? null : () => _pickImage('cam'),
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: const BoxDecoration(color: C.accent, shape: BoxShape.circle),
+                  child: const Icon(Icons.photo_camera, color: Colors.white, size: 21),
+                ),
+              ),
+            ),
           Expanded(
             child: TextField(
               controller: _ctrl,
               focusNode: _focus,
               minLines: 1,
-              maxLines: 4,
+              maxLines: 5,
               maxLength: 2000,
               style: body(15.5),
               cursorColor: C.accent,
@@ -2102,34 +2733,27 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => _send(),
               decoration: InputDecoration(
-                hintText: t('chat_ph'),
+                hintText: _dict ? mt('dict_on') : t('chat_ph'),
+                hintStyle: body(15.5, color: const Color(0xFF9A978F)),
                 counterText: '',
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 filled: false,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+                isDense: true,
+                contentPadding: const EdgeInsets.fromLTRB(12, 11, 8, 11),
               ),
             ),
           ),
-          if (!typing && v36 == true)
-            IconButton(
-              tooltip: mt('img_send'),
-              onPressed: _sending ? null : _pickImage,
-              icon: const Icon(Icons.photo_camera_outlined, color: C.muted),
+          if (_dict || (!typing && !editing)) ico(Icons.keyboard_voice_outlined, mt('dict'), _toggleDict, on: _dict),
+          if (!typing && media) ico(Icons.mic_none, mt('rec_rec'), _sending ? null : _startRec),
+          if (!typing && media) ico(Icons.photo_outlined, mt('gal'), _sending ? null : () => _pickImage('gal')),
+          if (!typing && !editing) ico(Icons.sticky_note_2_outlined, mt('tray'), _sending ? null : _tray),
+          if (typing || editing)
+            TextButton(
+              onPressed: _sending ? null : () => _send(),
+              child: Text(editing ? t('save') : t('send'), style: body(15.5, color: C.accent, weight: FontWeight.w700)),
             ),
-          typing || _edit != null
-              ? TextButton(
-                  onPressed: _sending ? null : () => _send(),
-                  child: Text(_edit != null ? t('save') : t('send'), style: body(15, color: C.accent, weight: FontWeight.w700)),
-                )
-              : v36 == true
-                  ? const SizedBox(width: 6)
-                  : IconButton(
-                  tooltip: t('send_heart'),
-                  onPressed: _sending ? null : () => _send('❤️'),
-                  icon: const Text('❤️', style: TextStyle(fontSize: 22)),
-                    ),
         ]),
       ),
     ]);
@@ -2144,6 +2768,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
+        leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const Icon(Icons.arrow_back_ios_new, size: 22),
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
         title: Semantics(
           button: true,
           label: '${widget.otherName}. ${mt('info')}',
@@ -2331,7 +2960,8 @@ class _ChatImage extends StatelessWidget {
         child: Container(
           width: maxW,
           constraints: const BoxConstraints(maxHeight: 360),
-          decoration: BoxDecoration(color: C.surface2, border: Border.all(color: C.line)),
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(color: C.surface2, borderRadius: BorderRadius.circular(18)),
           child: AspectRatio(aspectRatio: ratio, child: pic),
         ),
       ),
@@ -2356,45 +2986,69 @@ class _PhotoView extends StatelessWidget {
       );
 }
 
-/// Sprachnachricht: Aufnehmen geht (noch) nur im Web, abspielen hier über den Player des Handys.
+/// Sprachnachricht wie bei Instagram: Play-Knopf, Welle mit Fortschritt, Dauer. Spielt direkt in der App.
 class _VoiceMsg extends StatelessWidget {
   final Map<String, dynamic> m;
   final bool me;
-  const _VoiceMsg(this.m, {required this.me});
+  final BorderRadius radius;
+  const _VoiceMsg(this.m, {required this.me, required this.radius});
   @override
   Widget build(BuildContext context) {
     final meta = m['media_meta'] is Map ? Map<String, dynamic>.from(m['media_meta'] as Map) : const <String, dynamic>{};
     final dur = (meta['dur'] as num?)?.round() ?? 0;
-    final fg = me ? C.ink : C.text;
-    return Semantics(
-      button: true,
-      label: '${mt('voice')} ${dur ~/ 60}:${(dur % 60).toString().padLeft(2, '0')}',
-      child: InkWell(
-        onTap: () async {
-          final p = m['media_path'] as String?;
-          if (p == null) return;
-          await ensureUrls([p]);
-          final u = mediaUrl(p);
-          if (u != null) openUrl(u);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          color: me ? C.accent : C.surface2,
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(color: me ? C.ink : C.text, shape: BoxShape.circle),
-              child: Icon(Icons.play_arrow, size: 20, color: me ? C.accent : C.bg),
+    final path = m['media_path'] as String?;
+    final fg = me ? Colors.white : C.text;
+    final seed = ((m['id'] as num?)?.toInt() ?? 0).abs();
+    String fmt(int sec) => '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
+    return ValueListenableBuilder<int>(
+      valueListenable: _VoicePlayer.tick,
+      builder: (context, _, __) {
+        final active = path != null && _VoicePlayer.path == path;
+        final playing = active && _VoicePlayer.playing;
+        final total = active && _VoicePlayer.dur.inMilliseconds > 0 ? _VoicePlayer.dur.inMilliseconds : dur * 1000;
+        final prog = active && total > 0 ? (_VoicePlayer.pos.inMilliseconds / total).clamp(0.0, 1.0) : 0.0;
+        final shown = active && _VoicePlayer.pos > Duration.zero ? _VoicePlayer.pos.inSeconds : dur;
+        return Semantics(
+          button: true,
+          label: '${mt('voice')} ${fmt(dur)}',
+          child: InkWell(
+            borderRadius: radius,
+            onTap: path == null || m['tmp'] == true ? null : () => _VoicePlayer.toggle(context, path),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(8, 8, 14, 8),
+              decoration: BoxDecoration(color: me ? null : _igOther, gradient: me ? _igGrad : null, borderRadius: radius),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(color: me ? Colors.white : C.text, shape: BoxShape.circle),
+                  child: Icon(playing ? Icons.pause : Icons.play_arrow, size: 21, color: me ? const Color(0xFFC2140B) : C.bg),
+                ),
+                const SizedBox(width: 10),
+                SizedBox(
+                  width: 120,
+                  height: 26,
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                    for (var i = 0; i < 24; i++)
+                      Expanded(
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 1),
+                          height: 6.0 + ((seed + i * 37) % 19),
+                          decoration: BoxDecoration(
+                            color: fg.withValues(alpha: (i / 24) < prog ? 1.0 : 0.45),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                  ]),
+                ),
+                const SizedBox(width: 10),
+                Text(fmt(shown), style: body(13, color: fg, weight: FontWeight.w600)),
+              ]),
             ),
-            const SizedBox(width: 10),
-            Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text(mt('voice'), style: body(14, color: fg, weight: FontWeight.w600)),
-              Text('${dur ~/ 60}:${(dur % 60).toString().padLeft(2, '0')} · ${mt('voice_play')}', style: body(12, color: fg)),
-            ]),
-          ]),
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

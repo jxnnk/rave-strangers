@@ -31,9 +31,10 @@ pb UIStatusBarStyle string UIStatusBarStyleLightContent
 # Zweckangaben: ehrlich, sonst Ablehnung nach 5.1.1. Kamera/Mikrofon verlangt Apple, weil image_picker sie technisch enthält.
 pb NSLocationWhenInUseUsageDescription string "Damit wir dir automatisch die Events in der Stadt zeigen, in der du gerade bist, und du dich bei einem Event vor Ort einchecken kannst. Dein Standort wird nie gespeichert. Nur beim Check-in wird er einmal mit der Position des Clubs verglichen."
 pb NSLocationAlwaysAndWhenInUseUsageDescription string "Rave Strngrs nutzt deinen Standort nie im Hintergrund, nur während die App geöffnet ist."
-pb NSPhotoLibraryUsageDescription string "Damit du ein Profilbild aus deiner Galerie auswählen kannst. Nur das gewählte Bild wird hochgeladen."
-pb NSCameraUsageDescription string "Rave Strngrs nutzt die Kamera derzeit nicht. Profilbilder wählst du aus deiner Galerie."
-pb NSMicrophoneUsageDescription string "Rave Strngrs nimmt keinen Ton auf. Die Angabe ist nötig, weil das Foto-Modul technisch auch Videos aufnehmen könnte."
+pb NSPhotoLibraryUsageDescription string "Damit du ein Profilbild oder ein Foto im Chat aus deiner Galerie auswählen kannst. Nur das gewählte Bild wird hochgeladen."
+pb NSCameraUsageDescription string "Damit du im Chat ein Foto aufnehmen und senden kannst. Fotos werden nur gesendet, wenn du es willst."
+pb NSMicrophoneUsageDescription string "Damit du im Chat Sprachnachrichten aufnehmen und Nachrichten diktieren kannst. Aufgenommen wird nur, solange du die Aufnahme bzw. Spracheingabe aktiv nutzt."
+pb NSSpeechRecognitionUsageDescription string "Für die Spracheingabe im Chat: Deine Sprache wird von der Spracherkennung deines iPhones (Apple) in Text umgewandelt. Wir speichern davon nichts."
 plutil -lint "$P"
 
 # 3) App-Icon (1024 px, ohne Transparenz; Xcode erzeugt alle Größen)
