@@ -67,7 +67,7 @@ class _Me extends StatelessWidget {
         if (store.user != null) FollowStats(store.user!.id),
         const SizedBox(height: 12),
         RsButton(t('edit_profile'), icon: Icons.edit_outlined,
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()))),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsPage('profile')))),
         const SizedBox(height: 22),
         if (store.toRate.isNotEmpty) ...[
           Section(0, t('er_torate')),
