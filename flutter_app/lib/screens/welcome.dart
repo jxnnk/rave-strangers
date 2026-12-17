@@ -96,6 +96,40 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
     if (mounted) setState(() => _busy = false);
   }
 
+  // Anmelden mit Google / Apple: Knöpfe stehen schon, angebunden wird später
+  // (Supabase-Anbieter + Deep Link für die App). Bis dahin nur ein Hinweis.
+  static const bool oauthReady = false;
+
+  Widget _oauthButton(String p) {
+    final google = p == 'google';
+    return SizedBox(
+      height: 52,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: google ? Colors.white : Colors.black,
+          foregroundColor: google ? const Color(0xFF1F1F1F) : Colors.white,
+          side: google ? null : const BorderSide(color: C.line2),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+        onPressed: () {
+          if (!oauthReady) {
+            setState(() {
+              _msg = t('oa_soon');
+              _msgOk = false;
+            });
+          }
+        },
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          google
+              ? Text('G', style: body(20, color: const Color(0xFF4285F4), weight: FontWeight.w800))
+              : const Icon(Icons.apple, size: 22),
+          const SizedBox(width: 10),
+          Text(t(google ? 'oa_google' : 'oa_apple'), style: body(15.5, weight: FontWeight.w700, color: google ? const Color(0xFF1F1F1F) : Colors.white)),
+        ]),
+      ),
+    );
+  }
+
   Widget _input(String hint, TextEditingController c, {bool pw = false, TextInputType? type, String? fill}) =>
       TextField(
         controller: c,
@@ -120,6 +154,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
     final logoMove = _step(widget.embedded ? 0 : 0.18, widget.embedded ? 0.3 : 0.45);
     final logoIn = _step(0, widget.embedded ? 0.2 : 0.22);
     final items = <Widget>[
+      _oauthButton('google'),
+      _oauthButton('apple'),
+      Row(children: [
+        const Expanded(child: Divider(color: C.line2)),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(t('oa_or'), style: body(12.5, color: C.muted))),
+        const Expanded(child: Divider(color: C.line2)),
+      ]),
       if (!_login) _input(t('name'), _name, fill: AutofillHints.nickname),
       _input(t('email'), _mail, type: TextInputType.emailAddress, fill: AutofillHints.email),
       _input(t('password'), _pw, pw: true, fill: _login ? AutofillHints.password : AutofillHints.newPassword),

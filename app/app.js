@@ -20,6 +20,7 @@ function authBack(){ return location.origin+location.pathname; }
 /* ---------- Texts ---------- */
 var T={
   de:{
+    oa_google:'Mit Google fortfahren',oa_apple:'Mit Apple fortfahren',oa_or:'oder mit E-Mail',oa_soon:'Kommt bald. Bis dahin bitte mit E-Mail anmelden.',oa_age:'Mit Google oder Apple bestätigst du, dass du mindestens 18 bist, und akzeptierst Nutzungsbedingungen und Datenschutz.',
     nav_feed:'Feed',nav_explore:'Entdecken',nav_create:'Neu',nav_crew:'Crew',feed_stories:'Diese Woche',feed_demo:'Beispiel',feed_demo_note:'Beispiel-Beiträge von Veranstaltern: nur hier in der Vorschau, nicht echt.',feed_more:'Mehr anzeigen',feed_end:'Du hast alles gesehen.',feed_crewchat:'Crew-Chat zum Event',
     ex_all:'Alles',ex_search:'Events, Clubs, Artists, Leute suchen',ex_clubs:'Clubs & Veranstalter',ex_people:'Leute',ex_nohit:'Nichts gefunden.',
     cr_t:'Neu erstellen',cr_event:'Event eintragen',cr_event_d:'Für Veranstalter und Promoter',cr_crew:'Crew suchen',cr_crew_d:'Schreib Leute an, die auch hingehen',cr_group:'Gruppe gründen',cr_group_d:'Gruppen-Chat für dich und deine Leute',cr_post:'Beitrag schreiben',
@@ -95,6 +96,7 @@ var T={
     footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.',legal_t:'Rechtliches',privacy_p:'Datenschutz',terms_p:'Nutzungsbedingungen',imprint_p:'Impressum'
   },
   en:{
+    oa_google:'Continue with Google',oa_apple:'Continue with Apple',oa_or:'or with email',oa_soon:'Coming soon. Please use email for now.',oa_age:'By continuing with Google or Apple you confirm you are at least 18 and accept the terms and privacy policy.',
     nav_feed:'Feed',nav_explore:'Explore',nav_create:'New',nav_crew:'Crew',feed_stories:'This week',feed_demo:'Example',feed_demo_note:'Example posts from organizers: only here in the preview, not real.',feed_more:'Show more',feed_end:'You are all caught up.',feed_crewchat:'Event crew chat',
     ex_all:'All',ex_search:'Search events, clubs, artists, people',ex_clubs:'Clubs & organizers',ex_people:'People',ex_nohit:'Nothing found.',
     cr_t:'Create',cr_event:'Add an event',cr_event_d:'For organizers and promoters',cr_crew:'Find a crew',cr_crew_d:'Message people who are going too',cr_group:'Start a group',cr_group_d:'Group chat for you and your people',cr_post:'Write a post',
@@ -1951,6 +1953,24 @@ function showQr(){ var box=document.getElementById('qrbox'); if(!box) return;
 /* Login / welcome: big logo first, then it glides up and the options slide in one by one (CSS). */
 function hasSession(){ try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^sb-.*-auth-token$/.test(k)) return true; } }catch(e){} return false; }
 function showWelcomeGate(){ return !S.user&&!hasSession()&&lsGet('rs-welcome')!=='1'&&(location.hash===''||location.hash==='#home'); }
+/* Anmelden mit Google / Apple. Ob ein Anbieter in Supabase schon eingeschaltet ist, steht in /auth/v1/settings.
+   Solange er aus ist, sagt der Knopf nur „kommt bald“ statt auf eine Fehlerseite zu leiten. */
+var OAUTH=null;
+function loadOAuth(){ if(OAUTH!==null) return; OAUTH={};
+  fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(function(r){ return r.json(); }).then(function(j){ OAUTH=(j&&j.external)||{}; }).catch(function(){}); }
+var OA_IC={
+  google:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>',
+  apple:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>'
+};
+function oauthHTML(){ loadOAuth();
+  return '<div class="oauth">'+['google','apple'].map(function(p){
+    return '<button type="button" class="btn wbig oa-'+p+'" data-act="oauth" data-id="'+p+'">'+OA_IC[p]+'<span>'+t('oa_'+p)+'</span></button>'; }).join('')+
+    '<p class="sub oanote">'+t('oa_age')+'</p><div class="oaor" aria-hidden="true"><span>'+t('oa_or')+'</span></div></div>'; }
+function oauthGo(p){
+  if(!OAUTH||!OAUTH[p]){ toast(t('oa_soon')); return; }
+  try{ sessionStorage.setItem('rs-after',after()||'#home'); }catch(e){}
+  sb.auth.signInWithOAuth({provider:p,options:{redirectTo:authBack()}}).then(function(r){ if(r&&r.error) throw r.error; }).catch(function(err){ if(window.console) console.error(err); toast(t('oa_soon')); });
+}
 function viewLogin(gate){
   if(S.user){ setTimeout(function(){ location.hash='#me'; },0); return loadingBox(); }
   var login=S.authTab==='login', n=0;
@@ -1960,6 +1980,7 @@ function viewLogin(gate){
     '<p class="wtag">'+t('tagline')+'</p>'+
     (S.authMsg?wi('<div class="nophone"><div>'+esc(S.authMsg)+'</div></div>'):'')+
     (after()?wi('<p class="sub">'+t('login_why')+'</p>'):'')+
+    wi(oauthHTML())+
     '<form class="form wform" data-form="'+(login?'login':'signup')+'" novalidate>'+
     (login?'':wi('<label class="sr" for="a-name">'+t('display_name')+'</label><input id="a-name" name="name" type="text" maxlength="60" autocomplete="nickname" required placeholder="'+esc(t('display_name'))+'">'))+
     wi('<label class="sr" for="a-mail">'+t('email')+'</label><input id="a-mail" name="email" type="email" autocomplete="email" required placeholder="'+esc(t('email'))+'">')+
@@ -2821,6 +2842,7 @@ document.addEventListener('click',function(ev){
   if(act==='feedmore'){ FEEDN+=12; render(false); return; }
   if(act==='exmore'){ EXN+=30; render(false); return; }
   if(act==='prtab'){ PRTAB=id==='saved'?'saved':'going'; render(false); return; }
+  if(act==='oauth'){ oauthGo(id==='apple'?'apple':'google'); return; }
   if(act==='locate'){ locateCity(); return; }
   if(act==='joingrp'){ if(needLogin()) return; data(sb.rpc('join_event_chat',{p_event:+id})).then(function(cid){ cache.chats=null; location.hash='#chat-'+cid; }).catch(fail); return; }
   if(act==='leavegrp'){ data(sb.rpc('leave_chat',{p_conv:+id})).then(function(){ cache.chats=null; location.hash='#chats'; }).catch(fail); return; }

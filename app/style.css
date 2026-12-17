@@ -1032,3 +1032,14 @@ nav.tabs .tav .av{--s:24px}
 img{max-width:100%}
 
 .exbar+.back{display:none} /* Entdecken-Leiste ersetzt den Zurück-Link */
+
+/* Anmelden mit Google / Apple */
+.oauth{display:flex;flex-direction:column;gap:10px}
+.oauth .btn{gap:10px;border-radius:12px;font:700 .9375rem var(--mono);text-transform:none;letter-spacing:0}
+.oa-google{background:#fff;color:#1f1f1f;border-color:#fff}
+.oa-google:hover{background:#f1f1f1;color:#1f1f1f}
+.oa-apple{background:#000;color:#fff;border-color:#424248}
+.oa-apple:hover{background:#111;color:#fff}
+.oanote{font-size:.75rem;margin:0;text-align:center}
+.oaor{display:flex;align-items:center;gap:12px;color:var(--muted);font:600 .75rem var(--mono);margin:6px 0 2px}
+.oaor::before,.oaor::after{content:"";flex:1;height:1px;background:var(--line-2)}
