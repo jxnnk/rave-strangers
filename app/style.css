@@ -952,3 +952,16 @@ mark{background:none;color:var(--accent);font-weight:700}
 .inbox.ig .mempty .btn,.inbox.ig .crow .btn{border-radius:10px}
 .inbox.ig .tag{border-radius:6px}
 .crewrow.ig.nonotes .cnote{display:none}.crewrow.ig.nonotes{padding-top:16px}
+
+/* Einstellungen: Liste mit Suche, Unterseiten */
+.setq{margin:6px 0 18px}
+.setq input{width:100%}
+.setlist{border-top:1px solid var(--line)}
+.setrow{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left;font:inherit;cursor:pointer}
+.setrow:hover{background:var(--surface)}
+.setrow .si{flex:none;width:22px;height:22px;color:var(--muted)}
+.setrow .si svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.setrow .grow{flex:1;min-width:0}
+.setrow strong{display:block;font-weight:600;font-size:0.9375rem}
+.setrow small{display:block;margin-top:2px;color:var(--muted);font-size:0.8125rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.setrow .chev{flex:none;color:var(--muted);font-size:1.25rem;line-height:1}

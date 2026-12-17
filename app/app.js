@@ -86,6 +86,7 @@ var T={
     f_title:'Name des Events',f_venue:'Club',f_venue_missing:'Dein Club fehlt? Schreib es in den Namen, wir legen ihn an.',f_venue_search:'Club oder Stadt tippen …',f_venue_none:'Kein Club gefunden.',f_venue_n:'{n} Treffer, mit Pfeiltasten wählen',f_venue_sel:'Gewählt: {v}',f_date:'Datum',f_time:'Beginn',f_genres:'Genres',
     f_lineup:'Line-up (Namen mit Komma trennen)',f_link:'Link zu Tickets oder Flyer',f_nophone:'Auf dem Event gilt ein Foto- und Videoverbot',f_kind:'Art',f_submit:'Event einreichen',
     f_err:'Bitte Name, Club und Datum ausfüllen.',sub_ok_pub:'Event ist online.',sub_ok_pend:'Danke! Dein Event wird geprüft und erscheint danach.',f_review_hint:'Dein Event wird vor der Veröffentlichung kurz von uns geprüft. Danach ist es für alle sichtbar.',adm_by:'Eingetragen von {u}',
+    set_search:'Einstellungen durchsuchen',set_none:'Nichts gefunden.',set_data:'Datenschutz & Daten',set_data_sub:'Daten herunterladen, Rechtliches, Konto löschen',set_help:'Hilfe',set_help_sub:'Kontakt und Probleme melden',set_export:'Deine Daten herunterladen',set_export_sub:'Eine JSON-Datei mit deinem Profil, Einstellungen, Zusagen, Follows, Bewertungen und Nachrichten.',set_export_busy:'Deine Daten werden gesammelt …',set_export_ok:'Datei gespeichert.',set_contact:'Kontakt per Mail',set_bug:'Problem melden',set_bug_sub:'Schreib uns, was nicht klappt, am besten mit Gerät und Browser.',set_bug_subj:'Problem in Rave Strngrs',set_on_n:'{n} von {m} an',logout_q:'Wirklich abmelden?',set_lang:'Sprache',
     footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.',legal_t:'Rechtliches',privacy_p:'Datenschutz',terms_p:'Nutzungsbedingungen',imprint_p:'Impressum'
   },
   en:{
@@ -155,6 +156,7 @@ var T={
     f_title:'Event name',f_venue:'Club',f_venue_missing:'Your club is missing? Put it in the name, we will add it.',f_venue_search:'Type a club or city …',f_venue_none:'No club found.',f_venue_n:'{n} results, use the arrow keys to pick',f_venue_sel:'Selected: {v}',f_date:'Date',f_time:'Start',f_genres:'Genres',
     f_lineup:'Line-up (separate names with commas)',f_link:'Link to tickets or flyer',f_nophone:'This event has a no-photo, no-video rule',f_kind:'Type',f_submit:'Submit event',
     f_err:'Please fill in name, club and date.',sub_ok_pub:'Event is live.',sub_ok_pend:'Thanks! Your event will be checked and then appear.',f_review_hint:'We quickly check your event before it goes live. After that everyone can see it.',adm_by:'Added by {u}',
+    set_search:'Search settings',set_none:'Nothing found.',set_data:'Privacy & data',set_data_sub:'Download data, legal, delete account',set_help:'Help',set_help_sub:'Contact and report problems',set_export:'Download your data',set_export_sub:'A JSON file with your profile, settings, plans, follows, reviews and messages.',set_export_busy:'Collecting your data …',set_export_ok:'File saved.',set_contact:'Contact by email',set_bug:'Report a problem',set_bug_sub:'Tell us what does not work, ideally with device and browser.',set_bug_subj:'Problem in Rave Strngrs',set_on_n:'{n} of {m} on',logout_q:'Log out now?',set_lang:'Language',
     footer:'Rave Strngrs · Beta · Event data from public sources, no guarantee. Club addresses and positions: © OpenStreetMap contributors.',legal_t:'Legal',privacy_p:'Privacy policy',terms_p:'Terms of use',imprint_p:'Imprint'
   }
 };
@@ -2056,13 +2058,13 @@ function viewMe(){
   var subs=cache.subs==='loading'?loadingBox():cache.subs==='error'?errBox():(cache.subs.length?'<div class="people">'+cache.subs.map(function(s){ var p=berlinParts(new Date(s.starts_at));
     return '<div class="person"><div class="grow"><strong>'+esc(s.title)+'</strong><p>'+esc(p.date)+'</p></div><span class="tag'+(s.status==='pending'?' hot':'')+'">'+(s.status==='pending'?t('pending'):esc(s.status))+'</span></div>'; }).join('')+'</div>':emptyBox(t('none_yet')));
   return '<div class="row" style="justify-content:space-between"><h1>'+t('me_title')+'</h1><div class="row"><a class="btn small" href="#settings">⚙ '+t('settings')+'</a></div></div>'+
-    '<div class="hero" style="margin-top:16px"><a href="#settings" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,72)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+'<div><h2 style="font-size:1.875rem">'+esc(m.display_name)+(m.verified?VB:'')+'</h2><p class="sub" style="margin:2px 0 0"><a class="link" href="#u-'+esc(m.handle)+'">@'+esc(m.handle)+'</a>'+(m.city?' · '+esc(m.city):'')+'</p></div></div>'+
+    '<div class="hero" style="margin-top:16px"><a href="#settings-profile" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,72)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+'<div><h2 style="font-size:1.875rem">'+esc(m.display_name)+(m.verified?VB:'')+'</h2><p class="sub" style="margin:2px 0 0"><a class="link" href="#u-'+esc(m.handle)+'">@'+esc(m.handle)+'</a>'+(m.city?' · '+esc(m.city):'')+'</p></div></div>'+
     fstatsHTML(m.id)+
     (m.role==='admin'?'<div class="row" style="margin-top:16px"><a class="btn primary" href="#admin">'+t('admin_open')+'</a></div>':'')+
     toRateHTML()+inviteHTML()+
     '<div class="sec"><h2>'+t('my_going')+'</h2>'+(going.length?'<div class="list" style="margin-top:0">'+going.map(eventCard).join('')+'</div>':emptyBox(t('none_yet')))+'</div>'+
     '<div class="sec"><h2>'+t('my_saved')+'</h2>'+(saved.length?'<div class="list" style="margin-top:0">'+saved.map(eventCard).join('')+'</div>':emptyBox(t('none_yet')))+'</div>'+
-    '<div class="row" style="margin-top:22px"><a class="btn" href="#settings">✎ '+t('edit_profile')+'</a></div>'+
+    '<div class="row" style="margin-top:22px"><a class="btn" href="#settings-profile">✎ '+t('edit_profile')+'</a></div>'+
     '<div class="sec"><h2>'+t('tier_t')+'</h2><div class="card"><p><b style="color:var(--text)">'+esc(tierLine())+'</b></p>'+(S.tier&&S.tier.tier==='raver'&&S.tier.request_status==='pending'?'<p>'+t('pro_pending')+'</p>':'')+'<div class="row">'+(canAddEvents()?'<a class="btn primary" href="#new-event">+ '+t('add_event')+'</a>':'<a class="btn" href="#promoter">'+t('pro_t')+'</a>')+'</div></div></div>'+
     '<div class="sec"><h2>'+t('verif_t')+'</h2><div class="card">'+verif+'</div></div>'+
     '<div class="sec"><h2>'+t('my_subs')+'</h2>'+subs+'</div>'+
@@ -2073,7 +2075,7 @@ function viewMe(){
 S.settings={}; var BLOCKS=null;
 function setOn(k){ return S.settings[k]!==false; }
 function loadSettings(){ if(!S.user) return;
-  data(sb.from('user_settings').select('*').eq('profile_id',S.user.id)).then(function(r){ S.settings=r[0]||{}; if(location.hash==='#settings') render(false); }).catch(function(){}); }
+  data(sb.from('user_settings').select('*').eq('profile_id',S.user.id)).then(function(r){ S.settings=r[0]||{}; if(/^#settings/.test(location.hash)) render(false); }).catch(function(){}); }
 function swRow(k){ var on=setOn(k);
   return '<label class="swrow"><div class="grow"><strong>'+t('set_'+k)+'</strong><p>'+t('set_'+k+'_sub')+'</p></div><input type="checkbox" role="switch" data-act="setting" data-id="'+k+'"'+(on?' checked':'')+'></label>'; }
 function avEditHTML(m){
@@ -2107,24 +2109,92 @@ function meFormHTML(m){
       '<div><b>'+t('soc_hint')+'</b></div><div class="form2">'+soc+'</div>'+
       '<div id="me-err" class="sub" style="color:var(--accent);margin:0" role="alert"></div><div><button class="btn primary" type="submit">'+t('save')+'</button></div></form>';
 }
-function viewSettings(){
+/* Einstellungen wie in gewohnten Apps: Liste mit Suche, je Bereich eine Unterseite (#settings-<bereich>) */
+var SETIC={
+  profile:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  account:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>',
+  privacy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  notif:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
+  data:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
+  help:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17v1"/></svg>',
+  blocked:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>',
+  logout:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>',
+  link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>'
+};
+var SET_TITLE={profile:'edit_profile',account:'set_account',privacy:'set_privacy',blocked:'set_blocked',notif:'inbox_t',data:'set_data',help:'set_help'};
+var SETQ='', SETMAIL='rave-strangers@mail.de';
+function setRow(href,ic,title,sub,extra){
+  return '<a class="setrow" href="'+esc(href)+'"'+(extra||'')+'><span class="si">'+(SETIC[ic]||'')+'</span><span class="grow"><strong>'+esc(title)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev" aria-hidden="true">›</span></a>'; }
+function setBtn(act,ic,title,sub,cls){
+  return '<button type="button" class="setrow'+(cls?' '+cls:'')+'" data-act="'+act+'"><span class="si">'+(SETIC[ic]||'')+'</span><span class="grow"><strong>'+esc(title)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>'; }
+function setKeys(){ return {
+  privacy:['dm_open','going_visible'].concat(V36===true?['show_activity','read_receipts']:[]),
+  notif:['notify_tickets','notify_new','notify_reminder'].concat(V36===true?['notify_messages']:[]) }; }
+function onN(keys){ return t('set_on_n',{n:keys.filter(setOn).length,m:keys.length}); }
+function setIndex(){ var k=setKeys(), ix=[];
+  function add(sec,labels){ labels.forEach(function(l){ ix.push([l,sec]); }); }
+  add('profile',[t('edit_profile'),t('av_t'),t('display_name'),t('handle'),t('city'),t('bio')]);
+  add('account',[t('set_account'),t('set_email'),t('change_pw'),t('set_lang')]);
+  add('privacy',[t('set_privacy')].concat(k.privacy.map(function(x){ return t('set_'+x); })));
+  add('blocked',[t('set_blocked')]);
+  add('notif',[t('inbox_t')].concat(k.notif.map(function(x){ return t('set_'+x); }),V36===true?[t('m_notif_t')]:[]));
+  add('data',[t('set_data'),t('set_export'),t('privacy_p'),t('terms_p'),t('imprint_p'),t('del_t')]);
+  add('help',[t('set_help'),t('set_contact'),t('set_bug')]);
+  return ix; }
+function setMainList(){ var k=setKeys(), m=S.me;
+  return '<div class="setlist">'+
+    setRow('#settings-profile','profile',t('edit_profile'),m?'@'+m.handle:'')+
+    setRow('#settings-account','account',t('set_account'),S.user.email||'')+
+    setRow('#settings-privacy','privacy',t('set_privacy'),onN(k.privacy))+
+    setRow('#settings-notif','notif',t('inbox_t'),onN(k.notif))+
+    setRow('#settings-data','data',t('set_data'),t('set_data_sub'))+
+    setRow('#settings-help','help',t('set_help'),t('set_help_sub'))+
+  '</div><div class="setlist" style="margin-top:28px">'+setBtn('logout2','logout',t('logout'),S.user.email||'')+'</div>'; }
+function setSearchHTML(){ var q=SETQ.trim().toLowerCase(); if(!q) return setMainList();
+  var seen={}, hits=setIndex().filter(function(x){ var key=x[0]+'|'+x[1]; if(seen[key]||x[0].toLowerCase().indexOf(q)<0) return false; seen[key]=1; return true; });
+  if(!hits.length) return '<p class="sub">'+t('set_none')+'</p>';
+  return '<div class="setlist">'+hits.map(function(x){ return setRow('#settings-'+x[1],x[1],x[0],t(SET_TITLE[x[1]])); }).join('')+'</div>'; }
+function viewSettings(sec){
   if(!S.user) return viewLogin();
-  if(BLOCKS===null){ BLOCKS=[]; data(sb.rpc('my_blocks')).then(function(r){ BLOCKS=r||[]; if(location.hash==='#settings') render(false); }).catch(function(){}); }
-  var bl=BLOCKS.length?BLOCKS.map(function(b){ return '<div class="swrow"><div class="grow"><strong>'+esc(b.display_name||('@'+b.handle))+'</strong></div><button type="button" class="btn small" data-act="unblock" data-id="'+esc(b.blocked)+'">'+t('unblock')+'</button></div>'; }).join(''):'<p class="sub">'+t('set_blocked_none')+'</p>';
-  return '<a class="back" href="#me">← '+t('nav_me')+'</a><h1>'+t('settings')+'</h1>'+
-    (S.me?'<div class="sec"><h2>'+t('edit_profile')+'</h2>'+meFormHTML(S.me)+'</div>':'')+
-    '<div class="sec"><h2>'+t('set_account')+'</h2>'+
-      '<form class="card form2" data-form="email"><div class="field"><label for="s-mail">'+t('set_email')+'</label><input id="s-mail" name="email" type="email" required autocomplete="email" value="'+esc(S.user.email||'')+'"></div><p class="sub" style="margin:0">'+t('set_email_hint')+'</p><div id="s-mail-msg" class="sub" role="status" style="margin:0"></div><div><button class="btn" type="submit">'+t('save')+'</button></div></form>'+
-      '<div class="row" style="margin-top:12px"><a class="btn small" href="#newpw">'+t('change_pw')+'</a></div></div>'+
-    '<div class="sec"><h2>'+t('inbox_t')+'</h2>'+swRow('notify_tickets')+swRow('notify_new')+swRow('notify_reminder')+'</div>'+
-    (V36===true?'<div class="sec"><h2>'+t('chats')+'</h2>'+swRow('notify_messages')+
-      ('Notification' in window&&Notification.permission!=='granted'?'<div class="swrow"><div class="grow"><strong>'+t('m_notif_t')+'</strong><p>'+t(Notification.permission==='denied'?'m_notif_denied':'m_notif_sub')+'</p></div>'+(Notification.permission==='default'?'<button type="button" class="btn small" data-act="c-notif2">'+t('m_notif_on')+'</button>':'')+'</div>':'')+
-      swRow('show_activity')+swRow('read_receipts')+'</div>':'')+
-    '<div class="sec"><h2>'+t('set_privacy')+'</h2>'+swRow('dm_open')+swRow('going_visible')+'<h3 style="margin:18px 0 6px;font-size:0.875rem">'+t('set_blocked')+'</h3>'+bl+'</div>'+
-    '<div class="sec"><h2>'+t('legal_t')+'</h2>'+legalLinks()+'</div>'+
-    '<div class="sec"><h2>'+t('set_session')+'</h2><div class="row"><button type="button" class="btn" data-act="logout">'+t('logout')+'</button></div></div>'+
+  if(BLOCKS===null){ BLOCKS=[]; data(sb.rpc('my_blocks')).then(function(r){ BLOCKS=r||[]; if(/^#settings/.test(location.hash)) render(false); }).catch(function(){}); }
+  if(!sec||!SET_TITLE[sec]) return '<a class="back" href="#me">← '+t('nav_me')+'</a><h1>'+t('settings')+'</h1>'+
+    '<div class="field setq"><label class="sr" for="set-q">'+t('set_search')+'</label><input id="set-q" type="search" autocomplete="off" placeholder="'+esc(t('set_search'))+'" value="'+esc(SETQ)+'"></div>'+
+    '<div id="set-res">'+setSearchHTML()+'</div>';
+  var k=setKeys(), body='';
+  if(sec==='profile') body=S.me?meFormHTML(S.me):loadingBox();
+  else if(sec==='account') body=
+    '<form class="card form2" data-form="email"><div class="field"><label for="s-mail">'+t('set_email')+'</label><input id="s-mail" name="email" type="email" required autocomplete="email" value="'+esc(S.user.email||'')+'"></div><p class="sub" style="margin:0">'+t('set_email_hint')+'</p><div id="s-mail-msg" class="sub" role="status" style="margin:0"></div><div><button class="btn" type="submit">'+t('save')+'</button></div></form>'+
+    '<div class="setlist" style="margin-top:22px">'+setRow('#newpw','privacy',t('change_pw'),'')+'</div>'+
+    '<div class="swrow"><div class="grow"><strong>'+t('set_lang')+'</strong></div><div class="row" role="group" aria-label="'+esc(t('lang_aria'))+'">'+
+      ['de','en'].map(function(l){ return '<button type="button" class="btn small'+(S.lang===l?' on':'')+'" data-act="lang" data-id="'+l+'" aria-pressed="'+(S.lang===l)+'">'+l.toUpperCase()+'</button>'; }).join('')+'</div></div>';
+  else if(sec==='privacy') body=k.privacy.map(function(x){ return swRow(x); }).join('')+
+    '<div class="setlist" style="margin-top:22px">'+setRow('#settings-blocked','blocked',t('set_blocked'),String(BLOCKS.length))+'</div>';
+  else if(sec==='blocked') body=BLOCKS.length?BLOCKS.map(function(b){ return '<div class="swrow"><div class="grow"><strong>'+esc(b.display_name||('@'+b.handle))+'</strong></div><button type="button" class="btn small" data-act="unblock" data-id="'+esc(b.blocked)+'">'+t('unblock')+'</button></div>'; }).join(''):'<p class="sub">'+t('set_blocked_none')+'</p>';
+  else if(sec==='notif') body=k.notif.map(function(x){ return swRow(x); }).join('')+
+    (V36===true&&'Notification' in window&&Notification.permission!=='granted'?'<div class="swrow"><div class="grow"><strong>'+t('m_notif_t')+'</strong><p>'+t(Notification.permission==='denied'?'m_notif_denied':'m_notif_sub')+'</p></div>'+(Notification.permission==='default'?'<button type="button" class="btn small" data-act="c-notif2">'+t('m_notif_on')+'</button>':'')+'</div>':'');
+  else if(sec==='data') body='<div class="setlist">'+setBtn('export','data',t('set_export'),t('set_export_sub'))+
+      setRow('legal/datenschutz.html','link',t('privacy_p'),'',' target="_blank" rel="noopener"')+
+      setRow('legal/nutzungsbedingungen.html','link',t('terms_p'),'',' target="_blank" rel="noopener"')+
+      setRow('legal/impressum.html','link',t('imprint_p'),'',' target="_blank" rel="noopener"')+'</div>'+
     '<div class="sec danger"><h2>'+t('del_t')+'</h2><p class="sub">'+t('del_sub')+'</p><button type="button" class="btn small" data-act="delacct">'+t('del_btn')+'</button></div>';
+  else if(sec==='help') body='<div class="setlist">'+
+    setRow('mailto:'+SETMAIL,'account',t('set_contact'),SETMAIL)+
+    setRow('mailto:'+SETMAIL+'?subject='+encodeURIComponent(t('set_bug_subj')),'help',t('set_bug'),t('set_bug_sub'))+'</div>';
+  var back=sec==='blocked'?'#settings-privacy':'#settings';
+  return '<a class="back" href="'+back+'">← '+t(sec==='blocked'?'set_privacy':'settings')+'</a><h1>'+t(SET_TITLE[sec])+'</h1>'+body;
 }
+/* Datenauskunft (Art. 15/20 DSGVO): eigene Zeilen holen (RLS liefert nur deine), als JSON-Datei speichern */
+function exportData(){ if(!S.user) return; var u=S.user.id; toast(t('set_export_busy'));
+  var q=[['profile','profiles','id'],['settings','user_settings','profile_id'],['going','attendance','profile_id'],['saved','bookmarks','profile_id'],
+    ['following','follows','follower'],['followers','follows','artist'],['clubs_followed','venue_follows','profile_id'],['organizers_followed','organizer_follows','profile_id'],
+    ['reviews','reviews','author'],['messages_sent','messages','sender'],['crew_posts','crew_posts','author'],['rides','rides','driver'],['ticket_offers','ticket_offers','profile_id'],
+    ['events_submitted','events','created_by'],['blocked','blocks','blocker'],['notifications','notifications','profile_id']];
+  Promise.all(q.map(function(x){ return sb.from(x[1]).select('*').eq(x[2],u).limit(10000).then(function(r){ return r.error?null:r.data; },function(){ return null; }); }))
+    .then(function(res){ var out={exported_at:new Date().toISOString(),account:{id:u,email:S.user.email,created_at:S.user.created_at}};
+      q.forEach(function(x,i){ out[x[0]]=res[i]; });
+      var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+      a.download='rave-strngrs-daten-'+out.exported_at.slice(0,10)+'.json'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); },4000); toast(t('set_export_ok')); }); }
 function saveSetting(k,v){ if(!S.user) return; S.settings[k]=v;
   var row={profile_id:S.user.id,updated_at:new Date().toISOString()}; row[k]=v;
   data(sb.from('user_settings').upsert(row)).catch(function(err){ loadSettings(); fail(err); }); }
@@ -2296,7 +2366,7 @@ function viewAdmin(){
 var ML=null, MLDIV=null, MLREADY=false, MLFAIL=false, MLWANT=null;
 var DE_BOUNDS=[[5.6,47.1],[15.3,55.1]];
 var HOME={lon:6.9603,lat:50.9375,z:11.5}; /* Startstadt Köln: Karte startet hier, solange kein Standort freigegeben ist */
-var MAPSTYLE='https://tiles.openfreemap.org/styles/positron';
+var MAPSTYLE='https://tiles.openfreemap.org/styles/liberty';
 function mapEvents(){ return EVENTS.filter(function(e){ return inWindow(e) && (!S.genre || e.genres.indexOf(S.genre)>-1); }).sort(function(a,b){ return a.off-b.off; }); }
 function venueEvents(id,list){ return (list||mapEvents()).filter(function(e){ return e.v===id; }); }
 function evCountLabel(n){ return n===1?t('ev_one'):t('ev_many',{n:n}); }
@@ -2393,23 +2463,18 @@ function venueGeo(){
   }).filter(Boolean)};
 }
 /* Turn the light "positron" style into a steel-grey night map (not pitch black). */
-function greyStyle(st){
-  var C={bg:'#2a2a2f',water:'#1b1d22',green:'#2f3133',build:'#34343a',road:'#45454d',major:'#56565f',rail:'#3c3c44',border:'#77767c',text:'#bdbab3',halo:'#2a2a2f'};
+/* Farbige Karte (OpenFreeMap „Liberty“). Wir ändern nur die Ortsnamen auf die App-Sprache (Deutschland, Niedersachsen …),
+   Rückfall: Name vor Ort. */
+function localStyle(st){
   (st.layers||[]).forEach(function(l){
-    var id=l.id, p=l.paint=l.paint||{};
-    if(l.type==='background') p['background-color']=C.bg;
-    else if(l.type==='fill'){ p['fill-color']=/water|ocean|lake|river/.test(id)?C.water:/build/.test(id)?C.build:/park|wood|forest|grass|landcover|landuse/.test(id)?C.green:C.bg; delete p['fill-pattern']; p['fill-outline-color']=p['fill-color']; }
-    else if(l.type==='line'){ p['line-color']=/water|river|stream|canal/.test(id)?C.water:/boundary|admin/.test(id)?C.border:/rail|transit/.test(id)?C.rail:/motorway|trunk|primary/.test(id)?C.major:C.road; }
-    else if(l.type==='symbol'&&l.layout&&l.layout['text-field']){ p['text-color']=/water/.test(id)?'#6d7480':C.text; p['text-halo-color']=C.halo; p['text-halo-width']=1.2;
-      /* place names in the app language (Deutschland, Niedersachsen …), fallback: local name */
-      if(JSON.stringify(l.layout['text-field']).indexOf('name')>=0) l.layout['text-field']=S.lang==='de'
+    if(l.type==='symbol'&&l.layout&&l.layout['text-field']&&JSON.stringify(l.layout['text-field']).indexOf('name')>=0&&!/shield|ref|housenum/.test(l.id))
+      l.layout['text-field']=S.lang==='de'
         ?['coalesce',['get','name:de'],['get','name_de'],['get','name']]
-        :['coalesce',['get','name:en'],['get','name_en'],['get','name']]; }
-    else if(l.type==='fill-extrusion'){ p['fill-extrusion-color']=C.build; }
+        :['coalesce',['get','name:en'],['get','name_en'],['get','name']];
   });
   return st;
 }
-var FALLBACK_STYLE={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#2a2a2f'}}]};
+var FALLBACK_STYLE={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#f2efe9'}}]};
 function loadML(cb){
   if(window.maplibregl) return cb();
   var css=document.createElement('link'); css.rel='stylesheet'; css.href='vendor/maplibre-gl.css'; document.head.appendChild(css);
@@ -2456,7 +2521,7 @@ function createMap(){
       ['pointerdown','wheel','touchstart','keydown'].forEach(function(n){ MLDIV.addEventListener(n,function(){ MLTOUCHED=true; },{passive:true}); });
     }catch(err){ MLFAIL=true; ML=null; mountMap(); }
   };
-  fetch(MAPSTYLE).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(st){ go(greyStyle(st)); }).catch(function(){ go(FALLBACK_STYLE); });
+  fetch(MAPSTYLE).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(st){ go(localStyle(st)); }).catch(function(){ go(FALLBACK_STYLE); });
 }
 function mountMap(){
   var slot=document.getElementById('mapslot'); if(!slot) return;
@@ -2551,7 +2616,7 @@ function route(){
     case 'sendev': return {tab:'connect',html:viewSendEv(+arg)};
     case 'me': return {tab:'me',html:viewMe()};
     case 'inbox': return {tab:'connect',html:viewInbox()};
-    case 'settings': return {tab:'me',html:viewSettings()};
+    case 'settings': return {tab:'me',html:viewSettings(arg)};
     case 'login': return {tab:'me',html:viewLogin()};
     case 'newpw': return {tab:'me',html:viewNewPw()};
     case 'reset': return {tab:'me',html:viewReset()};
@@ -2588,7 +2653,7 @@ function render(scroll){
   updateBell();
   updateTabDot();
   /* Fokus in Such-/Chatfeldern über Neuzeichnen behalten */
-  if(aid&&/^(msg-b|pk-q|rv-q|grp-name|dir-q|art-q|gif-q|cq|ci-q)$/.test(aid)){ var ne=document.getElementById(aid); if(ne){ ne.focus(); try{ if(asel!=null) ne.setSelectionRange(asel,asel); }catch(e){} } }
+  if(aid&&/^(msg-b|pk-q|rv-q|grp-name|dir-q|art-q|gif-q|cq|ci-q|set-q)$/.test(aid)){ var ne=document.getElementById(aid); if(ne){ ne.focus(); try{ if(asel!=null) ne.setSelectionRange(asel,asel); }catch(e){} } }
   if(r.map) mountMap();
   if(scroll) window.scrollTo(0,0);
   jumpRate();
@@ -2698,6 +2763,8 @@ document.addEventListener('click',function(ev){
   else if(act==='install'){ if(INSTALL_EVT){ INSTALL_EVT.prompt(); INSTALL_EVT.userChoice.then(function(){ INSTALL_EVT=null; render(false); }); } }
   else if(act==='instx'){ lsSet('rs-inst','later'); render(false); }
   else if(act==='logout'){ sb.auth.signOut().then(function(){ location.hash='#home'; }); }
+  else if(act==='logout2'){ if(window.confirm(t('logout_q'))) sb.auth.signOut().then(function(){ SETQ=''; location.hash='#home'; }); }
+  else if(act==='export') exportData();
   else if(act==='dm'){
     if(needLogin()) return;
     var hiT=el.getAttribute('data-t');
@@ -2759,6 +2826,7 @@ document.addEventListener('input',function(ev){
   if(ev.target.id==='n-venue-q'){ document.getElementById('n-venue').value=''; vpickRender(ev.target); }
   if(ev.target.id==='f-q'){ S.q=ev.target.value; var l=document.getElementById('evlist'); if(l) l.innerHTML=eventsListHTML(); }
   if(ev.target.id==='dir-q'){ S.dir.q=ev.target.value; render(false); }
+  if(ev.target.id==='set-q'){ SETQ=ev.target.value; var sr=document.getElementById('set-res'); if(sr) sr.innerHTML=setSearchHTML(); }
   if(ev.target.id==='art-q'){ S.art.q=ev.target.value; render(false); }
 });
 /* Esc schließt (der Reihe nach) Vollbild, Menüs, Sticker-/GIF-Fach, Antworten/Bearbeiten */
