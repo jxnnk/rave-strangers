@@ -20,6 +20,11 @@ function authBack(){ return location.origin+location.pathname; }
 /* ---------- Texts ---------- */
 var T={
   de:{
+    nav_feed:'Feed',nav_explore:'Entdecken',nav_create:'Neu',nav_crew:'Crew',feed_stories:'Diese Woche',feed_demo:'Beispiel',feed_demo_note:'Beispiel-Beiträge von Veranstaltern: nur hier in der Vorschau, nicht echt.',feed_more:'Mehr anzeigen',feed_end:'Du hast alles gesehen.',feed_crewchat:'Crew-Chat zum Event',
+    ex_all:'Alles',ex_search:'Events, Clubs, Artists, Leute suchen',ex_clubs:'Clubs & Veranstalter',ex_people:'Leute',ex_nohit:'Nichts gefunden.',
+    cr_t:'Neu erstellen',cr_event:'Event eintragen',cr_event_d:'Für Veranstalter und Promoter',cr_crew:'Crew suchen',cr_crew_d:'Schreib Leute an, die auch hingehen',cr_group:'Gruppe gründen',cr_group_d:'Gruppen-Chat für dich und deine Leute',cr_post:'Beitrag schreiben',
+    crew_sub:'Leute, die zu den gleichen Events gehen wie du.',crew_find:'Leute suchen',crew_sugg:'Gehen auch zu deinen Events',crew_none:'Sag bei einem Event „Ich gehe hin“, dann siehst du hier, wer noch kommt.',
+    pr_events:'Events',pr_going:'Geht hin',pr_saved:'Gemerkt',pr_more:'Mehr',pr_share:'Profil teilen',pr_all:'Verifizierung und eingereichte Events',
     org_label:'Label',org_collective:'Kollektiv',org_series:'Eventreihe',org_promoter:'Veranstalter',org_festival:'Festival',by_org:'Veranstaltet von',org_dates:'Nächste Termine',org_none:'Gerade keine Termine bei uns. Folge, dann sagen wir Bescheid.',org_next_n:'{n} Termine',org_follow_toast:'Du bekommst Bescheid, wenn neue Termine kommen.',orgs_t:'Veranstalter, Clubs & Agenturen',org_agency:'Booking-Agentur',org_ig:'Instagram vom Veranstalter',dir_sub:'Alle Veranstalter, Kollektive, Clubs, Agenturen und Labels aus unseren Events. Von A bis Z.',dir_tab_orgs:'Veranstalter & Kollektive',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking-Agenturen',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Hervorgehoben',dir_busy:'Gerade viele Termine',dir_search:'Suche',dir_search_ph:'Name oder Stadt',dir_country:'Land',dir_type:'Art',dir_all:'Alle',dir_count:'{n} Einträge',dir_next:'Nächstes Event: {d}, {c}',dir_no_next:'Gerade kein Termin bei uns',dir_agency_none:'Noch keine Booking-Agenturen eingetragen. Du bist eine? Schreib uns.',past_t:'Vergangene Events',past_none:'Noch keine vergangenen Events bei uns.',art_search_ph:'Name des Artists',art_genre:'Genre',art_plays_in:'Spielt in',art_saved_f:'Gemerkt ({n})',art_count:'{n} Artists',art_more:'Suche nutzen, um alle zu sehen',art_kicker:'Artist',art_no_genre:'Genre unbekannt',art_unclaimed:'Dieses Profil kommt aus den Line-ups unserer Events. Instagram und SoundCloud erscheinen, sobald der Artist sein Profil verifiziert.',art_save:'Merken',art_saved:'Gemerkt',art_profile:'Zum Profil',art_next:'Nächste Gigs',art_none:'Gerade keine Gigs bei uns.',orgs_search:'z. B. UNREAL, 44 Label, Teletech',note_new_org:'Neu von {o}: {e}',follow:'Folgen',following_btn:'Du folgst',
     tagline:'Nie mehr allein raven.',new_here:'Neu hier? Konto erstellen',have_account:'Schon dabei? Einloggen',skip:'Erst mal umschauen',legal_hint:'Mit der Anmeldung akzeptierst du Nutzungsbedingungen und Datenschutz.',
     loc_btn:'Meine Stadt finden',loc_wait:'Suche deine Stadt …',loc_ok:'Stadt: {c}',loc_far:'Nächste Stadt mit Events: {c}',loc_fail:'Standort nicht gefunden. Wähl deine Stadt einfach aus.',loc_denied:'Standort nicht erlaubt. Du kannst die Stadt auch auswählen.',loc_none:'Dein Gerät kann keinen Standort liefern.',
@@ -90,6 +95,11 @@ var T={
     footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.',legal_t:'Rechtliches',privacy_p:'Datenschutz',terms_p:'Nutzungsbedingungen',imprint_p:'Impressum'
   },
   en:{
+    nav_feed:'Feed',nav_explore:'Explore',nav_create:'New',nav_crew:'Crew',feed_stories:'This week',feed_demo:'Example',feed_demo_note:'Example posts from organizers: only here in the preview, not real.',feed_more:'Show more',feed_end:'You are all caught up.',feed_crewchat:'Event crew chat',
+    ex_all:'All',ex_search:'Search events, clubs, artists, people',ex_clubs:'Clubs & organizers',ex_people:'People',ex_nohit:'Nothing found.',
+    cr_t:'Create',cr_event:'Add an event',cr_event_d:'For organizers and promoters',cr_crew:'Find a crew',cr_crew_d:'Message people who are going too',cr_group:'Start a group',cr_group_d:'Group chat for you and your people',cr_post:'Write a post',
+    crew_sub:'People going to the same events as you.',crew_find:'Find people',crew_sugg:'Going to your events too',crew_none:'Tap “I\'m going” on an event and you will see who else is coming.',
+    pr_events:'Events',pr_going:'Going',pr_saved:'Saved',pr_more:'More',pr_share:'Share profile',pr_all:'Verification and submitted events',
     org_label:'Label',org_collective:'Collective',org_series:'Event series',org_promoter:'Promoter',org_festival:'Festival',by_org:'Hosted by',org_dates:'Next dates',org_none:'No dates with us right now. Follow and we will let you know.',org_next_n:'{n} dates',org_follow_toast:'We will let you know when new dates come up.',orgs_t:'Promoters, clubs & agencies',org_agency:'Booking agency',org_ig:'Promoter on Instagram',dir_sub:'All promoters, collectives, clubs, agencies and labels from our events. A to Z.',dir_tab_orgs:'Promoters & collectives',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking agencies',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Featured',dir_busy:'Lots of dates right now',dir_search:'Search',dir_search_ph:'Name or city',dir_country:'Country',dir_type:'Type',dir_all:'All',dir_count:'{n} entries',dir_next:'Next event: {d}, {c}',dir_no_next:'No date with us right now',dir_agency_none:'No booking agencies listed yet. You are one? Write to us.',past_t:'Past events',past_none:'No past events with us yet.',art_search_ph:'Artist name',art_genre:'Genre',art_plays_in:'Plays in',art_saved_f:'Saved ({n})',art_count:'{n} artists',art_more:'use search to see all',art_kicker:'Artist',art_no_genre:'Genre unknown',art_unclaimed:'This profile comes from the line-ups of our events. Instagram and SoundCloud show up once the artist verifies their profile.',art_save:'Save',art_saved:'Saved',art_profile:'View profile',art_next:'Next gigs',art_none:'No gigs with us right now.',orgs_search:'e.g. UNREAL, 44 Label, Teletech',note_new_org:'New from {o}: {e}',follow:'Follow',following_btn:'Following',
     tagline:'Never rave alone again.',new_here:'New here? Create account',have_account:'Already in? Log in',skip:'Look around first',legal_hint:'By signing up you accept the terms and privacy policy.',
     loc_btn:'Find my city',loc_wait:'Finding your city …',loc_ok:'City: {c}',loc_far:'Nearest city with events: {c}',loc_fail:'Could not get your location. Just pick your city.',loc_denied:'Location not allowed. You can pick the city instead.',loc_none:'Your device cannot provide a location.',
@@ -446,7 +456,8 @@ function unreadNotes(){ return S.notes.filter(function(n){ return !n.read_at; })
    Nichts doppelt gespeichert: Chat-Hinweise kommen direkt aus den vorhandenen Ungelesen-Zählern. */
 function unreadChats(){ return Array.isArray(cache.chats)?cache.chats.filter(function(c){ return c.unread>0&&!c.muted&&!c.is_request; }):[]; }
 function newsCount(){ return unreadNotes()+unreadChats().length; }
-function updateBell(){ var b=document.getElementById('bell'); if(!b) return; b.hidden=!S.user; var n=newsCount(), c=b.querySelector('b'); c.textContent=n>9?'9+':String(n); c.hidden=!n; b.setAttribute('aria-label',t('news_t')+(n?' ('+n+')':'')); }
+function badgeSet(el,n,label){ if(!el) return; el.hidden=!S.user; var c=el.querySelector('b'); c.textContent=n>9?'9+':String(n); c.hidden=!n; el.setAttribute('aria-label',label+(n?' ('+n+')':'')); }
+function updateBell(){ badgeSet(document.getElementById('bell'),unreadNotes(),t('news_t')); badgeSet(document.getElementById('chatb'),badgeCount(),t('chats')); }
 var NOTE_ACTOR=true, NOTESIG='';
 function loadInbox(){ if(!S.user) return Promise.resolve();
   var cols='id,kind,event_id,venue_id,organizer_id,created_at,read_at';
@@ -748,7 +759,7 @@ function loadHome(){
   Promise.all([
     data(sb.from('posts').select('id,kind,title,body,link,created_at,author,profiles!posts_author_fkey(handle,display_name,avatar_url,verified)').eq('published',true).order('created_at',{ascending:false}).limit(10)),
     data(sb.from('headlines').select('url,source,title,published_at,lang').order('published_at',{ascending:false}).limit(40))
-  ]).then(function(r){ cache.home={posts:r[0],headlines:r[1]}; if(route().tab==='home') render(false); })
+  ]).then(function(r){ cache.home={posts:r[0],headlines:r[1]}; if(location.hash===''||location.hash==='#home') render(false); })
     .catch(function(err){ cache.home={posts:[],headlines:[]}; fail(err); });
 }
 function postHTML(p){
@@ -762,51 +773,6 @@ function headlinesFor(h){
   var all=(h&&h!=='loading')?h.headlines:[], mine=all.filter(function(x){ return x.lang===S.lang; }).slice(0,8);
   if(mine.length<5) mine=mine.concat(all.filter(function(x){ return x.lang!==S.lang; }).slice(0,5-mine.length));
   return mine;
-}
-function viewHome(){
-  if(cache.home===null) loadHome();
-  var city=S.homeCity!==null?S.homeCity:((S.me&&S.me.city)||'');
-  var cities={}; EVENTS.forEach(function(e){ var v=venue(e.v); if(upcoming(e)) cities[v.city]=(cities[v.city]||0)+1; });
-  var top=Object.keys(cities).sort(function(a,b){ return cities[b]-cities[a]; }).slice(0,8);
-  if(city&&top.indexOf(city)<0) top.unshift(city);
-  var needPick=S.homeCity===null&&!(S.me&&S.me.city);
-  var allCities=Object.keys(cities).sort(function(a,b){ return a.localeCompare(b,'de'); });
-  var picker=needPick?'<div class="citypick"><p class="kicker">'+t('pick_kicker')+'</p><h2>'+t('pick_t')+'</h2><p class="sub">'+t('pick_sub')+'</p><div class="cpgrid">'+
-    top.slice(0,8).map(function(c){ return '<button type="button" class="btn" data-act="homecity" data-id="'+esc(c)+'">'+esc(c)+'<em>'+cities[c]+'</em></button>'; }).join('')+
-    '<button type="button" class="btn" data-act="homecity" data-id="">'+t('pick_all')+'</button></div>'+
-    '<div class="row" style="margin-top:12px"><button type="button" class="btn primary" data-act="locate">📍 '+t('loc_btn')+'</button></div>'+
-    '<label class="sr" for="cp-other">'+t('pick_other')+'</label><select id="cp-other"><option value="">'+t('pick_other')+' …</option>'+allCities.map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('')+'</select></div>':'';
-  var chips='<button type="button" class="chip" data-act="locate" aria-label="'+esc(t('loc_btn'))+'">📍</button><button type="button" class="chip" data-act="homecity" data-id="" aria-pressed="'+(city==='')+'">'+t('home_all')+'</button>'+top.map(function(c){ return '<button type="button" class="chip" data-act="homecity" data-id="'+esc(c)+'" aria-pressed="'+(city===c)+'">'+esc(c)+'</button>'; }).join('');
-  function inCity(e){ return !city||venue(e.v).city===city; }
-  var rg=weekendRange();
-  var wk=sortedEvents().filter(function(e){ return upcoming(e)&&inCity(e)&&e.off>=rg[0]&&e.off<=rg[1]; })
-    .sort(function(a,b){ return (S.counts[b.id]||0)-(S.counts[a.id]||0)||a.off-b.off||(a.time||'').localeCompare(b.time||''); }).slice(0,8);
-  var soon=S.user?S.going.map(evt).filter(function(e){ return e&&e.off>=0&&e.off<=1; }):[];
-  var fresh=EVENTS.filter(function(e){ return upcoming(e)&&inCity(e)&&e.createdAt; }).sort(function(a,b){ return b.createdAt.localeCompare(a.createdAt)||a.off-b.off; }).slice(0,4);
-  var friendEv=S.user?sortedEvents().filter(function(e){ return upcoming(e)&&friendsAt(e.id).length; }).slice(0,6):[];
-  var fy=S.user?sortedEvents().filter(function(e){ return upcoming(e)&&forYou(e); }):[], fyNew=fy.filter(isNew).length;
-  fy.sort(function(a,b){ return (isNew(b)?1:0)-(isNew(a)?1:0)||a.off-b.off; }); fy=fy.slice(0,6);
-  var h=cache.home, isAdmin=S.me&&S.me.role==='admin', canPost=isAdmin||(S.me&&S.me.role==='artist'&&S.me.verified);
-  var news=h==='loading'||!h?loadingBox():(h.posts.length?h.posts.map(postHTML).join(''):emptyBox(t('no_posts')));
-  var ticker=h==='loading'||!h?'':(headlinesFor(h).length?'<div class="people">'+headlinesFor(h).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div><p class="sub" style="font-size:0.8125rem">'+t('ticker_note')+'</p>':'');
-  var form=canPost?'<details class="more"><summary>+ '+t('post_write')+'</summary><form class="form" data-form="post" style="margin-top:8px">'+
-    '<div class="field"><label for="p-title">'+t('post_title')+'</label><input id="p-title" name="title" type="text" maxlength="140" required></div>'+
-    '<div class="field"><label for="p-body">'+t('post_body')+'</label><textarea id="p-body" name="body" maxlength="4000"></textarea></div>'+
-    '<div class="field"><label for="p-link">'+t('post_link')+'</label><input id="p-link" name="link" type="url" placeholder="https://"></div>'+
-    '<div><button class="btn primary" type="submit">'+t('post_publish')+'</button></div></form></details>':'';
-  var marq=(h&&h!=='loading'&&headlinesFor(h).length)?(function(){ var items=headlinesFor(h).map(function(x){ return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><b>'+esc(x.source)+'</b>'+esc(x.title)+'</a>'; }).join(''); return '<div class="marquee" aria-label="'+esc(t('home_ticker'))+'"><div class="track">'+items+'<span aria-hidden="true" style="display:inline-flex;gap:40px">'+items.replace(/<a /g,'<a tabindex="-1" ')+'</span></div></div>'; })():'';
-  return marq+picker+installHTML()+'<p class="kicker">'+esc(t('home_kicker'))+'</p><h1>'+(S.me?esc(t('home_hi_name',{n:S.me.display_name})):t('home_hi'))+'</h1><p class="sub">'+t('home_sub')+'</p>'+
-    '<div class="chips" style="margin-top:14px">'+chips+'</div>'+
-    (wk.length?flyerHTML(wk[0]):'')+
-    (soon.length?'<div class="sec"><h2>'+t('home_remind')+'</h2><div class="list" style="margin-top:0">'+soon.map(eventCard).join('')+'</div></div>':'')+
-    (friendEv.length?'<div class="sec"><h2>'+t('home_friends')+'</h2><div class="list" style="margin-top:0">'+friendEv.map(eventCard).join('')+'</div></div>':'')+
-    (S.user?'<div class="sec"><h2>'+t('home_foryou')+'</h2>'+(fy.length?(fyNew?'<p class="kicker">● '+t('n_new',{n:fyNew})+'</p>':'<p class="sub" style="margin:0 0 10px">'+t('foryou_note')+'</p>')+'<div class="list" style="margin-top:0">'+fy.map(eventCard).join('')+'</div>':emptyBox(t('foryou_empty')+' <a class="link" href="#artists">'+t('home_artists')+'</a>'))+'</div>':'')+
-    '<div class="sec"><h2>'+(rg[0]===0?t('home_today'):t('home_weekend'))+'</h2>'+(wk.length?'<div class="list" style="margin-top:0">'+wk.map(eventCard).join('')+'</div>':emptyBox(t('home_weekend_none')))+
-      '<div class="row" style="margin-top:10px"><a class="btn small" href="#events">'+t('home_all_events')+' →</a><a class="btn small" href="#map">'+t('nav_map')+' →</a></div></div>'+
-    '<div class="sec"><h2>'+t('home_news')+'</h2>'+form+'<div style="margin-top:10px">'+news+'</div></div>'+
-    (ticker?'<div class="sec"><h2>'+t('home_ticker')+'</h2>'+ticker+'</div>':'')+
-    (fresh.length?'<div class="sec"><h2>'+t('home_new')+'</h2><div class="list" style="margin-top:0">'+fresh.map(eventCard).join('')+'</div></div>':'')+
-    '<div class="sec"><a class="btn" href="#artists">'+t('home_artists')+' →</a></div>';
 }
 
 /* ---------- Views: club ---------- */
@@ -1075,7 +1041,7 @@ function actText(uid){ var a=ACT[uid]; if(!a) return ''; var m=Math.round((Date.
   var d=Math.round(h/24); return d<7?t('m_active',{t:d+(de?(d===1?' Tag':' Tagen'):(d===1?' day':' days'))}):''; }
 function avDot(p,size,uid){ return '<span class="avw">'+av(p,size)+(uid&&isOnline(uid)?'<i class="odot"></i>':'')+'</span>'; }
 function paintStatus(){ var cid=chatCid(); if(cid){ var st=document.getElementById('chstat'); if(st) st.textContent=chStatusText(cid); return; }
-  if(isListHash()||location.hash==='#newmsg') render(false); }
+  if(isListHash()||location.hash==='#newmsg'||location.hash==='#crew') render(false); }
 setInterval(function(){ if(S.user&&V36===true&&!document.hidden) sb.rpc('touch_active').then(noop,noop); },60000);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden&&S.user&&V36===true){ sb.rpc('touch_active').then(noop,noop); loadActivity([],true); var cid=chatCid(); if(cid) loadChat(cid,true).catch(noop); } });
 
@@ -1089,7 +1055,7 @@ function ensureConnect(){
     var by={};
     rows.forEach(function(r){ if(!r.profiles||r.profile_id===S.user.id) return; var k=r.profile_id; (by[k]=by[k]||{p:r.profiles,ev:[],id:k}).ev.push(r.event_id); });
     cache.connect=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return b.ev.length-a.ev.length; });
-    if(location.hash==='#connect'||location.hash==='#newmsg') render(false);
+    if(location.hash==='#connect'||location.hash==='#newmsg'||location.hash==='#crew') render(false);
   }).catch(function(err){ cache.connect=[]; fail(err); });
 }
 function crewPeople(){
@@ -1575,9 +1541,7 @@ function rtStart(){
   refreshUnread(function(){ if(V36===true) sb.rpc('touch_active').then(noop,noop); });
 }
 function rtStop(){ if(RT){ try{ sb.removeChannel(RT); }catch(e){} RT=null; } if(RTN){ try{ sb.removeChannel(RTN); }catch(e){} RTN=null; } leaveTyping(); S.unread=0; V36=null; ACT={}; ACTIDS={}; TYPING={}; }
-function updateTabDot(){ var a=document.querySelector('#tabs a[href="#connect"]'); if(!a) return; var d=a.querySelector('.tdot');
-  if(S.unread&&!d){ d=document.createElement('b'); d.className='tdot'; a.appendChild(d); }
-  if(d){ if(S.unread){ d.textContent=S.unread>9?'9+':String(S.unread); d.setAttribute('aria-label',t('unread_n',{n:S.unread})); } else d.remove(); } }
+function updateTabDot(){ updateBell(); } /* Ungelesene Chats stehen jetzt am ✈-Knopf oben rechts (wie bei Instagram) */
 /* Emoji-Reaktionen: eine pro Person und Nachricht (wie bei Instagram), Doppelklick = ❤️, mehr im Menü (⋯ / lang drücken) */
 var REACTS=['❤️','🔥','😂','😮','🙌','👍'];
 function reactHTML(m,rs){
@@ -2053,7 +2017,7 @@ function viewMe(){
   if(cache.subs===null){
     cache.subs='loading';
     data(sb.from('events').select('id,title,starts_at,status').eq('created_by',S.user.id).order('created_at',{ascending:false}).limit(20))
-      .then(function(r){ cache.subs=r; if(location.hash==='#me') render(false); }).catch(function(err){ cache.subs='error'; if(location.hash==='#me') render(false); fail(err); });
+      .then(function(r){ cache.subs=r; if(location.hash==='#me-all') render(false); }).catch(function(err){ cache.subs='error'; if(location.hash==='#me-all') render(false); fail(err); });
   }
   var subs=cache.subs==='loading'?loadingBox():cache.subs==='error'?errBox():(cache.subs.length?'<div class="people">'+cache.subs.map(function(s){ var p=berlinParts(new Date(s.starts_at));
     return '<div class="person"><div class="grow"><strong>'+esc(s.title)+'</strong><p>'+esc(p.date)+'</p></div><span class="tag'+(s.status==='pending'?' hot':'')+'">'+(s.status==='pending'?t('pending'):esc(s.status))+'</span></div>'; }).join('')+'</div>':emptyBox(t('none_yet')));
@@ -2576,53 +2540,232 @@ function selectVenue(id,center){
 function focusVenueFromHash(id){ S.mapSel=id; MLWANT=id; }
 
 /* ---------- Router ---------- */
+/* ---------- Instagram-Aufbau: Feed, Entdecken, Neu, Crew, Profil ----------
+   Unten 5 Tabs wie bei Instagram. Mitteilungen und Chats oben rechts im Kopf.
+   Beispiel-Beiträge gibt es nur in der Vorschau (/dev/ oder lokal) und sind als „Beispiel“ markiert, nie live und nie in der Datenbank. */
+function isPreview(){ return /\/dev\//.test(location.pathname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
+var DEMO_POSTS=[
+  {id:'d1',name:'Beispiel-Kollektiv',de:['Timetable ist raus','So kann ein Beitrag von Veranstaltern aussehen: Timetable, Lineup oder Infos zum Einlass. Alles hier ist ein Beispiel.'],en:['Timetable is out','This is how a post from an organizer can look: timetable, line-up or door info. Everything here is an example.']},
+  {id:'d2',name:'Beispiel-Club',de:['Einlass ab 23 Uhr','Kurzer Hinweis an alle: Garderobe nur mit Bargeld, Awareness-Team am Eingang. (Beispiel)'],en:['Doors at 11 pm','Quick note: cloakroom is cash only, awareness team at the entrance. (Example)']},
+  {id:'d3',name:'Beispiel-Eventreihe',de:['Wer sucht noch Leute?','Schreib im Crew-Chat vom Event, wer mitkommen will. So finden sich Leute schon vorher. (Beispiel)'],en:['Still looking for people?','Post in the event crew chat who wants to join. People find each other before the night. (Example)']}
+];
+var FEEDN=12, EXN=30;
+function feedCity(){ return S.homeCity!==null?S.homeCity:((S.me&&S.me.city)||''); }
+function inFeedCity(e){ var c=feedCity(), v=venue(e.v); return !c||(v&&v.city===c); }
+function evScore(e){ return (has(S.going,e.id)?1000:0)+friendsAt(e.id).length*100+(S.user&&forYou(e)?50:0)+(S.counts[e.id]||0)*3+(CREWN[e.id]&&CREWN[e.id].c||0)*2-e.off; }
+/* Story-Leiste: Events der nächsten 7 Tage. Roter Ring = du oder deine Leute gehen hin. */
+function storyRowHTML(){
+  var evs=sortedEvents().filter(function(e){ return upcoming(e)&&e.off>=0&&e.off<=7&&inFeedCity(e); })
+    .sort(function(a,b){ return evScore(b)-evScore(a)||a.off-b.off; }).slice(0,15);
+  if(!evs.length) return '';
+  return '<div class="stories" role="list" aria-label="'+esc(t('feed_stories'))+'">'+evs.map(function(e){
+    var d=dayOf(e.off), hot=has(S.going,e.id)||friendsAt(e.id).length>0, lbl=e.off===0?t('chat_today'):fmtDow(d)+' '+d.getDate()+'.';
+    var face=e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':'<span class="sdate"><b>'+d.getDate()+'</b><small>'+esc(fmtMonth(d))+'</small></span>';
+    return '<a role="listitem" class="story'+(hot?' hot':'')+'" href="#event-'+e.id+'" aria-label="'+esc(e.title+', '+fmtLong(d))+'"><span class="sring">'+face+'</span><span class="sn">'+esc(e.title)+'</span><span class="sd">'+esc(lbl)+'</span></a>';
+  }).join('')+'</div>';
+}
+function posterHTML(e){ var d=dayOf(e.off), v=venue(e.v);
+  return '<div class="poster" style="--h:'+hue(e.title)+'"><span class="pd">'+esc(fmtDow(d).toUpperCase())+' '+d.getDate()+' '+MON[d.getMonth()]+'</span><strong>'+esc(e.title)+'</strong><span class="pv">'+esc(v?v.name:'')+'</span></div>'; }
+var IG={
+  heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.5A8.5 8.5 0 1 1 20.5 11.5z"/></svg>',
+  send:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+  save:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>'
+};
+function feedEvHTML(e){
+  var v=venue(e.v), d=dayOf(e.off), go=has(S.going,e.id), sv=has(S.saved,e.id), n=S.counts[e.id]||0, fr=friendsAt(e.id), o=orgsOf(e.id)[0];
+  var who=o?o.name:(v?v.name:''), sub=(v?v.name+' · '+cityCC(v.city).city:'');
+  var head='<div class="phead"><a class="pwho" href="'+(o?'#org-'+esc(o.slug):(v?'#club-'+v.id:'#event-'+e.id))+'">'+av(who,34)+'<span><strong>'+esc(who)+'</strong><em>'+esc(sub)+'</em></span></a>'+(isNew(e)&&forYou(e)?'<span class="newb">'+t('new_badge')+'</span>':'')+'</div>';
+  var media='<a class="pmedia'+(e.img?'':' sq')+'" href="#event-'+e.id+'" aria-label="'+esc(e.title)+'">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':posterHTML(e))+'</a>';
+  var acts='<div class="pacts"><button type="button" class="pa'+(go?' on':'')+'" data-act="go" data-id="'+e.id+'" aria-pressed="'+go+'" aria-label="'+esc(go?t('going'):t('go'))+'">'+IG.heart+'</button>'+
+    '<button type="button" class="pa" data-act="joingrp" data-id="'+e.id+'" aria-label="'+esc(t('feed_crewchat'))+'">'+IG.chat+'</button>'+
+    '<button type="button" class="pa" data-act="share" data-id="'+e.id+'" aria-label="'+esc(t('share'))+'">'+IG.send+'</button>'+
+    '<button type="button" class="pa sv'+(sv?' on':'')+'" data-act="save" data-id="'+e.id+'" aria-pressed="'+sv+'" aria-label="'+esc(t('saved_ev'))+'">'+IG.save+'</button></div>';
+  var social=fr.length?t('fr_n',{n:fr.length})+(n>fr.length?' · '+t('going_n',{n:n}):''):(n?t('going_n',{n:n}):'');
+  var cap='<div class="pcap">'+(social?'<p class="psoc">'+esc(social)+'</p>':'')+'<p><a href="#event-'+e.id+'"><b>'+esc(e.title)+'</b></a> '+esc(fmtShort(d))+(e.time?' · '+esc(e.time):'')+tixTag(e)+'</p>'+
+    (e.genres.length?'<p class="pgen">'+esc(e.genres.map(function(g){ return '#'+g.replace(/\s+/g,''); }).join(' '))+'</p>':'')+'</div>';
+  return '<article class="post">'+head+media+acts+cap+'</article>';
+}
+function feedPostHTML(p,demo){
+  var a=demo?{display_name:p.name}:(p.profiles||{}), title=demo?p[S.lang][0]:p.title, body=demo?p[S.lang][1]:p.body;
+  var who=a.display_name||'Rave Strngrs';
+  return '<article class="post txt">'+
+    '<div class="phead"><'+(a.handle?'a class="pwho" href="#u-'+esc(a.handle)+'"':'span class="pwho"')+'>'+av(demo?who:(a.avatar_url?a:who),34)+'<span><strong>'+esc(who)+(a.verified?VB:'')+'</strong><em>'+(demo?'':esc(relTime(p.created_at)))+'</em></span></'+(a.handle?'a':'span')+'>'+
+    (demo?'<span class="tag hot">'+t('feed_demo')+'</span>':'')+'</div>'+
+    '<div class="ptext" style="--h:'+hue(title)+'"><strong>'+esc(title)+'</strong></div>'+
+    '<div class="pcap">'+(body?'<p><b>'+esc(who)+'</b> '+esc(body)+'</p>':'')+
+    (!demo&&safeUrl(p.link)?'<p><a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener nofollow">'+esc(host(p.link))+' ↗</a></p>':'')+'</div></article>';
+}
+function viewFeed(){
+  if(cache.home===null) loadHome();
+  var city=feedCity(), cities={};
+  EVENTS.forEach(function(e){ var v=venue(e.v); if(v&&upcoming(e)) cities[v.city]=(cities[v.city]||0)+1; });
+  var top=Object.keys(cities).sort(function(a,b){ return cities[b]-cities[a]; }).slice(0,6);
+  if(city&&top.indexOf(city)<0) top.unshift(city);
+  var chips='<div class="chips fcity"><button type="button" class="chip" data-act="locate" aria-label="'+esc(t('loc_btn'))+'">📍</button><button type="button" class="chip" data-act="homecity" data-id="" aria-pressed="'+(city==='')+'">'+t('home_all')+'</button>'+
+    top.map(function(c){ return '<button type="button" class="chip" data-act="homecity" data-id="'+esc(c)+'" aria-pressed="'+(city===c)+'">'+esc(c)+'</button>'; }).join('')+'</div>';
+  var evs=sortedEvents().filter(function(e){ return upcoming(e)&&inFeedCity(e); });
+  /* Zuerst was dich betrifft (du/deine Leute/für dich), dann nach Datum */
+  var mine=evs.filter(function(e){ return evScore(e)>=50; }).sort(function(a,b){ return evScore(b)-evScore(a); }), seen={};
+  mine.forEach(function(e){ seen[e.id]=1; });
+  var list=mine.concat(evs.filter(function(e){ return !seen[e.id]; }));
+  var h=cache.home, posts=(h&&h!=='loading')?h.posts.map(function(p){ return feedPostHTML(p,false); }):[];
+  if(isPreview()) posts=posts.concat(DEMO_POSTS.map(function(p){ return feedPostHTML(p,true); }));
+  var items=[], pi=0;
+  list.slice(0,FEEDN).forEach(function(e,i){ items.push(feedEvHTML(e)); if(i%3===1&&pi<posts.length) items.push(posts[pi++]); });
+  while(pi<posts.length&&items.length<FEEDN+posts.length) items.push(posts[pi++]);
+  var more=list.length>FEEDN?'<div class="fmore"><button type="button" class="btn" data-act="feedmore">'+t('feed_more')+'</button></div>':
+    '<div class="fend"><p>'+t('feed_end')+'</p><a class="btn small" href="#explore">'+t('nav_explore')+' →</a></div>';
+  var heads=(h&&h!=='loading')?headlinesFor(h):[];
+  var news=heads.length?'<div class="sec fnews"><h2>'+t('home_ticker')+'</h2><div class="people">'+heads.slice(0,5).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div></div>':'';
+  var needPick=S.homeCity===null&&!(S.me&&S.me.city);
+  var picker=needPick&&top.length?'<div class="citypick"><p class="kicker">'+t('pick_kicker')+'</p><h2>'+t('pick_t')+'</h2><div class="cpgrid">'+
+    top.map(function(c){ return '<button type="button" class="btn" data-act="homecity" data-id="'+esc(c)+'">'+esc(c)+'<em>'+cities[c]+'</em></button>'; }).join('')+
+    '<button type="button" class="btn" data-act="homecity" data-id="">'+t('pick_all')+'</button></div></div>':'';
+  var demoNote=isPreview()?'<p class="sub fdemo">'+t('feed_demo_note')+'</p>':'';
+  return '<div class="feed">'+storyRowHTML()+chips+picker+installHTML()+demoNote+
+    (items.length?items.join(''):emptyBox(t('home_weekend_none')))+more+news+'</div>';
+}
+/* Entdecken: Suche oben, darunter Bereiche und ein Kachel-Raster wie bei Instagram */
+function exploreBar(cur){
+  return '<nav class="exbar" aria-label="'+esc(t('nav_explore'))+'">'+[['explore','ex_all'],['events','nav_events'],['map','nav_map'],['orgs','ex_clubs'],['artists','nav_artists']].map(function(x){
+    return '<a class="chip" href="#'+x[0]+'"'+(cur===x[0]?' aria-current="page" aria-pressed="true"':' aria-pressed="false"')+'>'+t(x[1])+'</a>'; }).join('')+'</nav>';
+}
+function exResHTML(){
+  var q=normQ((S.exq||'').trim()); if(q.length<2) return '<p class="sub">'+t('rv_min')+'</p>';
+  var evs=sortedEvents().filter(function(e){ var v=venue(e.v); return upcoming(e)&&normQ(e.title+' '+(v?v.name+' '+v.city:'')+' '+(e.lineup||[]).join(' ')).indexOf(q)>=0; }).slice(0,8);
+  var vs=VENUES.filter(function(v){ return normQ(v.name+' '+v.city).indexOf(q)>=0; }).slice(0,5);
+  var os=ORGS.filter(function(o){ return normQ(o.name).indexOf(q)>=0; }).slice(0,5);
+  var out='';
+  if(evs.length) out+='<div class="sec"><h2>'+t('nav_events')+'</h2><div class="list" style="margin-top:0">'+evs.map(eventCard).join('')+'</div></div>';
+  if(vs.length||os.length) out+='<div class="sec"><h2>'+t('ex_clubs')+'</h2><div class="people">'+
+    vs.map(function(v){ return '<a class="person" href="#club-'+v.id+'">'+av(v.name,40)+'<div class="grow"><strong>'+esc(v.name)+'</strong><p>'+esc(v.city)+'</p></div></a>'; }).join('')+
+    os.map(function(o){ return '<a class="person" href="#org-'+esc(o.slug)+'">'+av(o.name,40)+'<div class="grow"><strong>'+esc(o.name)+'</strong><p>'+esc(t('org_'+o.kind)||'')+'</p></div></a>'; }).join('')+'</div></div>';
+  if(S.user) out+='<div class="sec"><h2>'+t('ex_people')+'</h2><div id="ex-ppl">'+loadingBox()+'</div></div>';
+  out+='<p class="sub"><a class="link" href="#artists">'+t('nav_artists')+' →</a></p>';
+  return out||emptyBox(t('ex_nohit'));
+}
+function paintExRes(){ var r=document.getElementById('ex-res'); if(!r) return; r.innerHTML=exResHTML();
+  if(S.user&&(S.exq||'').trim().length>=2) searchPeople(S.exq,function(list){ var p=document.getElementById('ex-ppl'); if(p) p.innerHTML=peopleResHTML(list,'');  }); }
+function viewExplore(){
+  var q=(S.exq||'').trim();
+  var search='<div class="exsearch" role="search"><label class="sr" for="ex-q">'+t('ex_search')+'</label><input id="ex-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(t('ex_search'))+'" value="'+esc(S.exq||'')+'"></div>';
+  if(q.length){ setTimeout(paintExRes,0); return search+exploreBar('explore')+'<div id="ex-res" aria-live="polite">'+loadingBox()+'</div>'; }
+  var evs=sortedEvents().filter(function(e){ return upcoming(e)&&inFeedCity(e); });
+  if(evs.length<9) evs=sortedEvents().filter(upcoming);
+  var tiles=evs.slice(0,EXN).map(function(e,i){ var d=dayOf(e.off), big=i%10===3;
+    return '<a class="tile'+(big?' big':'')+'" href="#event-'+e.id+'" aria-label="'+esc(e.title+', '+fmtShort(d))+'">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':posterHTML(e))+
+      (has(S.going,e.id)?'<i class="tgo" aria-hidden="true">✓</i>':'')+'</a>'; }).join('');
+  return search+exploreBar('explore')+(tiles?'<div class="grid3">'+tiles+'</div>':emptyBox(t('none_found')))+
+    (evs.length>EXN?'<div class="fmore"><button type="button" class="btn" data-act="exmore">'+t('feed_more')+'</button></div>':'');
+}
+/* ➕ Neu: was man anlegen kann, als Liste wie das Erstellen-Menü bei Instagram */
+function viewCreate(){
+  var isAdmin=S.me&&S.me.role==='admin', canPost=isAdmin||(S.me&&S.me.role==='artist'&&S.me.verified);
+  var row=function(href,ic,ti,d){ return '<a class="crrow" href="'+href+'"><span class="cric" aria-hidden="true">'+ic+'</span><span class="grow"><strong>'+t(ti)+'</strong><em>'+t(d)+'</em></span><span aria-hidden="true">›</span></a>'; };
+  var form=canPost?'<div class="sec"><h2>'+t('cr_post')+'</h2><form class="form" data-form="post">'+
+    '<div class="field"><label for="p-title">'+t('post_title')+'</label><input id="p-title" name="title" type="text" maxlength="140" required></div>'+
+    '<div class="field"><label for="p-body">'+t('post_body')+'</label><textarea id="p-body" name="body" maxlength="4000"></textarea></div>'+
+    '<div class="field"><label for="p-link">'+t('post_link')+'</label><input id="p-link" name="link" type="url" placeholder="https://"></div>'+
+    '<div><button class="btn primary" type="submit">'+t('post_publish')+'</button></div></form></div>':'';
+  return '<h1>'+t('cr_t')+'</h1><div class="crlist">'+
+    row('#newmsg','👥','cr_crew','cr_crew_d')+
+    row('#newgroup','💬','cr_group','cr_group_d')+
+    row(canAddEvents()?'#new-event':'#promoter','📅','cr_event','cr_event_d')+
+    '</div>'+form;
+}
+/* Crew: Leute finden, die zu den gleichen Events gehen (Prio 1: Connection) */
+function viewCrew(){
+  if(!S.user) return '<h1>'+t('nav_crew')+'</h1><p class="sub">'+t('crew_sub')+'</p><div class="empty">'+t('connect_login')+'<div class="row" style="justify-content:center;margin-top:12px"><a class="btn primary" href="#login" data-act="loginhere">'+t('to_login')+'</a></div></div>';
+  ensureConnect(); if(cache.chats===null) loadChats();
+  var ppl=crewPeople().filter(function(x){ return x.ev.length; });
+  loadActivity(ppl.map(function(x){ return x.p.id; }));
+  var sugg=ppl.length?'<div class="sec"><h2>'+t('crew_sugg')+'</h2><div class="chatl">'+ppl.map(function(x){
+    var p=x.p, ev=x.ev.map(evt).filter(Boolean)[0];
+    return '<div class="crow msr"><a class="cmain" href="#u-'+esc(p.handle||'')+'">'+avDot(p,48,p.id)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+'</strong>'+
+      (ev?'<span class="cl">'+esc(t('m_goes_too',{e:ev.title}))+'</span>':'')+'</div></a>'+
+      '<button type="button" class="btn small primary" data-act="dm" data-id="'+esc(p.id)+'"'+(ev&&!hasDm(p.id)?' data-t="'+esc(t('ice_ev',{e:ev.title}))+'"':'')+'>'+t('m_say_hi')+'</button></div>'; }).join('')+'</div></div>'
+    :'<div class="card nextev empty-cta"><p>'+t('crew_none')+'</p><div class="row"><a class="btn primary" href="#explore">'+t('nav_explore')+'</a></div></div>';
+  return '<h1>'+t('nav_crew')+'</h1><p class="sub">'+t('crew_sub')+'</p>'+crewRowIG()+sugg+
+    '<div class="sec"><h2>'+t('crew_find')+'</h2>'+peopleSearchBox('rv-q','',S.rvQ||'')+'</div>';
+}
+/* Profil wie bei Instagram: Bild links, Zahlen rechts, Knöpfe, darunter Raster. ☰ oben rechts = Einstellungen */
+var PRTAB='going';
+function viewMeIG(){
+  if(!S.user) return viewLogin();
+  var m=S.me; if(!m) return loadingBox();
+  var going=S.going.map(evt).filter(Boolean).sort(function(a,b){ return a.off-b.off; });
+  var saved=S.saved.map(evt).filter(Boolean).sort(function(a,b){ return a.off-b.off; });
+  var list=PRTAB==='saved'?saved:going;
+  var tiles=list.map(function(e){ return '<a class="tile" href="#event-'+e.id+'" aria-label="'+esc(e.title)+'">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':posterHTML(e))+'</a>'; }).join('');
+  var st=FSTATS[m.id]; fstatsHTML(m.id); st=FSTATS[m.id]||{a:'–',b:'–'};
+  var head='<div class="prtop"><h1 class="prh">'+esc(m.handle)+(m.verified?VB:'')+'</h1>'+
+    '<a class="ibtn2" href="#settings" aria-label="'+esc(t('settings'))+'">'+IG.menu+'</a></div>';
+  var stats='<div class="prstats"><div><b>'+going.length+'</b><span>'+t('pr_events')+'</span></div><a href="#followers-'+esc(m.id)+'"><b>'+st.a+'</b><span>'+t('followers_l')+'</span></a><a href="#following-'+esc(m.id)+'"><b>'+st.b+'</b><span>'+t('following_l')+'</span></a></div>';
+  var hero='<div class="prhero"><a href="#settings-profile" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,84)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+stats+'</div>'+
+    '<p class="prname"><b>'+esc(m.display_name)+'</b>'+(m.city?'<br><span>'+esc(m.city)+'</span>':'')+'</p>'+
+    '<div class="prbtns"><a class="btn small" href="#settings-profile">'+t('edit_profile')+'</a><button type="button" class="btn small" data-act="invshare">'+t('pr_share')+'</button></div>';
+  var tabs='<div class="prtabs" role="tablist"><button type="button" role="tab" data-act="prtab" data-id="going" aria-selected="'+(PRTAB==='going')+'">'+IG.grid+'<span>'+t('pr_going')+'</span></button>'+
+    '<button type="button" role="tab" data-act="prtab" data-id="saved" aria-selected="'+(PRTAB==='saved')+'">'+IG.save+'<span>'+t('pr_saved')+'</span></button></div>';
+  var more='<details class="more prmore"><summary>'+t('pr_more')+'</summary>'+
+    (m.role==='admin'?'<div class="row" style="margin-top:12px"><a class="btn primary" href="#admin">'+t('admin_open')+'</a></div>':'')+
+    inviteHTML()+
+    '<div class="sec"><h2>'+t('tier_t')+'</h2><div class="card"><p><b style="color:var(--text)">'+esc(tierLine())+'</b></p><div class="row">'+(canAddEvents()?'<a class="btn primary" href="#new-event">+ '+t('add_event')+'</a>':'<a class="btn" href="#promoter">'+t('pro_t')+'</a>')+'</div></div></div><div class="row" style="margin-top:16px"><a class="btn" href="#me-all">'+t('pr_all')+' →</a></div></details>';
+  return head+hero+toRateHTML()+tabs+(tiles?'<div class="grid3">'+tiles+'</div>':emptyBox(PRTAB==='saved'?t('none_yet'):t('crew_none')))+more;
+}
 var ICONS={
   home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-  events:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
-  artists:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
-  connect:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
-  me:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'
+  explore:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
+  create:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
+  crew:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c3 .2 5 1.9 5 4.9"/></svg>',
+  me:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'
 };
 function route(){
   var h=decodeURIComponent((location.hash||'#home').slice(1));
   if(/(^|[#&])error_code=|^error=/.test(h)) return {tab:'me',html:viewLinkBad()};
-  if(h==='new-event') return {tab:'events',html:viewNew()};
-  if(h==='promoter') return {tab:'me',html:viewPromoter()};
+  if(h==='new-event') return {tab:'create',html:viewNew()};
+  if(h==='promoter') return {tab:'create',html:viewPromoter()};
   var i=h.indexOf('-'), name=i<0?h:h.slice(0,i), arg=i<0?'':h.slice(i+1);
   switch(name){
-    case 'event': return {tab:'events',html:viewEvent(parseInt(arg,10))};
+    case 'event': return {tab:'explore',html:viewEvent(parseInt(arg,10))};
     case 'map':
       if(arg){ if(S.mapHash!==h){ S.mapHash=h; focusVenueFromHash(+arg); } } else S.mapHash=null;
-      return {tab:'map',html:viewMap(),map:true};
-    case 'club': return {tab:'map',html:viewClub(+arg)};
-    case 'artists': return {tab:'home',html:viewArtists()};
-    case 'artist': return {tab:'home',html:viewArtist(arg)};
-    case 'u': return {tab:'home',html:viewProfile(arg)};
-    case 'orgs': return {tab:'events',html:viewOrgs()};
-    case 'org': return {tab:'events',html:viewOrg(arg)};
+      return {tab:'explore',html:exploreBar('map')+viewMap(),map:true};
+    case 'club': return {tab:'explore',html:viewClub(+arg)};
+    case 'artists': return {tab:'explore',html:exploreBar('artists')+viewArtists()};
+    case 'artist': return {tab:'explore',html:viewArtist(arg)};
+    case 'u': return {tab:'crew',html:viewProfile(arg)};
+    case 'orgs': return {tab:'explore',html:exploreBar('orgs')+viewOrgs()};
+    case 'org': return {tab:'explore',html:viewOrg(arg)};
     case 'followers': return {tab:'me',html:viewFollowList(arg,true)};
     case 'following': return {tab:'me',html:viewFollowList(arg,false)};
-    case 'connect': return {tab:'connect',html:viewConnect()};
-    case 'chats': return {tab:'connect',html:viewChats()};
-    case 'requests': return {tab:'connect',html:viewRequests()};
-    case 'archive': return {tab:'connect',html:viewArchive()};
-    case 'newmsg': return {tab:'connect',html:viewNewMsg()};
-    case 'chatinfo': return {tab:'connect',html:viewChatInfo(+arg)};
-    case 'fwd': return {tab:'connect',html:viewForward()};
-    case 'newgroup': return {tab:'connect',html:viewNewGroup()};
-    case 'addgrp': return {tab:'connect',html:viewAddGroup(+arg)};
-    case 'chat': return {tab:'connect',html:viewChat(+arg)};
-    case 'sendev': return {tab:'connect',html:viewSendEv(+arg)};
-    case 'me': return {tab:'me',html:viewMe()};
-    case 'inbox': return {tab:'connect',html:viewInbox()};
+    case 'connect': return {tab:'home',html:viewConnect()};
+    case 'chats': return {tab:'home',html:viewChats()};
+    case 'requests': return {tab:'home',html:viewRequests()};
+    case 'archive': return {tab:'home',html:viewArchive()};
+    case 'newmsg': return {tab:'crew',html:viewNewMsg()};
+    case 'chatinfo': return {tab:'home',html:viewChatInfo(+arg)};
+    case 'fwd': return {tab:'home',html:viewForward()};
+    case 'newgroup': return {tab:'create',html:viewNewGroup()};
+    case 'addgrp': return {tab:'home',html:viewAddGroup(+arg)};
+    case 'chat': return {tab:'home',html:viewChat(+arg)};
+    case 'sendev': return {tab:'home',html:viewSendEv(+arg)};
+    case 'me': return {tab:'me',html:arg==='all'?viewMe():viewMeIG()};
+    case 'inbox': return {tab:'home',html:viewInbox()};
     case 'settings': return {tab:'me',html:viewSettings(arg)};
     case 'login': return {tab:'me',html:viewLogin()};
     case 'newpw': return {tab:'me',html:viewNewPw()};
     case 'reset': return {tab:'me',html:viewReset()};
     case 'admin': return {tab:'me',html:viewAdmin()};
-    case 'events': return {tab:'events',html:viewEvents()};
-    default: return {tab:'home',html:viewHome()};
+    case 'events': return {tab:'explore',html:exploreBar('events')+viewEvents()};
+    case 'explore': return {tab:'explore',html:viewExplore()};
+    case 'create': return {tab:'create',html:viewCreate()};
+    case 'crew': return {tab:'crew',html:viewCrew()};
+    default: return {tab:'home',html:viewFeed()};
   }
 }
 /* Datenschutz, Nutzungsbedingungen, Impressum: von jeder Seite mit einem Klick erreichbar */
@@ -2645,8 +2788,9 @@ function render(scroll){
   if(r.tab==='home'&&showWelcomeGate()) r={tab:'home',html:viewLogin(true)};
   document.body.classList.toggle('gated',r.html.indexOf('welcome gate')>=0);
   document.body.classList.toggle('chatpage',r.html.indexOf('<div class="chatwrap')===0);
-  document.getElementById('tabs').innerHTML=['home','events','map','connect','me'].map(function(k){
-    return '<a href="#'+k+'"'+(r.tab===k?' aria-current="page"':'')+'>'+ICONS[k]+'<span>'+t('nav_'+k)+'</span></a>'; }).join('');
+  document.getElementById('tabs').innerHTML=[['home','nav_feed'],['explore','nav_explore'],['create','nav_create'],['crew','nav_crew'],['me','nav_me']].map(function(k){
+    var ic=k[0]==='me'&&S.me&&S.me.avatar_url?'<span class="tav">'+av(S.me,26)+'</span>':ICONS[k[0]];
+    return '<a href="#'+k[0]+'"'+(r.tab===k[0]?' aria-current="page"':'')+' aria-label="'+esc(t(k[1]))+'">'+ic+'<span>'+t(k[1])+'</span></a>'; }).join('');
   /* Gleiche Seite neu gezeichnet (Chat-Update, Menü auf): nicht wieder einblenden, sonst springen Sheet und Vollbild mit */
   var hk=location.hash; view.classList.toggle('same',hk===LASTH); LASTH=hk;
   view.innerHTML=r.html+'<footer>'+legalLinks()+t('footer')+'</footer>';
@@ -2703,6 +2847,9 @@ document.addEventListener('click',function(ev){
   if(act==='orgfollow'){ if(needLogin()) return; var oid=+id, on2=has(S.orgFollow,oid); buzz();
     if(on2) S.orgFollow.splice(S.orgFollow.indexOf(oid),1); else { S.orgFollow.push(oid); toast(t('org_follow_toast')); } render(false);
     data(on2?sb.from('organizer_follows').delete().eq('profile_id',S.user.id).eq('organizer_id',oid):sb.from('organizer_follows').insert({profile_id:S.user.id,organizer_id:oid})).catch(fail); return; }
+  if(act==='feedmore'){ FEEDN+=12; render(false); return; }
+  if(act==='exmore'){ EXN+=30; render(false); return; }
+  if(act==='prtab'){ PRTAB=id==='saved'?'saved':'going'; render(false); return; }
   if(act==='locate'){ locateCity(); return; }
   if(act==='joingrp'){ if(needLogin()) return; data(sb.rpc('join_event_chat',{p_event:+id})).then(function(cid){ cache.chats=null; location.hash='#chat-'+cid; }).catch(fail); return; }
   if(act==='leavegrp'){ data(sb.rpc('leave_chat',{p_conv:+id})).then(function(){ cache.chats=null; location.hash='#chats'; }).catch(fail); return; }
@@ -2826,6 +2973,7 @@ document.addEventListener('input',function(ev){
   if(ev.target.id==='n-venue-q'){ document.getElementById('n-venue').value=''; vpickRender(ev.target); }
   if(ev.target.id==='f-q'){ S.q=ev.target.value; var l=document.getElementById('evlist'); if(l) l.innerHTML=eventsListHTML(); }
   if(ev.target.id==='dir-q'){ S.dir.q=ev.target.value; render(false); }
+  if(ev.target.id==='ex-q'){ var hadQ=!!(S.exq||'').trim(); S.exq=ev.target.value; if(hadQ!==!!S.exq.trim()) render(false); else { clearTimeout(CQT); CQT=setTimeout(paintExRes,220); } }
   if(ev.target.id==='set-q'){ SETQ=ev.target.value; var sr=document.getElementById('set-res'); if(sr) sr.innerHTML=setSearchHTML(); }
   if(ev.target.id==='art-q'){ S.art.q=ev.target.value; render(false); }
 });
