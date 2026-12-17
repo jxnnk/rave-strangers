@@ -15,3 +15,7 @@ for p in INTERNET ACCESS_COARSE_LOCATION RECORD_AUDIO; do
 done
 rm -f "$M.bak"
 grep -q 'android.permission.INTERNET' "$M" && echo "INTERNET-Recht gesetzt."
+# Anmelden mit Google/Apple: Rücksprung in die App über ravestrangers://login-callback
+grep -q 'android:scheme="ravestrangers"' "$M" || sed -i.bak 's#</activity>#<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="ravestrangers" android:host="login-callback"/></intent-filter></activity>#' "$M"
+rm -f "$M.bak"
+grep -q 'android:scheme="ravestrangers"' "$M" && echo "Login-Deep-Link gesetzt."
