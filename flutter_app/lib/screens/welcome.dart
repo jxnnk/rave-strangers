@@ -96,9 +96,31 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
     if (mounted) setState(() => _busy = false);
   }
 
-  // Anmelden mit Google / Apple: Knöpfe stehen schon, angebunden wird später
-  // (Supabase-Anbieter + Deep Link für die App). Bis dahin nur ein Hinweis.
+  // Anmelden mit Google / Apple. Auf true stellen, sobald der Anbieter in Supabase an ist und
+  // ravestrangers://login-callback unter Authentication → URL Configuration → Redirect URLs steht.
+  // Den Deep Link tragen tool/prepare_android.sh und tool/prepare_ios.sh ein; supabase_flutter liest ihn selbst.
   static const bool oauthReady = false;
+  static const String oauthRedirect = 'ravestrangers://login-callback';
+
+  Future<void> _oauth(String p) async {
+    if (!oauthReady) {
+      setState(() {
+        _msg = t('oa_soon');
+        _msgOk = false;
+      });
+      return;
+    }
+    try {
+      await sb.auth.signInWithOAuth(p == 'apple' ? OAuthProvider.apple : OAuthProvider.google, redirectTo: oauthRedirect);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _msg = t('oa_soon');
+          _msgOk = false;
+        });
+      }
+    }
+  }
 
   Widget _oauthButton(String p) {
     final google = p == 'google';
@@ -111,14 +133,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
           side: google ? null : const BorderSide(color: C.line2),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
-        onPressed: () {
-          if (!oauthReady) {
-            setState(() {
-              _msg = t('oa_soon');
-              _msgOk = false;
-            });
-          }
-        },
+        onPressed: _busy ? null : () => _oauth(p),
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           google
               ? Text('G', style: body(20, color: const Color(0xFF4285F4), weight: FontWeight.w800))

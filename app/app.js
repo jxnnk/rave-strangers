@@ -20,6 +20,7 @@ function authBack(){ return location.origin+location.pathname; }
 /* ---------- Texts ---------- */
 var T={
   de:{
+    ph_t:'Wähl deinen Nutzernamen',ph_sub:'So finden dich andere Raver. Du kannst ihn später in den Einstellungen ändern.',ph_save:'Weiter',ph_later:'Später',
     oa_google:'Mit Google fortfahren',oa_apple:'Mit Apple fortfahren',oa_or:'oder mit E-Mail',oa_soon:'Kommt bald. Bis dahin bitte mit E-Mail anmelden.',oa_age:'Mit Google oder Apple bestätigst du, dass du mindestens 18 bist, und akzeptierst Nutzungsbedingungen und Datenschutz.',
     nav_feed:'Feed',nav_explore:'Entdecken',nav_create:'Neu',nav_crew:'Crew',feed_stories:'Diese Woche',feed_demo:'Beispiel',feed_demo_note:'Beispiel-Beiträge von Veranstaltern: nur hier in der Vorschau, nicht echt.',feed_more:'Mehr anzeigen',feed_end:'Du hast alles gesehen.',feed_crewchat:'Crew-Chat zum Event',
     ex_all:'Alles',ex_search:'Events, Clubs, Artists, Leute suchen',ex_clubs:'Clubs & Veranstalter',ex_people:'Leute',ex_nohit:'Nichts gefunden.',
@@ -96,6 +97,7 @@ var T={
     footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.',legal_t:'Rechtliches',privacy_p:'Datenschutz',terms_p:'Nutzungsbedingungen',imprint_p:'Impressum'
   },
   en:{
+    ph_t:'Choose your username',ph_sub:'This is how other ravers find you. You can change it later in settings.',ph_save:'Continue',ph_later:'Later',
     oa_google:'Continue with Google',oa_apple:'Continue with Apple',oa_or:'or with email',oa_soon:'Coming soon. Please use email for now.',oa_age:'By continuing with Google or Apple you confirm you are at least 18 and accept the terms and privacy policy.',
     nav_feed:'Feed',nav_explore:'Explore',nav_create:'New',nav_crew:'Crew',feed_stories:'This week',feed_demo:'Example',feed_demo_note:'Example posts from organizers: only here in the preview, not real.',feed_more:'Show more',feed_end:'You are all caught up.',feed_crewchat:'Event crew chat',
     ex_all:'All',ex_search:'Search events, clubs, artists, people',ex_clubs:'Clubs & organizers',ex_people:'People',ex_nohit:'Nothing found.',
@@ -1971,6 +1973,18 @@ function oauthGo(p){
   try{ sessionStorage.setItem('rs-after',after()||'#home'); }catch(e){}
   sb.auth.signInWithOAuth({provider:p,options:{redirectTo:authBack()}}).then(function(r){ if(r&&r.error) throw r.error; }).catch(function(err){ if(window.console) console.error(err); toast(t('oa_soon')); });
 }
+/* Erster Login über Google/Apple: Konto hat nur einen automatischen Nutzernamen (u_…). Einmal fragen, wie bei Instagram. */
+function needsHandle(){ return !!(S.user&&S.me&&/^u_[0-9a-f]{16}$/.test(S.me.handle||'')&&lsGet('rs-handle-later')!==S.user.id); }
+function handleSuggest(n){ var b=normQ(n||'').replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'').slice(0,24); return b.length>=3?b:''; }
+function viewPickHandle(){ var m=S.me||{};
+  return '<div class="pickh"><h1>'+t('ph_t')+'</h1><p class="sub">'+t('ph_sub')+'</p>'+
+    '<form class="form" data-form="pickhandle" novalidate>'+
+    '<div class="field"><label for="ph-name">'+t('display_name')+'</label><input id="ph-name" name="name" type="text" maxlength="60" autocomplete="nickname" value="'+esc(m.display_name&&m.display_name!=='Raver'?m.display_name:'')+'" required></div>'+
+    '<div class="field"><label for="ph-handle">'+t('handle')+'</label><input id="ph-handle" name="handle" type="text" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(handleSuggest(m.display_name))+'" placeholder="dein.name" required></div>'+
+    '<p class="sub" style="margin:0;font-size:.8125rem">'+t('err_handle_fmt')+'</p>'+
+    '<div id="ph-err" class="sub" style="color:var(--accent);margin:0" role="alert"></div>'+
+    '<div class="row"><button class="btn primary" type="submit">'+t('ph_save')+'</button><button type="button" class="btn" data-act="handlelater">'+t('ph_later')+'</button></div></form></div>';
+}
 function viewLogin(gate){
   if(S.user){ setTimeout(function(){ location.hash='#me'; },0); return loadingBox(); }
   var login=S.authTab==='login', n=0;
@@ -2778,6 +2792,7 @@ function render(scroll){
   if(!S.ready){ view.innerHTML=loadingBox(); return; }
   var r=route();
   if(r.tab==='home'&&showWelcomeGate()) r={tab:'home',html:viewLogin(true)};
+  if(needsHandle()&&!/^#(settings|newpw|reset)/.test(location.hash)) r={tab:'me',html:viewPickHandle()};
   document.body.classList.toggle('gated',r.html.indexOf('welcome gate')>=0);
   document.body.classList.toggle('chatpage',r.html.indexOf('<div class="chatwrap')===0);
   document.getElementById('tabs').innerHTML=[['home','nav_feed'],['explore','nav_explore'],['create','nav_create'],['crew','nav_crew'],['me','nav_me']].map(function(k){
@@ -2842,6 +2857,7 @@ document.addEventListener('click',function(ev){
   if(act==='feedmore'){ FEEDN+=12; render(false); return; }
   if(act==='exmore'){ EXN+=30; render(false); return; }
   if(act==='prtab'){ PRTAB=id==='saved'?'saved':'going'; render(false); return; }
+  if(act==='handlelater'){ if(S.user) lsSet('rs-handle-later',S.user.id); render(false); return; }
   if(act==='oauth'){ oauthGo(id==='apple'?'apple':'google'); return; }
   if(act==='locate'){ locateCity(); return; }
   if(act==='joingrp'){ if(needLogin()) return; data(sb.rpc('join_event_chat',{p_event:+id})).then(function(cid){ cache.chats=null; location.hash='#chat-'+cid; }).catch(fail); return; }
@@ -3134,6 +3150,15 @@ document.addEventListener('submit',function(ev){
       busy(false);
       if(r.error){ errMe.textContent=r.error.code==='23505'?t('err_handle'):t('err_generic'); return; }
       S.me=r.data; cache.profile={}; render(false); toast(t('saved'));
+    });
+  } else if(kind==='pickhandle'){
+    var ph=String(fd.get('handle')||'').trim().toLowerCase().replace(/^@/,''), pn=String(fd.get('name')||'').trim(), phErr=document.getElementById('ph-err');
+    if(!/^[a-z0-9_.]{3,30}$/.test(ph)){ phErr.textContent=t('err_handle_fmt'); return; }
+    busy(true);
+    sb.from('profiles').update({handle:ph,display_name:pn||S.me.display_name}).eq('id',S.user.id).select().single().then(function(r){
+      busy(false);
+      if(r.error){ phErr.textContent=r.error.code==='23505'?t('err_handle'):t('err_generic'); return; }
+      S.me=r.data; cache.profile={}; toast(t('saved')); var af=after(); try{ sessionStorage.removeItem('rs-after'); }catch(e){} location.hash=af&&af!=='#login'?af:'#home'; render(false);
     });
   } else if(kind==='promoter'){
     if(needLogin()) return;

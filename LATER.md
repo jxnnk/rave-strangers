@@ -98,3 +98,13 @@ Offen:
   Rechte pro Spalte + Umbau der Abfragen in Web und App (eigene Werte über my_inbox); alte App-Versionen fragen last_read_at
   direkt ab und würden sonst brechen. Erst machen, wenn alle auf der 036-App sind.
 - Fehlermeldungen in der App (debugPrint) landen auch im Release-Log; später durch eine stille Log-Funktion ersetzen.
+
+## Anmelden mit Google / Apple (vorbereitet 17.12.2026)
+Knöpfe stehen in Web und App. Was noch fehlt, wenn es final ist:
+- **Jannik, Google:** Google Cloud → OAuth-Client (Webanwendung), Weiterleitungs-URI `https://wnmxloykrnbrpvzxhnsb.supabase.co/auth/v1/callback`. Client-ID + Secret nur in Supabase → Authentication → Providers → Google eintragen. Kostenlos.
+- **Apple:** braucht das Apple-Entwicklerkonto. Dann Services-ID + Schlüssel in Supabase → Providers → Apple.
+- **Supabase → URL Configuration → Redirect URLs:** `https://jxnnk.github.io/rave-strangers/`, `…/dev/` und `ravestrangers://login-callback` (App).
+- **Migration 038** einspielen (Name aus Google/Apple statt „Raver“).
+- **Web** schaltet sich selbst frei (liest `/auth/v1/settings`). **App:** in `flutter_app/lib/screens/welcome.dart` `oauthReady = true` setzen. Deep Link setzen `tool/prepare_android.sh` und `tool/prepare_ios.sh` (Fero: einmal neu laufen lassen).
+- App Store 4.8: Wenn Google in der iOS-App an ist, muss Apple auch an sein.
+- Neue Konten über Google/Apple werden beim ersten Login nach ihrem Nutzernamen gefragt (Web; App folgt).

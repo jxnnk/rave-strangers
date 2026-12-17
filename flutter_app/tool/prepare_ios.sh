@@ -34,6 +34,9 @@ pb NSLocationAlwaysAndWhenInUseUsageDescription string "Rave Strngrs nutzt deine
 pb NSPhotoLibraryUsageDescription string "Damit du ein Profilbild oder ein Foto im Chat aus deiner Galerie auswählen kannst. Nur das gewählte Bild wird hochgeladen."
 pb NSCameraUsageDescription string "Damit du im Chat ein Foto aufnehmen und senden kannst. Fotos werden nur gesendet, wenn du es willst."
 pb NSMicrophoneUsageDescription string "Damit du im Chat Sprachnachrichten aufnehmen kannst. Aufgenommen wird nur, solange du die Aufnahme-Taste nutzt, und gesendet erst, wenn du auf Senden tippst."
+# Anmelden mit Google/Apple: Rücksprung in die App über ravestrangers://login-callback
+/usr/libexec/PlistBuddy -c "Delete :CFBundleURLTypes" "$P" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLName string de.ravestrangers.login" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string ravestrangers" "$P"
 plutil -lint "$P"
 
 # 3) App-Icon (1024 px, ohne Transparenz; Xcode erzeugt alle Größen)
