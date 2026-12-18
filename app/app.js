@@ -22,7 +22,8 @@ var T={
   de:{
     ph_t:'Wähl deinen Nutzernamen',ph_sub:'So finden dich andere Raver. Du kannst ihn später in den Einstellungen ändern.',ph_save:'Weiter',ph_later:'Später',
     oa_google:'Mit Google fortfahren',oa_apple:'Mit Apple fortfahren',oa_or:'oder mit E-Mail',oa_soon:'Kommt bald. Bis dahin bitte mit E-Mail anmelden.',oa_age:'Mit Google oder Apple bestätigst du, dass du mindestens 18 bist, und akzeptierst Nutzungsbedingungen und Datenschutz.',
-    nav_feed:'Feed',nav_explore:'Entdecken',nav_create:'Neu',nav_crew:'Crew',feed_stories:'Diese Woche',feed_demo:'Beispiel',feed_demo_note:'Beispiel-Beiträge von Veranstaltern: nur hier in der Vorschau, nicht echt.',feed_more:'Mehr anzeigen',feed_end:'Du hast alles gesehen.',feed_crewchat:'Crew-Chat zum Event',
+    nav_start:'Start',nav_explore:'Entdecken',nav_crew:'Crew',feed_stories:'Diese Woche',feed_more:'Mehr anzeigen',
+    home_remind:'Du gehst hin',home_friends:'Deine Leute gehen hin',home_foryou:'Für dich',foryou_note:'Events von Artists und Clubs, denen du folgst.',home_today:'Heute und morgen',home_weekend:'Dein Wochenende',home_all_events:'Alle Events',home_news:'Neuigkeiten',ex_grid:'Raster',
     ex_all:'Alles',ex_search:'Events, Clubs, Artists, Leute suchen',ex_clubs:'Clubs & Veranstalter',ex_people:'Leute',ex_nohit:'Nichts gefunden.',
     cr_t:'Neu erstellen',cr_event:'Event eintragen',cr_event_d:'Für Veranstalter und Promoter',cr_crew:'Crew suchen',cr_crew_d:'Schreib Leute an, die auch hingehen',cr_group:'Gruppe gründen',cr_group_d:'Gruppen-Chat für dich und deine Leute',cr_post:'Beitrag schreiben',
     crew_sub:'Leute, die zu den gleichen Events gehen wie du.',crew_find:'Leute suchen',crew_sugg:'Gehen auch zu deinen Events',crew_none:'Sag bei einem Event „Ich gehe hin“, dann siehst du hier, wer noch kommt.',
@@ -99,7 +100,8 @@ var T={
   en:{
     ph_t:'Choose your username',ph_sub:'This is how other ravers find you. You can change it later in settings.',ph_save:'Continue',ph_later:'Later',
     oa_google:'Continue with Google',oa_apple:'Continue with Apple',oa_or:'or with email',oa_soon:'Coming soon. Please use email for now.',oa_age:'By continuing with Google or Apple you confirm you are at least 18 and accept the terms and privacy policy.',
-    nav_feed:'Feed',nav_explore:'Explore',nav_create:'New',nav_crew:'Crew',feed_stories:'This week',feed_demo:'Example',feed_demo_note:'Example posts from organizers: only here in the preview, not real.',feed_more:'Show more',feed_end:'You are all caught up.',feed_crewchat:'Event crew chat',
+    nav_start:'Home',nav_explore:'Explore',nav_crew:'Crew',feed_stories:'This week',feed_more:'Show more',
+    home_remind:'You are going',home_friends:'Your people are going',home_foryou:'For you',foryou_note:'Events by artists and clubs you follow.',home_today:'Today and tomorrow',home_weekend:'Your weekend',home_all_events:'All events',home_news:'News',ex_grid:'Grid',
     ex_all:'All',ex_search:'Search events, clubs, artists, people',ex_clubs:'Clubs & organizers',ex_people:'People',ex_nohit:'Nothing found.',
     cr_t:'Create',cr_event:'Add an event',cr_event_d:'For organizers and promoters',cr_crew:'Find a crew',cr_crew_d:'Message people who are going too',cr_group:'Start a group',cr_group_d:'Group chat for you and your people',cr_post:'Write a post',
     crew_sub:'People going to the same events as you.',crew_find:'Find people',crew_sugg:'Going to your events too',crew_none:'Tap “I\'m going” on an event and you will see who else is coming.',
@@ -698,7 +700,7 @@ function viewEvents(){
   var cities={}; VENUES.forEach(function(v){ cities[v.city]=1; });
   var cityOpts='<option value="">'+t('all_cities')+'</option>'+Object.keys(cities).sort(function(a,b){ return a.localeCompare(b,'de'); }).map(function(c){ return '<option'+(S.city===c?' selected':'')+'>'+esc(c)+'</option>'; }).join('');
   return '<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>'+t('events_title')+'</h1><p class="sub">'+t('events_sub')+'</p></div>'+
-    '<div class="row"><a class="btn" href="#map">'+t('nav_map')+'</a><a class="btn primary" href="#new-event">+ '+t('add_event')+'</a></div></div>'+
+    '<div class="row"><a class="btn primary" href="#new-event">+ '+t('add_event')+'</a></div></div>'+
     '<div class="filters"><div class="field f-q"><label for="f-q">'+t('search')+'</label><input id="f-q" type="text" value="'+esc(S.q)+'" placeholder="'+esc(t('search_ph'))+'" autocomplete="off"></div>'+
     '<div class="field"><label for="f-city">'+t('city')+'</label><select id="f-city" data-sel="city">'+cityOpts+'</select></div>'+
     '<div class="field"><label for="f-when">'+t('when')+'</label><select id="f-when" data-sel="when">'+whenOptions()+'</select></div></div>'+
@@ -2546,16 +2548,10 @@ function selectVenue(id,center){
 function focusVenueFromHash(id){ S.mapSel=id; MLWANT=id; }
 
 /* ---------- Router ---------- */
-/* ---------- Instagram-Aufbau: Feed, Entdecken, Neu, Crew, Profil ----------
-   Unten 5 Tabs wie bei Instagram. Mitteilungen und Chats oben rechts im Kopf.
-   Beispiel-Beiträge gibt es nur in der Vorschau (/dev/ oder lokal) und sind als „Beispiel“ markiert, nie live und nie in der Datenbank. */
-function isPreview(){ return /\/dev\//.test(location.pathname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
-var DEMO_POSTS=[
-  {id:'d1',name:'Beispiel-Kollektiv',de:['Timetable ist raus','So kann ein Beitrag von Veranstaltern aussehen: Timetable, Lineup oder Infos zum Einlass. Alles hier ist ein Beispiel.'],en:['Timetable is out','This is how a post from an organizer can look: timetable, line-up or door info. Everything here is an example.']},
-  {id:'d2',name:'Beispiel-Club',de:['Einlass ab 23 Uhr','Kurzer Hinweis an alle: Garderobe nur mit Bargeld, Awareness-Team am Eingang. (Beispiel)'],en:['Doors at 11 pm','Quick note: cloakroom is cash only, awareness team at the entrance. (Example)']},
-  {id:'d3',name:'Beispiel-Eventreihe',de:['Wer sucht noch Leute?','Schreib im Crew-Chat vom Event, wer mitkommen will. So finden sich Leute schon vorher. (Beispiel)'],en:['Still looking for people?','Post in the event crew chat who wants to join. People find each other before the night. (Example)']}
-];
-var FEEDN=12, EXN=30;
+/* ---------- Aufbau (18.12.2026): Start · Events · Karte · Crew · Profil ----------
+   Bedienung wie bei Instagram (Story-Leiste, Profil-Raster, Chats + Mitteilungen oben rechts),
+   Inhalte wie in der alten Version: Event-Listen statt Beitrags-Feed. */
+var EXN=30;
 function feedCity(){ return S.homeCity!==null?S.homeCity:((S.me&&S.me.city)||''); }
 function inFeedCity(e){ var c=feedCity(), v=venue(e.v); return !c||(v&&v.city===c); }
 function evScore(e){ return (has(S.going,e.id)?1000:0)+friendsAt(e.id).length*100+(S.user&&forYou(e)?50:0)+(S.counts[e.id]||0)*3+(CREWN[e.id]&&CREWN[e.id].c||0)*2-e.off; }
@@ -2573,39 +2569,23 @@ function storyRowHTML(){
 function posterHTML(e){ var d=dayOf(e.off), v=venue(e.v);
   return '<div class="poster" style="--h:'+hue(e.title)+'"><span class="pd">'+esc(fmtDow(d).toUpperCase())+' '+d.getDate()+' '+MON[d.getMonth()]+'</span><strong>'+esc(e.title)+'</strong><span class="pv">'+esc(v?v.name:'')+'</span></div>'; }
 var IG={
-  heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>',
-  chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.5A8.5 8.5 0 1 1 20.5 11.5z"/></svg>',
-  send:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
   save:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
-  dots:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>',
   menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   grid:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>'
 };
-function feedEvHTML(e){
-  var v=venue(e.v), d=dayOf(e.off), go=has(S.going,e.id), sv=has(S.saved,e.id), n=S.counts[e.id]||0, fr=friendsAt(e.id), o=orgsOf(e.id)[0];
-  var who=o?o.name:(v?v.name:''), sub=(v?v.name+' · '+cityCC(v.city).city:'');
-  var head='<div class="phead"><a class="pwho" href="'+(o?'#org-'+esc(o.slug):(v?'#club-'+v.id:'#event-'+e.id))+'">'+av(who,34)+'<span><strong>'+esc(who)+'</strong><em>'+esc(sub)+'</em></span></a>'+(isNew(e)&&forYou(e)?'<span class="newb">'+t('new_badge')+'</span>':'')+'</div>';
-  var media='<a class="pmedia'+(e.img?'':' sq')+'" href="#event-'+e.id+'" aria-label="'+esc(e.title)+'">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':posterHTML(e))+'</a>';
-  var acts='<div class="pacts"><button type="button" class="pa'+(go?' on':'')+'" data-act="go" data-id="'+e.id+'" aria-pressed="'+go+'" aria-label="'+esc(go?t('going'):t('go'))+'">'+IG.heart+'</button>'+
-    '<button type="button" class="pa" data-act="joingrp" data-id="'+e.id+'" aria-label="'+esc(t('feed_crewchat'))+'">'+IG.chat+'</button>'+
-    '<button type="button" class="pa" data-act="share" data-id="'+e.id+'" aria-label="'+esc(t('share'))+'">'+IG.send+'</button>'+
-    '<button type="button" class="pa sv'+(sv?' on':'')+'" data-act="save" data-id="'+e.id+'" aria-pressed="'+sv+'" aria-label="'+esc(t('saved_ev'))+'">'+IG.save+'</button></div>';
-  var social=fr.length?t('fr_n',{n:fr.length})+(n>fr.length?' · '+t('going_n',{n:n}):''):(n?t('going_n',{n:n}):'');
-  var cap='<div class="pcap">'+(social?'<p class="psoc">'+esc(social)+'</p>':'')+'<p><a href="#event-'+e.id+'"><b>'+esc(e.title)+'</b></a> '+esc(fmtShort(d))+(e.time?' · '+esc(e.time):'')+tixTag(e)+'</p>'+
-    (e.genres.length?'<p class="pgen">'+esc(e.genres.map(function(g){ return '#'+g.replace(/\s+/g,''); }).join(' '))+'</p>':'')+'</div>';
-  return '<article class="post">'+head+media+acts+cap+'</article>';
-}
-function feedPostHTML(p,demo){
-  var a=demo?{display_name:p.name}:(p.profiles||{}), title=demo?p[S.lang][0]:p.title, body=demo?p[S.lang][1]:p.body;
-  var who=a.display_name||'Rave Strngrs';
+/* Beiträge von Clubs, Artists und uns (Tabelle posts), schlicht als Text-Karte */
+function postCardHTML(p){
+  var a=p.profiles||{}, who=a.display_name||'Rave Strngrs';
   return '<article class="post txt">'+
-    '<div class="phead"><'+(a.handle?'a class="pwho" href="#u-'+esc(a.handle)+'"':'span class="pwho"')+'>'+av(demo?who:(a.avatar_url?a:who),34)+'<span><strong>'+esc(who)+(a.verified?VB:'')+'</strong><em>'+(demo?'':esc(relTime(p.created_at)))+'</em></span></'+(a.handle?'a':'span')+'>'+
-    (demo?'<span class="tag hot">'+t('feed_demo')+'</span>':'')+'</div>'+
-    '<div class="ptext" style="--h:'+hue(title)+'"><strong>'+esc(title)+'</strong></div>'+
-    '<div class="pcap">'+(body?'<p><b>'+esc(who)+'</b> '+esc(body)+'</p>':'')+
-    (!demo&&safeUrl(p.link)?'<p><a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener nofollow">'+esc(host(p.link))+' ↗</a></p>':'')+'</div></article>';
+    '<div class="phead"><'+(a.handle?'a class="pwho" href="#u-'+esc(a.handle)+'"':'span class="pwho"')+'>'+av(a.avatar_url?a:who,34)+'<span><strong>'+esc(who)+(a.verified?VB:'')+'</strong><em>'+esc(relTime(p.created_at))+'</em></span></'+(a.handle?'a':'span')+'></div>'+
+    '<div class="ptext" style="--h:'+hue(p.title)+'"><strong>'+esc(p.title)+'</strong></div>'+
+    '<div class="pcap">'+(p.body?'<p><b>'+esc(who)+'</b> '+esc(p.body)+'</p>':'')+
+    (safeUrl(p.link)?'<p><a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener nofollow">'+esc(host(p.link))+' ↗</a></p>':'')+'</div></article>';
 }
-function viewFeed(){
+function weekendRange(){ var wd=dayOf(0).getDay(); var start=(wd===5||wd===6||wd===0)?0:5-wd; var end=(7-wd)%7; if(end<start) end=start+2; return [start,end]; }
+function evSec(title,list,extra){ return list.length?'<div class="sec"><h2>'+title+'</h2>'+(extra||'')+'<div class="list" style="margin-top:0">'+list.map(eventCard).join('')+'</div></div>':''; }
+/* Start: Story-Leiste, Stadt, dann was dich betrifft, dann dein Wochenende als Timetable */
+function viewStart(){
   if(cache.home===null) loadHome();
   var city=feedCity(), cities={};
   EVENTS.forEach(function(e){ var v=venue(e.v); if(v&&upcoming(e)) cities[v.city]=(cities[v.city]||0)+1; });
@@ -2613,31 +2593,29 @@ function viewFeed(){
   if(city&&top.indexOf(city)<0) top.unshift(city);
   var chips='<div class="chips fcity"><button type="button" class="chip" data-act="locate" aria-label="'+esc(t('loc_btn'))+'">📍</button><button type="button" class="chip" data-act="homecity" data-id="" aria-pressed="'+(city==='')+'">'+t('home_all')+'</button>'+
     top.map(function(c){ return '<button type="button" class="chip" data-act="homecity" data-id="'+esc(c)+'" aria-pressed="'+(city===c)+'">'+esc(c)+'</button>'; }).join('')+'</div>';
-  var evs=sortedEvents().filter(function(e){ return upcoming(e)&&inFeedCity(e); });
-  /* Zuerst was dich betrifft (du/deine Leute/für dich), dann nach Datum */
-  var mine=evs.filter(function(e){ return evScore(e)>=50; }).sort(function(a,b){ return evScore(b)-evScore(a); }), seen={};
-  mine.forEach(function(e){ seen[e.id]=1; });
-  var list=mine.concat(evs.filter(function(e){ return !seen[e.id]; }));
-  var h=cache.home, posts=(h&&h!=='loading')?h.posts.map(function(p){ return feedPostHTML(p,false); }):[];
-  if(isPreview()) posts=posts.concat(DEMO_POSTS.map(function(p){ return feedPostHTML(p,true); }));
-  var items=[], pi=0;
-  list.slice(0,FEEDN).forEach(function(e,i){ items.push(feedEvHTML(e)); if(i%3===1&&pi<posts.length) items.push(posts[pi++]); });
-  while(pi<posts.length&&items.length<FEEDN+posts.length) items.push(posts[pi++]);
-  var more=list.length>FEEDN?'<div class="fmore"><button type="button" class="btn" data-act="feedmore">'+t('feed_more')+'</button></div>':
-    '<div class="fend"><p>'+t('feed_end')+'</p><a class="btn small" href="#explore">'+t('nav_explore')+' →</a></div>';
-  var heads=(h&&h!=='loading')?headlinesFor(h):[];
-  var news=heads.length?'<div class="sec fnews"><h2>'+t('home_ticker')+'</h2><div class="people">'+heads.slice(0,5).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div></div>':'';
   var needPick=S.homeCity===null&&!(S.me&&S.me.city);
   var picker=needPick&&top.length?'<div class="citypick"><p class="kicker">'+t('pick_kicker')+'</p><h2>'+t('pick_t')+'</h2><div class="cpgrid">'+
     top.map(function(c){ return '<button type="button" class="btn" data-act="homecity" data-id="'+esc(c)+'">'+esc(c)+'<em>'+cities[c]+'</em></button>'; }).join('')+
     '<button type="button" class="btn" data-act="homecity" data-id="">'+t('pick_all')+'</button></div></div>':'';
-  var demoNote=isPreview()?'<p class="sub fdemo">'+t('feed_demo_note')+'</p>':'';
-  return '<div class="feed">'+storyRowHTML()+chips+picker+installHTML()+demoNote+
-    (items.length?items.join(''):emptyBox(t('home_weekend_none')))+more+news+'</div>';
+  var rg=weekendRange(), shown={};
+  function take(list,n){ list=list.filter(function(e){ return !shown[e.id]; }).slice(0,n); list.forEach(function(e){ shown[e.id]=1; }); return list; }
+  var mine=S.user?take(S.going.map(evt).filter(function(e){ return e&&upcoming(e); }).sort(function(a,b){ return a.off-b.off; }),4):[];
+  var friends=S.user?take(sortedEvents().filter(function(e){ return upcoming(e)&&friendsAt(e.id).length; }),6):[];
+  var fy=S.user?take(sortedEvents().filter(function(e){ return upcoming(e)&&inFeedCity(e)&&forYou(e); }),6):[];
+  var wk=take(sortedEvents().filter(function(e){ return upcoming(e)&&inFeedCity(e)&&e.off>=rg[0]&&e.off<=rg[1]; })
+    .sort(function(a,b){ return (S.counts[b.id]||0)-(S.counts[a.id]||0)||a.off-b.off||(a.time||'').localeCompare(b.time||''); }),8);
+  var h=cache.home, posts=(h&&h!=='loading')?h.posts:[], heads=(h&&h!=='loading')?headlinesFor(h):[];
+  var news=heads.length?'<div class="sec fnews"><h2>'+t('home_ticker')+'</h2><div class="people">'+heads.slice(0,5).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div></div>':'';
+  return '<div class="feed">'+storyRowHTML()+chips+picker+installHTML()+
+    evSec(t('home_remind'),mine)+evSec(t('home_friends'),friends)+evSec(t('home_foryou'),fy,'<p class="sub" style="margin:0 0 10px">'+t('foryou_note')+'</p>')+
+    '<div class="sec"><h2>'+(rg[0]===0?t('home_today'):t('home_weekend'))+'</h2>'+(wk.length?'<div class="list" style="margin-top:0">'+wk.map(eventCard).join('')+'</div>':emptyBox(t('home_weekend_none')))+
+      '<div class="row" style="margin-top:10px"><a class="btn small" href="#events">'+t('home_all_events')+' →</a><a class="btn small" href="#map">'+t('nav_map')+' →</a></div></div>'+
+    (posts.length?'<div class="sec"><h2>'+t('home_news')+'</h2>'+posts.slice(0,3).map(postCardHTML).join('')+'</div>':'')+
+    news+'</div>';
 }
 /* Entdecken: Suche oben, darunter Bereiche und ein Kachel-Raster wie bei Instagram */
 function exploreBar(cur){
-  return '<nav class="exbar" aria-label="'+esc(t('nav_explore'))+'">'+[['explore','ex_all'],['events','nav_events'],['map','nav_map'],['orgs','ex_clubs'],['artists','nav_artists']].map(function(x){
+  return '<nav class="exbar" aria-label="'+esc(t('nav_explore'))+'">'+[['events','nav_events'],['explore','ex_grid'],['orgs','ex_clubs'],['artists','nav_artists']].map(function(x){
     return '<a class="chip" href="#'+x[0]+'"'+(cur===x[0]?' aria-current="page" aria-pressed="true"':' aria-pressed="false"')+'>'+t(x[1])+'</a>'; }).join('')+'</nav>';
 }
 function exResHTML(){
@@ -2694,8 +2672,10 @@ function viewCrew(){
     return '<div class="crow msr"><a class="cmain" href="#u-'+esc(p.handle||'')+'">'+avDot(p,48,p.id)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+'</strong>'+
       (ev?'<span class="cl">'+esc(t('m_goes_too',{e:ev.title}))+'</span>':'')+'</div></a>'+
       '<button type="button" class="btn small primary" data-act="dm" data-id="'+esc(p.id)+'"'+(ev&&!hasDm(p.id)?' data-t="'+esc(t('ice_ev',{e:ev.title}))+'"':'')+'>'+t('m_say_hi')+'</button></div>'; }).join('')+'</div></div>'
-    :'<div class="card nextev empty-cta"><p>'+t('crew_none')+'</p><div class="row"><a class="btn primary" href="#explore">'+t('nav_explore')+'</a></div></div>';
-  return '<h1>'+t('nav_crew')+'</h1><p class="sub">'+t('crew_sub')+'</p>'+crewRowIG()+sugg+
+    :'<div class="card nextev empty-cta"><p>'+t('crew_none')+'</p><div class="row"><a class="btn primary" href="#events">'+t('nav_events')+'</a></div></div>';
+  var acts='<div class="crlist">'+[['#newmsg','👥','cr_crew','cr_crew_d'],['#newgroup','💬','cr_group','cr_group_d']].map(function(x){
+    return '<a class="crrow" href="'+x[0]+'"><span class="cric" aria-hidden="true">'+x[1]+'</span><span class="grow"><strong>'+t(x[2])+'</strong><em>'+t(x[3])+'</em></span><span aria-hidden="true">›</span></a>'; }).join('')+'</div>';
+  return '<h1>'+t('nav_crew')+'</h1><p class="sub">'+t('crew_sub')+'</p>'+crewRowIG()+acts+sugg+
     '<div class="sec"><h2>'+t('crew_find')+'</h2>'+peopleSearchBox('rv-q','',S.rvQ||'')+'</div>';
 }
 /* Profil wie bei Instagram: Bild links, Zahlen rechts, Knöpfe, darunter Raster. ☰ oben rechts = Einstellungen */
@@ -2713,7 +2693,7 @@ function viewMeIG(){
   var stats='<div class="prstats"><div><b>'+going.length+'</b><span>'+t('pr_events')+'</span></div><a href="#followers-'+esc(m.id)+'"><b>'+st.a+'</b><span>'+t('followers_l')+'</span></a><a href="#following-'+esc(m.id)+'"><b>'+st.b+'</b><span>'+t('following_l')+'</span></a></div>';
   var hero='<div class="prhero"><a href="#settings-profile" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,84)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+stats+'</div>'+
     '<p class="prname"><b>'+esc(m.display_name)+'</b>'+(m.city?'<br><span>'+esc(m.city)+'</span>':'')+'</p>'+
-    '<div class="prbtns"><a class="btn small" href="#settings-profile">'+t('edit_profile')+'</a><button type="button" class="btn small" data-act="invshare">'+t('pr_share')+'</button></div>';
+    '<div class="prbtns"><a class="btn small" href="#settings-profile">'+t('edit_profile')+'</a><button type="button" class="btn small" data-act="invshare">'+t('pr_share')+'</button><a class="btn small" href="#create">+ '+t('cr_t')+'</a></div>';
   var tabs='<div class="prtabs" role="tablist"><button type="button" role="tab" data-act="prtab" data-id="going" aria-selected="'+(PRTAB==='going')+'">'+IG.grid+'<span>'+t('pr_going')+'</span></button>'+
     '<button type="button" role="tab" data-act="prtab" data-id="saved" aria-selected="'+(PRTAB==='saved')+'">'+IG.save+'<span>'+t('pr_saved')+'</span></button></div>';
   var more='<details class="more prmore"><summary>'+t('pr_more')+'</summary>'+
@@ -2724,8 +2704,7 @@ function viewMeIG(){
 }
 var ICONS={
   home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-  explore:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
-  create:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
+  events:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   crew:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c3 .2 5 1.9 5 4.9"/></svg>',
   me:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
   map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'
@@ -2733,20 +2712,20 @@ var ICONS={
 function route(){
   var h=decodeURIComponent((location.hash||'#home').slice(1));
   if(/(^|[#&])error_code=|^error=/.test(h)) return {tab:'me',html:viewLinkBad()};
-  if(h==='new-event') return {tab:'create',html:viewNew()};
-  if(h==='promoter') return {tab:'create',html:viewPromoter()};
+  if(h==='new-event') return {tab:'me',html:viewNew()};
+  if(h==='promoter') return {tab:'me',html:viewPromoter()};
   var i=h.indexOf('-'), name=i<0?h:h.slice(0,i), arg=i<0?'':h.slice(i+1);
   switch(name){
-    case 'event': return {tab:'explore',html:viewEvent(parseInt(arg,10))};
+    case 'event': return {tab:'events',html:viewEvent(parseInt(arg,10))};
     case 'map':
       if(arg){ if(S.mapHash!==h){ S.mapHash=h; focusVenueFromHash(+arg); } } else S.mapHash=null;
       return {tab:'map',html:viewMap(),map:true};
     case 'club': return {tab:'map',html:viewClub(+arg)};
-    case 'artists': return {tab:'explore',html:exploreBar('artists')+viewArtists()};
-    case 'artist': return {tab:'explore',html:viewArtist(arg)};
+    case 'artists': return {tab:'events',html:exploreBar('artists')+viewArtists()};
+    case 'artist': return {tab:'events',html:viewArtist(arg)};
     case 'u': return {tab:'crew',html:viewProfile(arg)};
-    case 'orgs': return {tab:'explore',html:exploreBar('orgs')+viewOrgs()};
-    case 'org': return {tab:'explore',html:viewOrg(arg)};
+    case 'orgs': return {tab:'events',html:exploreBar('orgs')+viewOrgs()};
+    case 'org': return {tab:'events',html:viewOrg(arg)};
     case 'followers': return {tab:'me',html:viewFollowList(arg,true)};
     case 'following': return {tab:'me',html:viewFollowList(arg,false)};
     case 'connect': return {tab:'home',html:viewConnect()};
@@ -2756,7 +2735,7 @@ function route(){
     case 'newmsg': return {tab:'crew',html:viewNewMsg()};
     case 'chatinfo': return {tab:'home',html:viewChatInfo(+arg)};
     case 'fwd': return {tab:'home',html:viewForward()};
-    case 'newgroup': return {tab:'create',html:viewNewGroup()};
+    case 'newgroup': return {tab:'crew',html:viewNewGroup()};
     case 'addgrp': return {tab:'home',html:viewAddGroup(+arg)};
     case 'chat': return {tab:'home',html:viewChat(+arg)};
     case 'sendev': return {tab:'home',html:viewSendEv(+arg)};
@@ -2767,11 +2746,11 @@ function route(){
     case 'newpw': return {tab:'me',html:viewNewPw()};
     case 'reset': return {tab:'me',html:viewReset()};
     case 'admin': return {tab:'me',html:viewAdmin()};
-    case 'events': return {tab:'explore',html:exploreBar('events')+viewEvents()};
-    case 'explore': return {tab:'explore',html:viewExplore()};
-    case 'create': return {tab:'create',html:viewCreate()};
+    case 'events': return {tab:'events',html:exploreBar('events')+viewEvents()};
+    case 'explore': return {tab:'events',html:viewExplore()};
+    case 'create': return {tab:'me',html:viewCreate()};
     case 'crew': return {tab:'crew',html:viewCrew()};
-    default: return {tab:'home',html:viewFeed()};
+    default: return {tab:'home',html:viewStart()};
   }
 }
 /* Datenschutz, Nutzungsbedingungen, Impressum: von jeder Seite mit einem Klick erreichbar */
@@ -2795,7 +2774,7 @@ function render(scroll){
   if(needsHandle()&&!/^#(settings|newpw|reset)/.test(location.hash)) r={tab:'me',html:viewPickHandle()};
   document.body.classList.toggle('gated',r.html.indexOf('welcome gate')>=0);
   document.body.classList.toggle('chatpage',r.html.indexOf('<div class="chatwrap')===0);
-  document.getElementById('tabs').innerHTML=[['home','nav_feed'],['explore','nav_explore'],['map','nav_map'],['create','nav_create'],['crew','nav_crew'],['me','nav_me']].map(function(k){
+  document.getElementById('tabs').innerHTML=[['home','nav_start'],['events','nav_events'],['map','nav_map'],['crew','nav_crew'],['me','nav_me']].map(function(k){
     var ic=k[0]==='me'&&S.me&&S.me.avatar_url?'<span class="tav">'+av(S.me,26)+'</span>':ICONS[k[0]];
     return '<a href="#'+k[0]+'"'+(r.tab===k[0]?' aria-current="page"':'')+' aria-label="'+esc(t(k[1]))+'">'+ic+'<span>'+t(k[1])+'</span></a>'; }).join('');
   /* Gleiche Seite neu gezeichnet (Chat-Update, Menü auf): nicht wieder einblenden, sonst springen Sheet und Vollbild mit */
@@ -2854,7 +2833,6 @@ document.addEventListener('click',function(ev){
   if(act==='orgfollow'){ if(needLogin()) return; var oid=+id, on2=has(S.orgFollow,oid); buzz();
     if(on2) S.orgFollow.splice(S.orgFollow.indexOf(oid),1); else { S.orgFollow.push(oid); toast(t('org_follow_toast')); } render(false);
     data(on2?sb.from('organizer_follows').delete().eq('profile_id',S.user.id).eq('organizer_id',oid):sb.from('organizer_follows').insert({profile_id:S.user.id,organizer_id:oid})).catch(fail); return; }
-  if(act==='feedmore'){ FEEDN+=12; render(false); return; }
   if(act==='exmore'){ EXN+=30; render(false); return; }
   if(act==='prtab'){ PRTAB=id==='saved'?'saved':'going'; render(false); return; }
   if(act==='handlelater'){ if(S.user) lsSet('rs-handle-later',S.user.id); render(false); return; }
