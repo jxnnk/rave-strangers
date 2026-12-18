@@ -2740,8 +2740,8 @@ function route(){
     case 'event': return {tab:'explore',html:viewEvent(parseInt(arg,10))};
     case 'map':
       if(arg){ if(S.mapHash!==h){ S.mapHash=h; focusVenueFromHash(+arg); } } else S.mapHash=null;
-      return {tab:'explore',html:exploreBar('map')+viewMap(),map:true};
-    case 'club': return {tab:'explore',html:viewClub(+arg)};
+      return {tab:'map',html:viewMap(),map:true};
+    case 'club': return {tab:'map',html:viewClub(+arg)};
     case 'artists': return {tab:'explore',html:exploreBar('artists')+viewArtists()};
     case 'artist': return {tab:'explore',html:viewArtist(arg)};
     case 'u': return {tab:'crew',html:viewProfile(arg)};
@@ -2795,7 +2795,7 @@ function render(scroll){
   if(needsHandle()&&!/^#(settings|newpw|reset)/.test(location.hash)) r={tab:'me',html:viewPickHandle()};
   document.body.classList.toggle('gated',r.html.indexOf('welcome gate')>=0);
   document.body.classList.toggle('chatpage',r.html.indexOf('<div class="chatwrap')===0);
-  document.getElementById('tabs').innerHTML=[['home','nav_feed'],['explore','nav_explore'],['create','nav_create'],['crew','nav_crew'],['me','nav_me']].map(function(k){
+  document.getElementById('tabs').innerHTML=[['home','nav_feed'],['explore','nav_explore'],['map','nav_map'],['create','nav_create'],['crew','nav_crew'],['me','nav_me']].map(function(k){
     var ic=k[0]==='me'&&S.me&&S.me.avatar_url?'<span class="tav">'+av(S.me,26)+'</span>':ICONS[k[0]];
     return '<a href="#'+k[0]+'"'+(r.tab===k[0]?' aria-current="page"':'')+' aria-label="'+esc(t(k[1]))+'">'+ic+'<span>'+t(k[1])+'</span></a>'; }).join('');
   /* Gleiche Seite neu gezeichnet (Chat-Update, Menü auf): nicht wieder einblenden, sonst springen Sheet und Vollbild mit */
