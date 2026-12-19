@@ -20,30 +20,23 @@ function authBack(){ return location.origin+location.pathname; }
 /* ---------- Texts ---------- */
 var T={
   de:{
-    ph_t:'Wähl deinen Nutzernamen',ph_sub:'So finden dich andere Raver. Du kannst ihn später in den Einstellungen ändern.',ph_save:'Weiter',ph_later:'Später',
-    oa_google:'Mit Google fortfahren',oa_apple:'Mit Apple fortfahren',oa_or:'oder mit E-Mail',oa_soon:'Kommt bald. Bis dahin bitte mit E-Mail anmelden.',oa_age:'Mit Google oder Apple bestätigst du, dass du mindestens 18 bist, und akzeptierst Nutzungsbedingungen und Datenschutz.',
-    nav_feed:'Feed',nav_explore:'Entdecken',nav_create:'Neu',nav_crew:'Crew',feed_stories:'Diese Woche',feed_demo:'Beispiel',feed_demo_note:'Beispiel-Beiträge von Veranstaltern: nur hier in der Vorschau, nicht echt.',feed_more:'Mehr anzeigen',feed_end:'Du hast alles gesehen.',feed_crewchat:'Crew-Chat zum Event',
-    ex_all:'Alles',ex_search:'Events, Clubs, Artists, Leute suchen',ex_clubs:'Clubs & Veranstalter',ex_people:'Leute',ex_nohit:'Nichts gefunden.',
-    cr_t:'Neu erstellen',cr_event:'Event eintragen',cr_event_d:'Für Veranstalter und Promoter',cr_crew:'Crew suchen',cr_crew_d:'Schreib Leute an, die auch hingehen',cr_group:'Gruppe gründen',cr_group_d:'Gruppen-Chat für dich und deine Leute',cr_post:'Beitrag schreiben',
-    crew_sub:'Leute, die zu den gleichen Events gehen wie du.',crew_find:'Leute suchen',crew_sugg:'Gehen auch zu deinen Events',crew_none:'Sag bei einem Event „Ich gehe hin“, dann siehst du hier, wer noch kommt.',
-    pr_events:'Events',pr_going:'Geht hin',pr_saved:'Gemerkt',pr_more:'Mehr',pr_share:'Profil teilen',pr_all:'Verifizierung und eingereichte Events',
-    org_label:'Label',org_collective:'Kollektiv',org_series:'Eventreihe',org_promoter:'Veranstalter',org_festival:'Festival',by_org:'Veranstaltet von',org_dates:'Nächste Termine',org_none:'Gerade keine Termine bei uns. Folge, dann sagen wir Bescheid.',org_next_n:'{n} Termine',org_follow_toast:'Du bekommst Bescheid, wenn neue Termine kommen.',orgs_t:'Veranstalter, Clubs & Agenturen',org_agency:'Booking-Agentur',org_ig:'Instagram vom Veranstalter',dir_sub:'Alle Veranstalter, Kollektive, Clubs, Agenturen und Labels aus unseren Events. Von A bis Z.',dir_tab_orgs:'Veranstalter & Kollektive',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking-Agenturen',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Hervorgehoben',dir_busy:'Gerade viele Termine',dir_search:'Suche',dir_search_ph:'Name oder Stadt',dir_country:'Land',dir_type:'Art',dir_all:'Alle',dir_count:'{n} Einträge',dir_next:'Nächstes Event: {d}, {c}',dir_no_next:'Gerade kein Termin bei uns',dir_agency_none:'Noch keine Booking-Agenturen eingetragen. Du bist eine? Schreib uns.',past_t:'Vergangene Events',past_none:'Noch keine vergangenen Events bei uns.',art_search_ph:'Name des Artists',art_genre:'Genre',art_plays_in:'Spielt in',art_saved_f:'Gemerkt ({n})',art_count:'{n} Artists',art_more:'Suche nutzen, um alle zu sehen',art_kicker:'Artist',art_no_genre:'Genre unbekannt',art_unclaimed:'Dieses Profil kommt aus den Line-ups unserer Events. Instagram und SoundCloud erscheinen, sobald der Artist sein Profil verifiziert.',art_save:'Merken',art_saved:'Gemerkt',art_profile:'Zum Profil',art_next:'Nächste Gigs',art_none:'Gerade keine Gigs bei uns.',note_new_org:'Neu von {o}: {e}',follow:'Folgen',following_btn:'Du folgst',
+    org_label:'Label',org_collective:'Kollektiv',org_series:'Eventreihe',org_promoter:'Veranstalter',org_festival:'Festival',by_org:'Veranstaltet von',org_dates:'Nächste Termine',org_none:'Gerade keine Termine bei uns. Folge, dann sagen wir Bescheid.',org_next_n:'{n} Termine',org_follow_toast:'Du bekommst Bescheid, wenn neue Termine kommen.',orgs_t:'Veranstalter, Clubs & Agenturen',org_agency:'Booking-Agentur',org_ig:'Instagram vom Veranstalter',dir_sub:'Alle Veranstalter, Kollektive, Clubs, Agenturen und Labels aus unseren Events. Von A bis Z.',dir_tab_orgs:'Veranstalter & Kollektive',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking-Agenturen',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Hervorgehoben',dir_busy:'Gerade viele Termine',dir_search:'Suche',dir_search_ph:'Name oder Stadt',dir_country:'Land',dir_type:'Art',dir_all:'Alle',dir_count:'{n} Einträge',dir_next:'Nächstes Event: {d}, {c}',dir_no_next:'Gerade kein Termin bei uns',dir_agency_none:'Noch keine Booking-Agenturen eingetragen. Du bist eine? Schreib uns.',past_t:'Vergangene Events',past_none:'Noch keine vergangenen Events bei uns.',art_search_ph:'Name des Artists',art_genre:'Genre',art_plays_in:'Spielt in',art_saved_f:'Gemerkt ({n})',art_count:'{n} Artists',art_more:'Suche nutzen, um alle zu sehen',art_kicker:'Artist',art_no_genre:'Genre unbekannt',art_unclaimed:'Dieses Profil kommt aus den Line-ups unserer Events. Instagram und SoundCloud erscheinen, sobald der Artist sein Profil verifiziert.',art_save:'Merken',art_saved:'Gemerkt',art_profile:'Zum Profil',art_next:'Nächste Gigs',art_none:'Gerade keine Gigs bei uns.',orgs_search:'z. B. UNREAL, 44 Label, Teletech',note_new_org:'Neu von {o}: {e}',follow:'Folgen',following_btn:'Du folgst',
     tagline:'Nie mehr allein raven.',new_here:'Neu hier? Konto erstellen',have_account:'Schon dabei? Einloggen',skip:'Erst mal umschauen',legal_hint:'Mit der Anmeldung akzeptierst du Nutzungsbedingungen und Datenschutz.',
     loc_btn:'Meine Stadt finden',loc_wait:'Suche deine Stadt …',loc_ok:'Stadt: {c}',loc_far:'Nächste Stadt mit Events: {c}',loc_fail:'Standort nicht gefunden. Wähl deine Stadt einfach aus.',loc_denied:'Standort nicht erlaubt. Du kannst die Stadt auch auswählen.',loc_none:'Dein Gerät kann keinen Standort liefern.',
     followers_l:'Follower',following_l:'Folgt',write_dm:'Schreiben',
     edit_profile:'Profil bearbeiten',
     av_t:'Profilbild', av_pick:'Bild wählen', av_change:'Bild ändern', av_del:'Entfernen', av_hint:'JPG oder PNG. Wird quadratisch zugeschnitten.', av_busy:'Lädt hoch …', av_ok:'Profilbild gespeichert', av_gone:'Profilbild entfernt', av_err:'Bild konnte nicht hochgeladen werden', av_add:'Profilbild hinzufügen',
     crew_group:'Crew-Gruppe',crew_group_join:'Crew-Gruppe beitreten',leave_group:'Gruppe verlassen',send_to_chat:'In Chat senden',sent_ok:'Gesendet.',event_msg:'hat ein Event geteilt',event_gone:'Event nicht mehr verfügbar',members_n:'{n} Mitglieder',open:'Öffnen',invite_t:'Freunde einladen',invite_sub:'Wer über deinen Link mitmacht, landet direkt in einem Chat mit dir.',invite_msg:'Komm zu Rave Strngrs, dann gehen wir zusammen raven 🖤',invite_n:'{n} über deinen Link dabei',qr_t:'Dein QR-Code',qr_sub:'Im Club zeigen: scannen, mitmachen, schon seid ihr im Chat.',copy_link:'Link kopieren',
-    
+    highlight:'Highlight',
     settings:'Einstellungen',set_account:'Konto',set_privacy:'Privatsphäre',set_session:'Sitzung',set_email:'E-Mail ändern',set_email_hint:'Wir schicken dir einen Bestätigungslink an die neue Adresse. Erst nach dem Klick wird sie geändert.',set_email_sent:'Check dein Postfach und bestätige die neue Adresse.',reset_rate:'Gerade wurden zu viele Mails verschickt. Versuch es in einer Stunde nochmal.',set_notify_tickets:'Ticket-Alarm',set_notify_tickets_sub:'Wenn Tickets für gemerkte Events rauskommen',set_notify_new:'Neue Termine',set_notify_new_sub:'Wenn Clubs, denen du folgst, neue Events haben',set_notify_reminder:'Erinnerung',set_notify_reminder_sub:'Am Tag vor deinen Events',set_dm_open:'Nachrichten von allen',set_dm_open_sub:'Aus: Nur Leute, mit denen du schon schreibst, erreichen dich',set_going_visible:'„Ich gehe hin“ öffentlich',set_going_visible_sub:'Andere sehen, dass du hingehst (gilt für neue Zusagen)',set_blocked:'Blockierte Personen',set_blocked_none:'Du hast niemanden blockiert.',unblock:'Freigeben',
     signup_exists:'Mit dieser E-Mail gibt es schon ein Konto. Melde dich an oder nutze „Passwort vergessen?“.',
-    alarm_set:'Ticket-Alarm',alarm_on:'Ticket-Alarm an',alarm_note:'Noch keine Tickets? Aktivier den Ticket-Alarm, wir sagen dir Bescheid, sobald sie da sind.',alarm_toast:'Ticket-Alarm an. Wir melden uns, sobald es Tickets gibt.',get_tix:'Tickets',inbox_t:'Benachrichtigungen',note_tickets:'Tickets sind da: {e}',note_new:'Neu bei {v}: {e}',note_rem:'Morgen: {e}',inbox_note:'Push-Nachrichten aufs Handy kommen mit der App. Bis dahin landet alles hier.',
-    nav_events:'Events',nav_map:'Karte',nav_artists:'Artists',nav_me:'Profil',
-    inst_t:'Rave Strngrs als App',inst_sub:'Leg die App auf deinen Startbildschirm. Dann öffnet sie sich wie eine normale App.',inst_btn:'Installieren',inst_ios:'Auf dem iPhone: unten auf Teilen tippen, dann „Zum Home-Bildschirm“.',inst_x:'Später',ride_t:'Mitfahren',ride_sub:'Fährst du mit dem Auto hin und hast Plätze frei? Oder suchst du eine Mitfahrt? Schreib den Fahrer direkt an und teilt euch die Spritkosten.',ride_from:'Abfahrt in',ride_when:'Abfahrtszeit',ride_seats:'Freie Plätze',ride_note:'Hinweis (optional)',ride_note_ph:'z.B. Rückfahrt ca. 6 Uhr, Spritkosten teilen',ride_offer:'Mitfahrt anbieten',ride_none:'Noch keine Mitfahrten. Fährst du hin? Biete Plätze an.',ride_login:'Logg dich ein, um Mitfahrten zu sehen und anzubieten.',ride_line:'{from} → {to}',ride_seats_n:'{n} Plätze frei',ride_seat_1:'1 Platz frei',ride_open:'+ Mitfahrt anbieten',ride_mine:'Deine Fahrt',del_t:'Konto löschen',del_sub:'Löscht dein Profil, deine Zusagen, Crew-Einträge, Nachrichten und Bewertungen endgültig. Das lässt sich nicht rückgängig machen.',del_btn:'Konto endgültig löschen',del_q:'Wirklich löschen? Tipp zur Bestätigung LÖSCHEN ein.',del_word:'LÖSCHEN',del_done:'Dein Konto wurde gelöscht.',crew_find:'Crew finden',crew_find_sub:'Allein unterwegs oder noch Platz in der Gruppe? Schreib kurz, wer du bist. Andere können dich direkt anschreiben.',crew_ph:'z.B. Wir sind zu zweit aus Neukölln und suchen noch Leute zum Vorglühen und Hingehen',crew_post:'Eintragen',crew_del:'Löschen',crew_none:'Noch sucht niemand Anschluss. Trag dich als Erste:r ein.',crew_login:'Logg dich ein, um zu sehen, wer für diesen Abend noch Leute sucht.',crew_mine:'Dein Eintrag',msg_btn:'Nachricht',chats:'Chats',chats_none:'Noch keine Chats. Schreib Leute bei einem Event unter „Crew finden“ an.',chat_ph:'Nachricht …',send:'Senden',chat_today:'Heute',chat_yday:'Gestern',chat_profile:'Profil ansehen',send_heart:'Herz senden',stk_t:'Sticker',gif_t:'GIFs',tray_open:'Sticker, GIFs und Events',tray_x:'Schließen',gif_ph:'GIPHY durchsuchen',gif_note:'Die GIF-Suche läuft über GIPHY (USA). Dabei gehen deine IP-Adresse und dein Suchbegriff an GIPHY.',gif_tap:'GIF antippen zum Laden',gif_tap_sub:'Lädt von GIPHY (USA)',gif_none:'Keine GIFs gefunden.',gif_err:'GIFs laden gerade nicht.',gif_by:'Powered by GIPHY',gif_prev:'GIF',stk_prev:'Sticker',stk_bin_da:'Bin da',stk_wo:'Wo bist du?',stk_bar:'Treff an der Bar',stk_floor:'Floor jetzt',stk_after:'Afterhour?',stk_wasser:'Wasser?',stk_akku:'Akku leer',stk_raus:'Bin draußen',stk_garderobe:'Garderobe',stk_bahn:'Erste Bahn?',stk_home:'Zuhause ✓',stk_bass:'Bass!!!',chat_start:'Sag Hallo 👋',chat_safety:'Triff dich zuerst an öffentlichen Orten und teil nur, was du teilen willst.',rate_limited:'Zu viele Nachrichten, warte kurz.',unread_n:'{n} neu',you_:'Du',block_q:'{n} blockieren? Ihr seht euch dann nicht mehr und könnt euch nicht mehr schreiben.',crew_cnt:'{n} suchen Leute',pick_kicker:'Willkommen',pick_t:'Wo ravst du?',pick_all:'Überall in DE',crew_t:'Wer kommt mit?',crew_sub:'Schick das Event in deine Gruppe. Wer zusagt, sieht, wer noch hingeht.',crew_wa:'In WhatsApp teilen',crew_more:'Teilen …',crew_copy:'Link kopieren',crew_msg:'Kommst du mit? 🖤',crew_going:'{n} gehen schon hin',adm_refs:'Herkunft (30 Tage)',adm_refs_sub:'Besuche über geteilte Links und neue Konten je Quelle.',ref_visits:'Besuche',ref_signups:'Konten',home_all:'Überall',
-    home_weekend_none:'Für dieses Wochenende ist hier noch nichts eingetragen.',
-    home_ticker:'Aus der Szene',
-    post_title:'Überschrift',post_body:'Text',post_link:'Link (optional)',post_publish:'Veröffentlichen',post_done:'Beitrag ist online',
-    kind_news:'Redaktion',kind_artist:'Artist',kind_club:'Club',ago_now:'gerade eben',ago_min:'vor {n} Min.',ago_h:'vor {n} Std.',ago_d:'vor {n} Tagen',ago_1d:'gestern',
+    alarm_set:'Ticket-Alarm',alarm_on:'Ticket-Alarm an',alarm_note:'Noch keine Tickets? Aktivier den Ticket-Alarm, wir sagen dir Bescheid, sobald sie da sind.',alarm_toast:'Ticket-Alarm an. Wir melden uns, sobald es Tickets gibt.',get_tix:'Tickets',inbox_t:'Benachrichtigungen',inbox_empty:'Noch nichts da. Merk dir Events oder folge Clubs. Dann melden wir uns hier, sobald Tickets rauskommen oder neue Termine dazukommen.',note_tickets:'Tickets sind da: {e}',note_new:'Neu bei {v}: {e}',note_rem:'Morgen: {e}',inbox_note:'Push-Nachrichten aufs Handy kommen mit der App. Bis dahin landet alles hier.',
+    nav_home:'Home',nav_events:'Events',nav_map:'Karte',nav_artists:'Artists',nav_connect:'Chats',nav_me:'Profil',
+    home_hi:'Was geht',inst_t:'Rave Strngrs als App',inst_sub:'Leg die App auf deinen Startbildschirm. Dann öffnet sie sich wie eine normale App.',inst_btn:'Installieren',inst_ios:'Auf dem iPhone: unten auf Teilen tippen, dann „Zum Home-Bildschirm“.',inst_x:'Später',ride_t:'Mitfahren',ride_sub:'Fährst du mit dem Auto hin und hast Plätze frei? Oder suchst du eine Mitfahrt? Schreib den Fahrer direkt an und teilt euch die Spritkosten.',ride_from:'Abfahrt in',ride_when:'Abfahrtszeit',ride_seats:'Freie Plätze',ride_note:'Hinweis (optional)',ride_note_ph:'z.B. Rückfahrt ca. 6 Uhr, Spritkosten teilen',ride_offer:'Mitfahrt anbieten',ride_none:'Noch keine Mitfahrten. Fährst du hin? Biete Plätze an.',ride_login:'Logg dich ein, um Mitfahrten zu sehen und anzubieten.',ride_line:'{from} → {to}',ride_seats_n:'{n} Plätze frei',ride_seat_1:'1 Platz frei',ride_open:'+ Mitfahrt anbieten',ride_mine:'Deine Fahrt',del_t:'Konto löschen',del_sub:'Löscht dein Profil, deine Zusagen, Crew-Einträge, Nachrichten und Bewertungen endgültig. Das lässt sich nicht rückgängig machen.',del_btn:'Konto endgültig löschen',del_q:'Wirklich löschen? Tipp zur Bestätigung LÖSCHEN ein.',del_word:'LÖSCHEN',del_done:'Dein Konto wurde gelöscht.',crew_find:'Crew finden',crew_find_sub:'Allein unterwegs oder noch Platz in der Gruppe? Schreib kurz, wer du bist. Andere können dich direkt anschreiben.',crew_ph:'z.B. Wir sind zu zweit aus Neukölln und suchen noch Leute zum Vorglühen und Hingehen',crew_post:'Eintragen',crew_del:'Löschen',crew_none:'Noch sucht niemand Anschluss. Trag dich als Erste:r ein.',crew_login:'Logg dich ein, um zu sehen, wer für diesen Abend noch Leute sucht.',crew_mine:'Dein Eintrag',msg_btn:'Nachricht',chats:'Chats',chats_none:'Noch keine Chats. Schreib Leute bei einem Event unter „Crew finden“ an.',chat_ph:'Nachricht …',send:'Senden',chat_today:'Heute',chat_yday:'Gestern',chat_profile:'Profil ansehen',chat_opts:'Optionen',send_heart:'Herz senden',stk_t:'Sticker',gif_t:'GIFs',tray_open:'Sticker, GIFs und Events',tray_x:'Schließen',gif_ph:'GIPHY durchsuchen',gif_note:'Die GIF-Suche läuft über GIPHY (USA). Dabei gehen deine IP-Adresse und dein Suchbegriff an GIPHY.',gif_tap:'GIF antippen zum Laden',gif_tap_sub:'Lädt von GIPHY (USA)',gif_none:'Keine GIFs gefunden.',gif_err:'GIFs laden gerade nicht.',gif_by:'Powered by GIPHY',gif_prev:'GIF',stk_prev:'Sticker',stk_bin_da:'Bin da',stk_wo:'Wo bist du?',stk_bar:'Treff an der Bar',stk_floor:'Floor jetzt',stk_after:'Afterhour?',stk_wasser:'Wasser?',stk_akku:'Akku leer',stk_raus:'Bin draußen',stk_garderobe:'Garderobe',stk_bahn:'Erste Bahn?',stk_home:'Zuhause ✓',stk_bass:'Bass!!!',chat_start:'Sag Hallo 👋',chat_safety:'Triff dich zuerst an öffentlichen Orten und teil nur, was du teilen willst.',rate_limited:'Zu viele Nachrichten, warte kurz.',unread_n:'{n} neu',chat_with:'Chat mit {n}',you_:'Du',block_q:'{n} blockieren? Ihr seht euch dann nicht mehr und könnt euch nicht mehr schreiben.',crew_cnt:'{n} suchen Leute',pick_kicker:'Willkommen',pick_t:'Wo ravst du?',pick_sub:'Wähl deine Stadt, dann zeigen wir dir zuerst, was dort läuft. Du kannst sie jederzeit oben ändern.',pick_other:'Andere Stadt',pick_all:'Überall in DE',crew_t:'Wer kommt mit?',crew_sub:'Schick das Event in deine Gruppe. Wer zusagt, sieht, wer noch hingeht.',crew_wa:'In WhatsApp teilen',crew_more:'Teilen …',crew_copy:'Link kopieren',crew_msg:'Kommst du mit? 🖤',crew_going:'{n} gehen schon hin',adm_refs:'Herkunft (30 Tage)',adm_refs_sub:'Besuche über geteilte Links und neue Konten je Quelle.',ref_visits:'Besuche',ref_signups:'Konten',home_hi_name:'Was geht, {n}',home_sub:'Dein Wochenende, News aus der Szene und was neu ist.',home_city:'Stadt',home_all:'Überall',
+    home_weekend:'Dein Wochenende',home_today:'Heute und morgen',home_weekend_none:'Für dieses Wochenende ist hier noch nichts eingetragen.',home_all_events:'Alle Events',
+    home_remind:'Du gehst hin',home_new:'Neu in der App',home_news:'News',home_ticker:'Aus der Szene',home_kicker:'Techno · Deutschland · Heute Nacht',ticker_note:'Schlagzeilen von Groove, Mixmag und DJ Mag. Ein Tipp öffnet den Artikel beim Magazin.',
+    no_posts:'Noch keine Beiträge.',post_write:'Beitrag schreiben',post_title:'Überschrift',post_body:'Text',post_link:'Link (optional)',post_publish:'Veröffentlichen',post_done:'Beitrag ist online',
+    kind_news:'Redaktion',kind_artist:'Artist',kind_club:'Club',home_artists:'Verifizierte Artists entdecken',ago_now:'gerade eben',ago_min:'vor {n} Min.',ago_h:'vor {n} Std.',ago_d:'vor {n} Tagen',ago_1d:'gestern',
     banner:'Beta: Events aus öffentlichen Kalendern (ohne Gewähr). Konten sind echt.',
     grp_tag:'Gruppe',rv_t:'Raver finden',rv_ph:'Name oder @handle',rv_none:'Niemand gefunden.',rv_min:'Tipp mindestens 2 Zeichen.',grp_new:'Neue Gruppe',grp_name:'Name der Gruppe',grp_pick:'Leute auswählen',grp_create:'Gruppe erstellen',grp_need:'Gib der Gruppe einen Namen und wähl mindestens eine Person.',grp_add:'Leute hinzufügen',grp_added:'{n} hinzugefügt',grp_rename:'Umbenennen',grp_rename_q:'Neuer Name der Gruppe',grp_members:'Mitglieder',grp_fol:'Leute, denen du folgst',grp_sel:'Ausgewählt',remove_x:'{n} entfernen',seen:'Gesehen',seen_n:'Gesehen von {n}',react:'Reagieren',react_with:'Mit {e} reagieren',ice_t:'Eisbrecher',ice_1:'Welcher Club ist gerade dein Favorit?',ice_2:'Wen willst du unbedingt noch live sehen?',ice_3:'Peaktime oder Afterhour?',ice_4:'Mit wem gehst du hin? Ist in eurer Crew noch Platz?',ice_ev:'Du gehst auch zu {e}? Lass uns zusammen hin!',common_t:'Ihr geht beide zu',dm_closed:'Diese Person nimmt gerade keine neuen Nachrichten an.',conn_say:'Geht auch hin. Sag Hallo!',new_msg_from:'Neue Nachricht von {n}',verified_a:'verifiziert',nav_aria:'Hauptmenü',lang_aria:'Sprache',upd_new:'Neue Version da.',upd_reload:'Neu laden',loading:'Lädt …',load_err:'Die Daten konnten nicht geladen werden. Prüf deine Verbindung und lade neu.',retry:'Neu laden',
     events_title:'Raves in Deutschland',events_sub:'Finde Nächte, DJs und Leute, die auch hinwollen.',
@@ -55,7 +48,7 @@ var T={
     lineup_tba:'Das Line-up steht noch nicht fest oder liegt uns nicht vor. Details über die Quelle.',
     banner_by:'Banner',
     who_goes:'Wer geht hin',nobody:'Noch niemand aus der Community. Sei die erste Person.',login_to_see:'Melde dich an, um zu sehen, wer hingeht.',
-    go:'Ich gehe hin',going:'Du gehst hin',save_ev:'Merken',saved_ev:'Gemerkt',fr_n:'{n} deiner Leute',fr_going:'Von deinen Leuten gehen hin',new_badge:'Neu',following:'Folge ich',follow_club:'Club folgen',followed_club:'Du folgst dem Club',push_note:'Push-Benachrichtigungen kommen mit der Handy-App. Bis dahin siehst du Neues unter „Für dich“ auf Home.',cd_in:'Noch {t}',cd_live:'Läuft gerade',cd_h:'{h} Std {m} Min',cd_d:'{d} T {h} Std',tix_t:'Tickets',tix_available:'Tickets verfügbar',tix_few:'Nur noch wenige Tickets',tix_sold_out:'Ausverkauft',tix_unknown:'Ticketstatus unbekannt',tix_shop:'Tickets im Ticketshop',tix_price:'Preis',tix_official:'Offizieller Ticketshop',tix_resale_off:'Offizieller Wiederverkauf',tix_swap:'TicketSwap: Tickets für {v}',tix_swap_note:'TicketSwap ist ein Fan-zu-Fan-Marktplatz mit Käuferschutz. Der Link zeigt alle Angebote für diesen Club, wähl dort dein Datum. Nicht jedes Event wird auf TicketSwap gehandelt. Wir haben keine Verbindung zu TicketSwap.',scam_t:'Achtung vor Ticket-Betrug',scam_1:'Zahl nie per PayPal „Freunde & Familie“, Überweisung oder Gutscheinkarten an Fremde. Dann ist dein Geld weg.',scam_2:'Screenshots oder PDFs von Tickets können zigfach verkauft werden. Sicher ist nur eine offizielle Umschreibung auf deinen Namen.',scam_3:'Wer Druck macht („nur noch heute“, „schnell zahlen“), ist meistens Betrug.',scam_4:'Kauf am besten über offizielle Shops oder Plattformen mit Käuferschutz.',rr6:'Ticket-Betrug',f_price:'Preis (z. B. 15–20 €)',f_tstatus:'Ticketstatus',login_why:'Danach geht es direkt dort weiter, wo du warst.',no_rating:'Noch keine Bewertung',route:'Route',close:'Schließen',map_fail:'Die Karte kann auf diesem Gerät nicht geladen werden. Unten findest du alle Orte als Liste.',rev_t:'Bewertungen',rev_none:'Noch keine Bewertungen. Sei die erste Person!',rev_write:'Club bewerten',rev_edit:'Deine Bewertung ändern',rev_overall:'Gesamt',rev_sound:'Sound',rev_crowd:'Crowd',rev_door:'Tür & Einlass',rev_safety:'Awareness & Sicherheit',rev_body:'Was sollten andere wissen? (optional)',rev_send:'Bewertung speichern',rev_saved:'Danke für deine Bewertung!',rev_need_star:'Bitte gib mindestens eine Gesamtwertung.',rev_login:'Melde dich an, um den Club zu bewerten.',rev_n:'{n} Bewertungen',rev_one:'1 Bewertung',rev_rules:'Bewerte fair und aus eigener Erfahrung. Keine Namen von Türstehern oder Gästen.',gcal:'In Google Kalender',share:'Teilen',copied:'Link kopiert',tickets:'Tickets & Infos',show_map:'Auf der Karte zeigen',
+    go:'Ich gehe hin',going:'Du gehst hin',save_ev:'Merken',saved_ev:'Gemerkt',fr_n:'{n} deiner Leute',fr_going:'Von deinen Leuten gehen hin',home_friends:'Deine Leute gehen hin',home_foryou:'Für dich',foryou_note:'Events von Artists und Clubs, denen du folgst.',foryou_empty:'Folge Artists und Clubs, dann landen ihre Termine hier.',new_badge:'Neu',n_new:'{n} neu seit deinem letzten Besuch',following:'Folge ich',follow_club:'Club folgen',followed_club:'Du folgst dem Club',push_note:'Push-Benachrichtigungen kommen mit der Handy-App. Bis dahin siehst du Neues unter „Für dich“ auf Home.',cd_in:'Noch {t}',cd_live:'Läuft gerade',cd_h:'{h} Std {m} Min',cd_d:'{d} T {h} Std',tix_t:'Tickets',tix_available:'Tickets verfügbar',tix_few:'Nur noch wenige Tickets',tix_sold_out:'Ausverkauft',tix_unknown:'Ticketstatus unbekannt',tix_shop:'Tickets im Ticketshop',tix_price:'Preis',tix_official:'Offizieller Ticketshop',tix_resale_off:'Offizieller Wiederverkauf',tix_swap:'TicketSwap: Tickets für {v}',tix_swap_note:'TicketSwap ist ein Fan-zu-Fan-Marktplatz mit Käuferschutz. Der Link zeigt alle Angebote für diesen Club, wähl dort dein Datum. Nicht jedes Event wird auf TicketSwap gehandelt. Wir haben keine Verbindung zu TicketSwap.',scam_t:'Achtung vor Ticket-Betrug',scam_1:'Zahl nie per PayPal „Freunde & Familie“, Überweisung oder Gutscheinkarten an Fremde. Dann ist dein Geld weg.',scam_2:'Screenshots oder PDFs von Tickets können zigfach verkauft werden. Sicher ist nur eine offizielle Umschreibung auf deinen Namen.',scam_3:'Wer Druck macht („nur noch heute“, „schnell zahlen“), ist meistens Betrug.',scam_4:'Kauf am besten über offizielle Shops oder Plattformen mit Käuferschutz.',rr6:'Ticket-Betrug',f_price:'Preis (z. B. 15–20 €)',f_tstatus:'Ticketstatus',share_more:'',login_why:'Danach geht es direkt dort weiter, wo du warst.',no_rating:'Noch keine Bewertung',route:'Route',close:'Schließen',map_fail:'Die Karte kann auf diesem Gerät nicht geladen werden. Unten findest du alle Orte als Liste.',rev_t:'Bewertungen',rev_none:'Noch keine Bewertungen. Sei die erste Person!',rev_write:'Club bewerten',rev_edit:'Deine Bewertung ändern',rev_overall:'Gesamt',rev_sound:'Sound',rev_crowd:'Crowd',rev_door:'Tür & Einlass',rev_safety:'Awareness & Sicherheit',rev_body:'Was sollten andere wissen? (optional)',rev_send:'Bewertung speichern',rev_saved:'Danke für deine Bewertung!',rev_need_star:'Bitte gib mindestens eine Gesamtwertung.',rev_login:'Melde dich an, um den Club zu bewerten.',rev_n:'{n} Bewertungen',rev_one:'1 Bewertung',rev_rules:'Bewerte fair und aus eigener Erfahrung. Keine Namen von Türstehern oder Gästen.',pop_hint:'Tippen für Details',gcal:'In Google Kalender',share:'Teilen',copied:'Link kopiert',tickets:'Tickets & Infos',show_map:'Auf der Karte zeigen',
     nophone_t:'Foto- und Videoverbot',nophone_d:'Der Veranstalter nennt ein Foto- und Videoverbot. Das Handy bleibt in der Tasche, Connect davor und danach.',
     source_t:'Quelle',source_note:'Bitte Zeit, Line-up und Preis beim Veranstalter prüfen.',report_ev:'Falsche Angaben melden',
     aware_t:'Awareness & Sicherheit',aware_d:'Wenn es dir oder anderen nicht gut geht: Sprich das Awareness-Team, die Security oder das Barpersonal an. Im Notfall 112 anrufen.',aware_team:'Awareness vor Ort: {x}',
@@ -63,18 +56,18 @@ var T={
     rules_t:'Regeln & Infos',r_phone:'Handy & Fotos',r_door:'Einlass',r_age:'Alter',r_access:'Barrierefreiheit',r_aware:'Awareness',not_set:'Noch nicht vom Club hinterlegt',photo_ban:'Fotoverbot, Handykamera wird am Einlass abgeklebt',
     upcoming:'Kommende Events',open_club:'Club-Seite',no_club:'Diesen Club gibt es nicht.',
     map_title:'Karte',map_sub:'Alle Clubs und Events auf einen Blick. Mit der Maus über einen Punkt fahren oder auf dem Handy antippen zeigt die Vorschau.',
-    only_events:'Nur Orte mit Events',venues_t:'Alle Orte',ev_one:'1 Event',ev_many:'{n} Events',
+    only_events:'Nur Orte mit Events',venues_t:'Alle Orte',ev_one:'1 Event',ev_many:'{n} Events',pick_marker:'Tippe auf einen Marker, um Events und Details zu sehen.',
     summary_map:'{v} Orte mit {e} Events im gewählten Zeitraum.',no_ev_here:'Keine Events an diesem Ort im gewählten Zeitraum.',
     approx:'Position ungefähr',zoom_in:'Vergrößern',zoom_out:'Verkleinern',zoom_reset:'Ganz Deutschland',loc_me:'Mein Standort',leg_ev:'Mit Events',leg_none:'Ohne Events',zero:'keine Events',
     artists_title:'Artists',artists_sub:'Alle DJs und Live-Acts aus den Line-ups unserer Events. Das rote Häkchen bedeutet: verifiziertes Profil.',
-    verified:'Verifizierter Artist',
-    m_search:'Suchen',m_search_l:'Chats, Leute und Nachrichten durchsuchen',m_new:'Neue Nachricht',m_req:'Anfragen',m_req_t:'Nachrichtenanfragen',m_req_sub:'Nachrichten von Leuten, denen du nicht folgst. Sie sehen erst, dass du gelesen hast, wenn du annimmst.',m_req_none:'Keine Anfragen.',m_req_banner:'{n} möchte dir schreiben. Du folgst der Person nicht.',m_req_hint:'Erst wenn du annimmst, sieht die Person, dass du ihre Nachrichten gelesen hast.',m_accept:'Annehmen',m_decline:'Löschen',m_arch:'Archiv',m_arch_n:'Archiv ({n})',m_arch_none:'Nichts archiviert.',m_pin:'Anpinnen',m_pin_sub:'Bleibt oben in deiner Chatliste.',m_unpin:'Lösen',m_mute:'Stummschalten',m_mute_sub:'Keine Hinweise und kein Zähler für diesen Chat.',m_unmute:'Ton an',m_archive:'Archivieren',m_unarchive:'Aus dem Archiv holen',m_archived:'Archiviert',m_delete:'Chat löschen',m_delete_q:'Chat löschen? Der Verlauf verschwindet nur bei dir.',m_deleted:'Chat gelöscht',m_markread:'Als gelesen markieren',m_opts:'Optionen für {n}',m_pinned:'Angepinnt',m_muted:'Stumm',m_online:'Jetzt aktiv',m_active:'Aktiv vor {t}',m_typing:'tippt …',m_typing_n:'{n} tippt …',m_reply:'Antworten',m_reply_to:'Antwort an {n}',m_you_self:'dich selbst',m_copy:'Kopieren',m_fwd:'Weiterleiten',m_fwd_t:'Weiterleiten an',m_fwded:'Weitergeleitet',m_edit:'Bearbeiten',m_editing:'Nachricht bearbeiten',m_edited:'Bearbeitet',m_unsend:'Zurückziehen',m_unsend_q:'Nachricht für alle zurückziehen?',m_unsent:'Nachricht zurückgezogen',m_report:'Melden',m_report_grp:'Gruppe melden',m_sent:'Gesendet',m_sending:'Wird gesendet …',m_img:'Foto',m_img_send:'Foto senden',m_img_open:'Foto groß ansehen',m_img_err:'Foto konnte nicht gesendet werden.',m_voice:'Sprachnachricht',m_voice_rec:'Sprachnachricht aufnehmen',m_rec_del:'Aufnahme löschen',m_cam:'Kamera',m_voice_play:'Abspielen',m_voice_pause:'Pause',m_voice_no:'Aufnehmen geht hier nicht: Der Browser kann es nicht oder das Mikrofon ist gesperrt.',m_rec_on:'Aufnahme läuft',m_cancel:'Abbrechen',m_info:'Chat-Infos',m_media:'Geteilte Fotos',m_find:'Im Chat suchen',m_find_none:'Nichts gefunden.',m_people:'Leute',m_msgs:'Nachrichten',m_sugg:'Vorschläge', m_empty_t:'Noch keine Chats', m_empty_p:'Hier schreibst du mit Ravern, zum Beispiel mit Leuten, die zum selben Event gehen wie du.', m_find_ravers:'Raver suchen',m_find_short:'Raver finden',m_req_short:'Anfragen', m_sugg_ev:'Gehen auch zu deinen Events', m_goes_too:'geht auch zu {e}', m_say_hi:'Hallo sagen', m_hint:'Tipp: Halt einen Chat gedrückt, dann kannst du ihn anpinnen, stummschalten oder archivieren.', m_hint_ok:'Verstanden',m_events:'Events',m_ev_none:'Merk dir Events oder sag „Ich gehe hin“, dann kannst du sie hier teilen.',m_notif_t:'Benachrichtigungen im Browser',m_notif_on:'Einschalten',m_notif_sub:'Damit du neue Nachrichten auch siehst, wenn Rave Strngrs im Hintergrund offen ist.',m_notif_ok:'Benachrichtigungen sind an.',m_notif_denied:'Benachrichtigungen sind im Browser gesperrt. Du kannst sie in den Website-Einstellungen erlauben.',m_new_photo:'hat ein Foto geschickt',m_new_voice:'hat eine Sprachnachricht geschickt',m_crew:'Deine Crew',m_jump:'Zur ursprünglichen Nachricht springen',m_quote_gone:'Nachricht nicht mehr verfügbar',m_msg_opts:'Optionen für die Nachricht',m_more:'Mehr',
+    no_artists:'Noch keine verifizierten Artists. Du legst auf? Beantrage die Verifizierung in deinem Profil.',verified:'Verifizierter Artist',
+    m_search:'Suchen',m_search_l:'Chats, Leute und Nachrichten durchsuchen',m_new:'Neue Nachricht',m_req:'Anfragen',m_req_n:'Anfragen ({n})',m_req_t:'Nachrichtenanfragen',m_req_sub:'Nachrichten von Leuten, denen du nicht folgst. Sie sehen erst, dass du gelesen hast, wenn du annimmst.',m_req_none:'Keine Anfragen.',m_req_banner:'{n} möchte dir schreiben. Du folgst der Person nicht.',m_req_hint:'Erst wenn du annimmst, sieht die Person, dass du ihre Nachrichten gelesen hast.',m_accept:'Annehmen',m_decline:'Löschen',m_arch:'Archiv',m_arch_n:'Archiv ({n})',m_arch_none:'Nichts archiviert.',m_f_all:'Alle',m_f_groups:'Gruppen',m_f_empty:'Hier ist gerade nichts.',m_filter:'Chats filtern',m_pin:'Anpinnen',m_pin_sub:'Bleibt oben in deiner Chatliste.',m_unpin:'Lösen',m_mute:'Stummschalten',m_mute_sub:'Keine Hinweise und kein Zähler für diesen Chat.',m_unmute:'Ton an',m_archive:'Archivieren',m_unarchive:'Aus dem Archiv holen',m_archived:'Archiviert',m_delete:'Chat löschen',m_delete_q:'Chat löschen? Der Verlauf verschwindet nur bei dir.',m_deleted:'Chat gelöscht',m_markread:'Als gelesen markieren',m_opts:'Optionen für {n}',m_pinned:'Angepinnt',m_muted:'Stumm',m_online:'Jetzt aktiv',m_active:'Aktiv vor {t}',m_typing:'tippt …',m_typing_n:'{n} tippt …',m_reply:'Antworten',m_reply_to:'Antwort an {n}',m_you_self:'dich selbst',m_copy:'Kopieren',m_fwd:'Weiterleiten',m_fwd_t:'Weiterleiten an',m_fwded:'Weitergeleitet',m_edit:'Bearbeiten',m_editing:'Nachricht bearbeiten',m_edited:'Bearbeitet',m_unsend:'Zurückziehen',m_unsend_q:'Nachricht für alle zurückziehen?',m_unsent:'Nachricht zurückgezogen',m_report:'Melden',m_report_grp:'Gruppe melden',m_sent:'Gesendet',m_sending:'Wird gesendet …',m_img:'Foto',m_img_send:'Foto senden',m_img_open:'Foto groß ansehen',m_img_err:'Foto konnte nicht gesendet werden.',m_voice:'Sprachnachricht',m_voice_rec:'Sprachnachricht aufnehmen',m_rec_del:'Aufnahme löschen',m_cam:'Kamera',m_voice_play:'Abspielen',m_voice_pause:'Pause',m_voice_no:'Aufnehmen geht hier nicht: Der Browser kann es nicht oder das Mikrofon ist gesperrt.',m_rec_on:'Aufnahme läuft',m_cancel:'Abbrechen',m_info:'Chat-Infos',m_media:'Geteilte Fotos',m_find:'Im Chat suchen',m_find_none:'Nichts gefunden.',m_people:'Leute',m_msgs:'Nachrichten',m_sugg:'Vorschläge', m_empty_t:'Noch keine Chats', m_empty_p:'Hier schreibst du mit Ravern, zum Beispiel mit Leuten, die zum selben Event gehen wie du.', m_find_ravers:'Raver suchen',m_find_short:'Raver finden',m_req_short:'Anfragen', m_sugg_ev:'Gehen auch zu deinen Events', m_goes_too:'geht auch zu {e}', m_say_hi:'Hallo sagen', m_hint:'Tipp: Halt einen Chat gedrückt, dann kannst du ihn anpinnen, stummschalten oder archivieren.', m_hint_ok:'Verstanden',m_events:'Events',m_ev_none:'Merk dir Events oder sag „Ich gehe hin“, dann kannst du sie hier teilen.',m_notif_t:'Benachrichtigungen im Browser',m_notif_on:'Einschalten',m_notif_sub:'Damit du neue Nachrichten auch siehst, wenn Rave Strngrs im Hintergrund offen ist.',m_notif_ok:'Benachrichtigungen sind an.',m_notif_denied:'Benachrichtigungen sind im Browser gesperrt. Du kannst sie in den Website-Einstellungen erlauben.',m_new_photo:'hat ein Foto geschickt',m_new_voice:'hat eine Sprachnachricht geschickt',m_crew:'Deine Crew',m_jump:'Zur ursprünglichen Nachricht springen',m_quote_gone:'Nachricht nicht mehr verfügbar',m_msg_opts:'Optionen für die Nachricht',m_more:'Mehr',
     set_notify_messages:'Neue Nachrichten',set_notify_messages_sub:'Hinweis bei neuen Nachrichten. Stummgeschaltete Chats und Anfragen bleiben still.',set_show_activity:'Aktivitätsstatus zeigen',set_show_activity_sub:'Leute, mit denen du chattest, sehen, ob du gerade aktiv bist. Ist es aus, siehst du das bei anderen auch nicht.',set_read_receipts:'Lesebestätigungen senden',set_read_receipts_sub:'Andere sehen „Gesehen“, wenn du ihre Nachricht gelesen hast.',
-    connect_title:'Chats',connect_sub:'Finde Raver, folge ihnen und schreib ihnen.',conn_fol_none:'Du folgst noch niemandem. Such oben nach Leuten oder folge Leuten von deinen Events.',conn_grp:'Event-Gruppe',conn_toev:'Events entdecken',msg_hi:'👋 Hey sagen',news_t:'Neuigkeiten',read_all:'Alle als gelesen markieren',news_empty:'Noch nichts Neues. Hier landen neue Nachrichten, neue Follower und Hinweise zu deinen Events.',note_follow:'{n} folgt dir jetzt',news_dm:'{p} hat dir geschrieben',news_dm_n:'{p} hat dir {n} Nachrichten geschrieben',news_grp:'{n} neue Nachrichten in {g}',someone:'Jemand',unread:'Ungelesen',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
-    goes_to:'geht zu',
-    
-    email:'E-Mail',password:'Passwort',pw_hint:'Mindestens 8 Zeichen',display_name:'Anzeigename',
-    login_btn:'Anmelden',signup_btn:'Konto erstellen',forgot:'Passwort vergessen?',reset_send_err:'Die Mail konnte gerade nicht verschickt werden. Das liegt an uns, nicht an dir. Bitte versuch es später nochmal.',reset_t:'Passwort zurücksetzen',reset_intro:'Kein Problem. Gib die E-Mail-Adresse deines Kontos ein, wir schicken dir einen Link.',reset_s1:'E-Mail eingeben und Link anfordern',reset_s2:'Mail öffnen und auf den neuesten Link tippen',reset_s3:'Neues Passwort festlegen, fertig',reset_btn:'Link senden',reset_sent_t:'Mail ist unterwegs',reset_sent_d:'Wenn es ein Konto mit {mail} gibt, kommt gleich eine Mail. Schau auch im Spam-Ordner. Öffne nur den neuesten Link, ältere werden ungültig.',reset_again:'Nochmal senden',reset_wait:'Nochmal senden in {n} s',reset_limit:'Gerade wurden zu viele Mails verschickt. Bitte versuch es in etwa einer Stunde nochmal.',reset_back:'Zurück zum Login',reset_open:'Passwort vergessen?',link_bad_t:'Link ungültig oder abgelaufen',link_bad_d:'Dieser Link funktioniert nicht mehr. Das passiert, wenn er älter ist oder schon ein neuerer verschickt wurde. Fordere einfach einen neuen an.',link_new:'Neuen Link anfordern',newpw_t:'Neues Passwort festlegen',newpw_l:'Neues Passwort (mind. 8 Zeichen)',newpw_l2:'Passwort wiederholen',newpw_btn:'Passwort speichern',newpw_ok:'Passwort geändert. Du bist eingeloggt.',newpw_mismatch:'Die Passwörter stimmen nicht überein.',newpw_need:'Öffne den Link aus der E-Mail „Passwort zurücksetzen“, um ein neues Passwort festzulegen.',change_pw:'Passwort ändern',
+    connect_title:'Chats',connect_sub:'Finde Raver, folge ihnen und schreib ihnen.',conn_ev_t:'Gehen zu deinen Events',conn_fol_t:'Du folgst',conn_fol_none:'Du folgst noch niemandem. Such oben nach Leuten oder folge Leuten von deinen Events.',conn_all:'Alle ansehen',conn_next_t:'Deine nächsten Events',conn_n:'{n} Leute gehen auch hin. Sag Hallo!',conn_n1:'{n} geht auch hin. Sag Hallo!',conn_n0:'Noch niemand sonst. Starte die Event-Gruppe und lad Leute ein!',conn_grp:'Event-Gruppe',conn_noev:'Markier Events mit „Ich gehe hin“. Dann siehst du hier, wer noch hingeht, und kannst direkt Hallo sagen.',conn_toev:'Events entdecken',msg_hi:'👋 Hey sagen',news_t:'Neuigkeiten',read_all:'Alle als gelesen markieren',news_empty:'Noch nichts Neues. Hier landen neue Nachrichten, neue Follower und Hinweise zu deinen Events.',note_follow:'{n} folgt dir jetzt',news_dm:'{p} hat dir geschrieben',news_dm_n:'{p} hat dir {n} Nachrichten geschrieben',news_grp:'{n} neue Nachrichten in {g}',someone:'Jemand',unread:'Ungelesen',connect_login:'Melde dich an und markier Events mit "Ich gehe hin", dann siehst du hier, wer noch hingeht.',
+    connect_none:'Noch niemand sonst bei deinen Events. Markier mehr Events oder lad Freunde ein.',goes_to:'geht zu',
+    chat_soon:'Mitfahrgelegenheiten findest du direkt beim jeweiligen Event.',
+    login_t:'Anmelden',signup_t:'Registrieren',email:'E-Mail',password:'Passwort',pw_hint:'Mindestens 8 Zeichen',display_name:'Anzeigename',
+    login_btn:'Anmelden',signup_btn:'Konto erstellen',forgot:'Passwort vergessen?',reset_send_err:'Die Mail konnte gerade nicht verschickt werden. Das liegt an uns, nicht an dir. Bitte versuch es später nochmal.',reset_t:'Passwort zurücksetzen',reset_intro:'Kein Problem. Gib die E-Mail-Adresse deines Kontos ein, wir schicken dir einen Link.',reset_s1:'E-Mail eingeben und Link anfordern',reset_s2:'Mail öffnen und auf den neuesten Link tippen',reset_s3:'Neues Passwort festlegen, fertig',reset_btn:'Link senden',reset_sent_t:'Mail ist unterwegs',reset_sent_d:'Wenn es ein Konto mit {mail} gibt, kommt gleich eine Mail. Schau auch im Spam-Ordner. Öffne nur den neuesten Link, ältere werden ungültig.',reset_again:'Nochmal senden',reset_wait:'Nochmal senden in {n} s',reset_limit:'Gerade wurden zu viele Mails verschickt. Bitte versuch es in etwa einer Stunde nochmal.',reset_back:'Zurück zum Login',reset_open:'Passwort vergessen?',link_bad_t:'Link ungültig oder abgelaufen',link_bad_d:'Dieser Link funktioniert nicht mehr. Das passiert, wenn er älter ist oder schon ein neuerer verschickt wurde. Fordere einfach einen neuen an.',link_new:'Neuen Link anfordern',newpw_t:'Neues Passwort festlegen',newpw_l:'Neues Passwort (mind. 8 Zeichen)',newpw_l2:'Passwort wiederholen',newpw_btn:'Passwort speichern',newpw_ok:'Passwort geändert. Du bist eingeloggt.',newpw_mismatch:'Die Passwörter stimmen nicht überein.',newpw_need:'Öffne den Link aus der E-Mail „Passwort zurücksetzen“, um ein neues Passwort festzulegen.',change_pw:'Passwort ändern',reset_sent:'Wenn es ein Konto mit dieser E-Mail gibt, ist ein Link zum Zurücksetzen unterwegs.',
     signup_done:'Fast geschafft: Wir haben dir eine E-Mail geschickt. Klick auf den Link darin, dann bist du angemeldet.',
     login_need:'Dafür musst du angemeldet sein.',to_login:'Anmelden oder registrieren',logout:'Abmelden',
     terms:'Mit der Registrierung bestätigst du, dass du mindestens 18 Jahre alt bist.',age_ok:'Ich bin mindestens 18 Jahre alt.',
@@ -97,30 +90,23 @@ var T={
     footer:'Rave Strngrs · Beta · Event-Daten aus öffentlichen Quellen, ohne Gewähr. Club-Adressen und Positionen: © OpenStreetMap-Mitwirkende.',legal_t:'Rechtliches',privacy_p:'Datenschutz',terms_p:'Nutzungsbedingungen',imprint_p:'Impressum'
   },
   en:{
-    ph_t:'Choose your username',ph_sub:'This is how other ravers find you. You can change it later in settings.',ph_save:'Continue',ph_later:'Later',
-    oa_google:'Continue with Google',oa_apple:'Continue with Apple',oa_or:'or with email',oa_soon:'Coming soon. Please use email for now.',oa_age:'By continuing with Google or Apple you confirm you are at least 18 and accept the terms and privacy policy.',
-    nav_feed:'Feed',nav_explore:'Explore',nav_create:'New',nav_crew:'Crew',feed_stories:'This week',feed_demo:'Example',feed_demo_note:'Example posts from organizers: only here in the preview, not real.',feed_more:'Show more',feed_end:'You are all caught up.',feed_crewchat:'Event crew chat',
-    ex_all:'All',ex_search:'Search events, clubs, artists, people',ex_clubs:'Clubs & organizers',ex_people:'People',ex_nohit:'Nothing found.',
-    cr_t:'Create',cr_event:'Add an event',cr_event_d:'For organizers and promoters',cr_crew:'Find a crew',cr_crew_d:'Message people who are going too',cr_group:'Start a group',cr_group_d:'Group chat for you and your people',cr_post:'Write a post',
-    crew_sub:'People going to the same events as you.',crew_find:'Find people',crew_sugg:'Going to your events too',crew_none:'Tap “I\'m going” on an event and you will see who else is coming.',
-    pr_events:'Events',pr_going:'Going',pr_saved:'Saved',pr_more:'More',pr_share:'Share profile',pr_all:'Verification and submitted events',
-    org_label:'Label',org_collective:'Collective',org_series:'Event series',org_promoter:'Promoter',org_festival:'Festival',by_org:'Hosted by',org_dates:'Next dates',org_none:'No dates with us right now. Follow and we will let you know.',org_next_n:'{n} dates',org_follow_toast:'We will let you know when new dates come up.',orgs_t:'Promoters, clubs & agencies',org_agency:'Booking agency',org_ig:'Promoter on Instagram',dir_sub:'All promoters, collectives, clubs, agencies and labels from our events. A to Z.',dir_tab_orgs:'Promoters & collectives',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking agencies',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Featured',dir_busy:'Lots of dates right now',dir_search:'Search',dir_search_ph:'Name or city',dir_country:'Country',dir_type:'Type',dir_all:'All',dir_count:'{n} entries',dir_next:'Next event: {d}, {c}',dir_no_next:'No date with us right now',dir_agency_none:'No booking agencies listed yet. You are one? Write to us.',past_t:'Past events',past_none:'No past events with us yet.',art_search_ph:'Artist name',art_genre:'Genre',art_plays_in:'Plays in',art_saved_f:'Saved ({n})',art_count:'{n} artists',art_more:'use search to see all',art_kicker:'Artist',art_no_genre:'Genre unknown',art_unclaimed:'This profile comes from the line-ups of our events. Instagram and SoundCloud show up once the artist verifies their profile.',art_save:'Save',art_saved:'Saved',art_profile:'View profile',art_next:'Next gigs',art_none:'No gigs with us right now.',note_new_org:'New from {o}: {e}',follow:'Follow',following_btn:'Following',
+    org_label:'Label',org_collective:'Collective',org_series:'Event series',org_promoter:'Promoter',org_festival:'Festival',by_org:'Hosted by',org_dates:'Next dates',org_none:'No dates with us right now. Follow and we will let you know.',org_next_n:'{n} dates',org_follow_toast:'We will let you know when new dates come up.',orgs_t:'Promoters, clubs & agencies',org_agency:'Booking agency',org_ig:'Promoter on Instagram',dir_sub:'All promoters, collectives, clubs, agencies and labels from our events. A to Z.',dir_tab_orgs:'Promoters & collectives',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking agencies',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Featured',dir_busy:'Lots of dates right now',dir_search:'Search',dir_search_ph:'Name or city',dir_country:'Country',dir_type:'Type',dir_all:'All',dir_count:'{n} entries',dir_next:'Next event: {d}, {c}',dir_no_next:'No date with us right now',dir_agency_none:'No booking agencies listed yet. You are one? Write to us.',past_t:'Past events',past_none:'No past events with us yet.',art_search_ph:'Artist name',art_genre:'Genre',art_plays_in:'Plays in',art_saved_f:'Saved ({n})',art_count:'{n} artists',art_more:'use search to see all',art_kicker:'Artist',art_no_genre:'Genre unknown',art_unclaimed:'This profile comes from the line-ups of our events. Instagram and SoundCloud show up once the artist verifies their profile.',art_save:'Save',art_saved:'Saved',art_profile:'View profile',art_next:'Next gigs',art_none:'No gigs with us right now.',orgs_search:'e.g. UNREAL, 44 Label, Teletech',note_new_org:'New from {o}: {e}',follow:'Follow',following_btn:'Following',
     tagline:'Never rave alone again.',new_here:'New here? Create account',have_account:'Already in? Log in',skip:'Look around first',legal_hint:'By signing up you accept the terms and privacy policy.',
     loc_btn:'Find my city',loc_wait:'Finding your city …',loc_ok:'City: {c}',loc_far:'Nearest city with events: {c}',loc_fail:'Could not get your location. Just pick your city.',loc_denied:'Location not allowed. You can pick the city instead.',loc_none:'Your device cannot provide a location.',
     followers_l:'Followers',following_l:'Following',write_dm:'Message',
     edit_profile:'Edit profile',
     av_t:'Profile picture', av_pick:'Choose photo', av_change:'Change photo', av_del:'Remove', av_hint:'JPG or PNG. Cropped to a square.', av_busy:'Uploading …', av_ok:'Profile picture saved', av_gone:'Profile picture removed', av_err:'Could not upload the photo', av_add:'Add profile picture',
     crew_group:'Crew group',crew_group_join:'Join crew group',leave_group:'Leave group',send_to_chat:'Send to chat',sent_ok:'Sent.',event_msg:'shared an event',event_gone:'Event no longer available',members_n:'{n} members',open:'Open',invite_t:'Invite friends',invite_sub:'Anyone who joins through your link lands straight in a chat with you.',invite_msg:'Join me on Rave Strngrs and let’s go raving together 🖤',invite_n:'{n} joined via your link',qr_t:'Your QR code',qr_sub:'Show it at the club: scan, join, and you are in a chat.',copy_link:'Copy link',
-    
+    highlight:'Highlight',
     settings:'Settings',set_account:'Account',set_privacy:'Privacy',set_session:'Session',set_email:'Change email',set_email_hint:'We send a confirmation link to the new address. It only changes after you click it.',set_email_sent:'Check your inbox and confirm the new address.',reset_rate:'Too many emails were sent just now. Please try again in an hour.',set_notify_tickets:'Ticket alert',set_notify_tickets_sub:'When tickets for saved events come out',set_notify_new:'New dates',set_notify_new_sub:'When clubs you follow add events',set_notify_reminder:'Reminder',set_notify_reminder_sub:'The day before your events',set_dm_open:'Messages from everyone',set_dm_open_sub:'Off: only people you already chat with can reach you',set_going_visible:'“I’m going” public',set_going_visible_sub:'Others see that you go (applies to new ones)',set_blocked:'Blocked people',set_blocked_none:'You have not blocked anyone.',unblock:'Unblock',
     signup_exists:'This email already has an account. Log in or use “Forgot password?”.',
-    alarm_set:'Ticket alert',alarm_on:'Ticket alert on',alarm_note:'No tickets yet? Turn on the ticket alert and we will tell you as soon as they are out.',alarm_toast:'Ticket alert on. We will let you know when tickets are out.',get_tix:'Tickets',inbox_t:'Notifications',note_tickets:'Tickets are out: {e}',note_new:'New at {v}: {e}',note_rem:'Tomorrow: {e}',inbox_note:'Push notifications to your phone arrive with the app. Until then everything lands here.',
-    nav_events:'Events',nav_map:'Map',nav_artists:'Artists',nav_me:'Profile',
-    inst_t:'Rave Strngrs as an app',inst_sub:'Add it to your home screen and it opens like a normal app.',inst_btn:'Install',inst_ios:'On iPhone: tap Share at the bottom, then “Add to Home Screen”.',inst_x:'Later',ride_t:'Ride share',ride_sub:'Driving there with free seats, or looking for a ride? Message the driver directly and split the fuel costs.',ride_from:'Leaving from',ride_when:'Departure',ride_seats:'Free seats',ride_note:'Note (optional)',ride_note_ph:'e.g. Back around 6am, split fuel',ride_offer:'Offer a ride',ride_none:'No rides yet. Driving there? Offer seats.',ride_login:'Log in to see and offer rides.',ride_line:'{from} → {to}',ride_seats_n:'{n} seats free',ride_seat_1:'1 seat free',ride_open:'+ Offer a ride',ride_mine:'Your ride',del_t:'Delete account',del_sub:'Permanently deletes your profile, plans, crew posts, messages and reviews. This cannot be undone.',del_btn:'Delete account permanently',del_q:'Really delete? Type DELETE to confirm.',del_word:'DELETE',del_done:'Your account was deleted.',crew_find:'Find a crew',crew_find_sub:'Going alone or room in your group? Say who you are. Others can message you directly.',crew_ph:'e.g. Two of us from Neukölln, looking for people for pre-drinks and going together',crew_post:'Post',crew_del:'Delete',crew_none:'Nobody is looking yet. Be the first.',crew_login:'Log in to see who is still looking for people for this night.',crew_mine:'Your post',msg_btn:'Message',chats:'Chats',chats_none:'No chats yet. Message people at an event under “Find a crew”.',chat_ph:'Message …',send:'Send',chat_today:'Today',chat_yday:'Yesterday',chat_profile:'View profile',send_heart:'Send a heart',stk_t:'Stickers',gif_t:'GIFs',tray_open:'Stickers, GIFs and events',tray_x:'Close',gif_ph:'Search GIPHY',gif_note:'GIF search runs through GIPHY (USA). Your IP address and search term are sent to GIPHY.',gif_tap:'Tap to load GIF',gif_tap_sub:'Loads from GIPHY (USA)',gif_none:'No GIFs found.',gif_err:'GIFs are not loading right now.',gif_by:'Powered by GIPHY',gif_prev:'GIF',stk_prev:'Sticker',stk_bin_da:'I’m here',stk_wo:'Where are you?',stk_bar:'Meet at the bar',stk_floor:'Floor now',stk_after:'Afterhour?',stk_wasser:'Water?',stk_akku:'Battery dead',stk_raus:'I’m outside',stk_garderobe:'Cloakroom',stk_bahn:'First train?',stk_home:'Home safe ✓',stk_bass:'Bass!!!',chat_start:'Say hi 👋',chat_safety:'Meet in public places first and only share what you want to share.',rate_limited:'Too many messages, wait a moment.',unread_n:'{n} new',you_:'You',block_q:'Block {n}? You will no longer see or message each other.',crew_cnt:'{n} looking for people',pick_kicker:'Welcome',pick_t:'Where do you rave?',pick_all:'All of Germany',crew_t:'Who is coming?',crew_sub:'Send the event to your group. Whoever says yes sees who else is going.',crew_wa:'Share on WhatsApp',crew_more:'Share …',crew_copy:'Copy link',crew_msg:'Coming along? 🖤',crew_going:'{n} already going',adm_refs:'Sources (30 days)',adm_refs_sub:'Visits via shared links and new accounts per source.',ref_visits:'Visits',ref_signups:'Accounts',home_all:'Everywhere',
-    home_weekend_none:'Nothing listed here for this weekend yet.',
-    home_ticker:'From the scene',
-    post_title:'Headline',post_body:'Text',post_link:'Link (optional)',post_publish:'Publish',post_done:'Post is live',
-    kind_news:'Editorial',kind_artist:'Artist',kind_club:'Club',ago_now:'just now',ago_min:'{n} min ago',ago_h:'{n} h ago',ago_d:'{n} days ago',ago_1d:'yesterday',
+    alarm_set:'Ticket alert',alarm_on:'Ticket alert on',alarm_note:'No tickets yet? Turn on the ticket alert and we will tell you as soon as they are out.',alarm_toast:'Ticket alert on. We will let you know when tickets are out.',get_tix:'Tickets',inbox_t:'Notifications',inbox_empty:'Nothing here yet. Save events or follow clubs and we will tell you here when tickets drop or new dates are added.',note_tickets:'Tickets are out: {e}',note_new:'New at {v}: {e}',note_rem:'Tomorrow: {e}',inbox_note:'Push notifications to your phone arrive with the app. Until then everything lands here.',
+    nav_home:'Home',nav_events:'Events',nav_map:'Map',nav_artists:'Artists',nav_connect:'Chats',nav_me:'Profile',
+    home_hi:'What’s up',inst_t:'Rave Strngrs as an app',inst_sub:'Add it to your home screen and it opens like a normal app.',inst_btn:'Install',inst_ios:'On iPhone: tap Share at the bottom, then “Add to Home Screen”.',inst_x:'Later',ride_t:'Ride share',ride_sub:'Driving there with free seats, or looking for a ride? Message the driver directly and split the fuel costs.',ride_from:'Leaving from',ride_when:'Departure',ride_seats:'Free seats',ride_note:'Note (optional)',ride_note_ph:'e.g. Back around 6am, split fuel',ride_offer:'Offer a ride',ride_none:'No rides yet. Driving there? Offer seats.',ride_login:'Log in to see and offer rides.',ride_line:'{from} → {to}',ride_seats_n:'{n} seats free',ride_seat_1:'1 seat free',ride_open:'+ Offer a ride',ride_mine:'Your ride',del_t:'Delete account',del_sub:'Permanently deletes your profile, plans, crew posts, messages and reviews. This cannot be undone.',del_btn:'Delete account permanently',del_q:'Really delete? Type DELETE to confirm.',del_word:'DELETE',del_done:'Your account was deleted.',crew_find:'Find a crew',crew_find_sub:'Going alone or room in your group? Say who you are. Others can message you directly.',crew_ph:'e.g. Two of us from Neukölln, looking for people for pre-drinks and going together',crew_post:'Post',crew_del:'Delete',crew_none:'Nobody is looking yet. Be the first.',crew_login:'Log in to see who is still looking for people for this night.',crew_mine:'Your post',msg_btn:'Message',chats:'Chats',chats_none:'No chats yet. Message people at an event under “Find a crew”.',chat_ph:'Message …',send:'Send',chat_today:'Today',chat_yday:'Yesterday',chat_profile:'View profile',chat_opts:'Options',send_heart:'Send a heart',stk_t:'Stickers',gif_t:'GIFs',tray_open:'Stickers, GIFs and events',tray_x:'Close',gif_ph:'Search GIPHY',gif_note:'GIF search runs through GIPHY (USA). Your IP address and search term are sent to GIPHY.',gif_tap:'Tap to load GIF',gif_tap_sub:'Loads from GIPHY (USA)',gif_none:'No GIFs found.',gif_err:'GIFs are not loading right now.',gif_by:'Powered by GIPHY',gif_prev:'GIF',stk_prev:'Sticker',stk_bin_da:'I’m here',stk_wo:'Where are you?',stk_bar:'Meet at the bar',stk_floor:'Floor now',stk_after:'Afterhour?',stk_wasser:'Water?',stk_akku:'Battery dead',stk_raus:'I’m outside',stk_garderobe:'Cloakroom',stk_bahn:'First train?',stk_home:'Home safe ✓',stk_bass:'Bass!!!',chat_start:'Say hi 👋',chat_safety:'Meet in public places first and only share what you want to share.',rate_limited:'Too many messages, wait a moment.',unread_n:'{n} new',chat_with:'Chat with {n}',you_:'You',block_q:'Block {n}? You will no longer see or message each other.',crew_cnt:'{n} looking for people',pick_kicker:'Welcome',pick_t:'Where do you rave?',pick_sub:'Pick your city and we show you what is on there first. You can change it any time at the top.',pick_other:'Other city',pick_all:'All of Germany',crew_t:'Who is coming?',crew_sub:'Send the event to your group. Whoever says yes sees who else is going.',crew_wa:'Share on WhatsApp',crew_more:'Share …',crew_copy:'Copy link',crew_msg:'Coming along? 🖤',crew_going:'{n} already going',adm_refs:'Sources (30 days)',adm_refs_sub:'Visits via shared links and new accounts per source.',ref_visits:'Visits',ref_signups:'Accounts',home_hi_name:'What’s up, {n}',home_sub:'Your weekend, news from the scene and what is new.',home_city:'City',home_all:'Everywhere',
+    home_weekend:'Your weekend',home_today:'Today and tomorrow',home_weekend_none:'Nothing listed here for this weekend yet.',home_all_events:'All events',
+    home_remind:'You are going',home_new:'New in the app',home_news:'News',home_ticker:'From the scene',home_kicker:'Techno · Germany · Tonight',ticker_note:'Headlines from Groove, Mixmag and DJ Mag. Tap to read the article on the magazine’s site.',
+    no_posts:'No posts yet.',post_write:'Write a post',post_title:'Headline',post_body:'Text',post_link:'Link (optional)',post_publish:'Publish',post_done:'Post is live',
+    kind_news:'Editorial',kind_artist:'Artist',kind_club:'Club',home_artists:'Discover verified artists',ago_now:'just now',ago_min:'{n} min ago',ago_h:'{n} h ago',ago_d:'{n} days ago',ago_1d:'yesterday',
     banner:'Beta: events from public calendars (no guarantee). Accounts are real.',
     grp_tag:'Group',rv_t:'Find ravers',rv_ph:'Name or @handle',rv_none:'Nobody found.',rv_min:'Type at least 2 characters.',grp_new:'New group',grp_name:'Group name',grp_pick:'Pick people',grp_create:'Create group',grp_need:'Give the group a name and pick at least one person.',grp_add:'Add people',grp_added:'{n} added',grp_rename:'Rename',grp_rename_q:'New group name',grp_members:'Members',grp_fol:'People you follow',grp_sel:'Selected',remove_x:'Remove {n}',seen:'Seen',seen_n:'Seen by {n}',react:'React',react_with:'React with {e}',ice_t:'Icebreakers',ice_1:'Which club is your favourite right now?',ice_2:'Who do you really want to see live?',ice_3:'Peak time or afterhours?',ice_4:'Who are you going with? Room in your crew?',ice_ev:'You are going to {e} too? Let’s go together!',common_t:'You are both going to',dm_closed:'This person is not taking new messages right now.',conn_say:'Going too. Say hi!',new_msg_from:'New message from {n}',verified_a:'verified',nav_aria:'Main menu',lang_aria:'Language',upd_new:'New version available.',upd_reload:'Reload',loading:'Loading …',load_err:'Could not load the data. Check your connection and reload.',retry:'Reload',
     events_title:'Raves in Germany',events_sub:'Find nights, DJs and people who are heading there too.',
@@ -132,7 +118,7 @@ var T={
     lineup_tba:'The line-up is not announced yet or we do not have it. Check the source.',
     banner_by:'Banner',
     who_goes:"Who's going",nobody:'Nobody from the community yet. Be the first.',login_to_see:"Log in to see who's going.",
-    go:"I'm going",going:"You're going",save_ev:'Save',saved_ev:'Saved',fr_n:'{n} of your people',fr_going:'Your people going',new_badge:'New',following:'Following',follow_club:'Follow club',followed_club:'You follow this club',push_note:'Push notifications arrive with the phone app. Until then, new dates show up under “For you” on Home.',cd_in:'In {t}',cd_live:'Happening now',cd_h:'{h} h {m} min',cd_d:'{d} d {h} h',tix_t:'Tickets',tix_available:'Tickets available',tix_few:'Only a few tickets left',tix_sold_out:'Sold out',tix_unknown:'Ticket status unknown',tix_shop:'Tickets at the ticket shop',tix_price:'Price',tix_official:'Official ticket shop',tix_resale_off:'Official resale',tix_swap:'TicketSwap: tickets for {v}',tix_swap_note:'TicketSwap is a fan-to-fan marketplace with buyer protection. The link shows all listings for this club, pick your date there. Not every event is traded on TicketSwap. We are not affiliated with TicketSwap.',scam_t:'Watch out for ticket scams',scam_1:'Never pay strangers via PayPal “Friends & Family”, bank transfer or gift cards. That money is gone.',scam_2:'Screenshots or PDFs of tickets can be sold many times. Only an official name transfer to you is safe.',scam_3:'Pressure (“today only”, “pay fast”) is usually a scam.',scam_4:'Buy through official shops or platforms with buyer protection.',rr6:'Ticket scam',f_price:'Price (e.g. €15–20)',f_tstatus:'Ticket status',login_why:'Afterwards you continue right where you were.',no_rating:'No rating yet',route:'Directions',close:'Close',map_fail:'The map cannot be loaded on this device. All places are listed below.',rev_t:'Ratings',rev_none:'No ratings yet. Be the first!',rev_write:'Rate this club',rev_edit:'Edit your rating',rev_overall:'Overall',rev_sound:'Sound',rev_crowd:'Crowd',rev_door:'Door & entry',rev_safety:'Awareness & safety',rev_body:'What should others know? (optional)',rev_send:'Save rating',rev_saved:'Thanks for your rating!',rev_need_star:'Please give at least an overall rating.',rev_login:'Log in to rate this club.',rev_n:'{n} ratings',rev_one:'1 rating',rev_rules:'Rate fairly and from your own experience. No names of door staff or guests.',gcal:'Add to Google Calendar',share:'Share',copied:'Link copied',tickets:'Tickets & info',show_map:'Show on map',
+    go:"I'm going",going:"You're going",save_ev:'Save',saved_ev:'Saved',fr_n:'{n} of your people',fr_going:'Your people going',home_friends:'Your people are going',home_foryou:'For you',foryou_note:'Events by artists and clubs you follow.',foryou_empty:'Follow artists and clubs and their dates will show up here.',new_badge:'New',n_new:'{n} new since your last visit',following:'Following',follow_club:'Follow club',followed_club:'You follow this club',push_note:'Push notifications arrive with the phone app. Until then, new dates show up under “For you” on Home.',cd_in:'In {t}',cd_live:'Happening now',cd_h:'{h} h {m} min',cd_d:'{d} d {h} h',tix_t:'Tickets',tix_available:'Tickets available',tix_few:'Only a few tickets left',tix_sold_out:'Sold out',tix_unknown:'Ticket status unknown',tix_shop:'Tickets at the ticket shop',tix_price:'Price',tix_official:'Official ticket shop',tix_resale_off:'Official resale',tix_swap:'TicketSwap: tickets for {v}',tix_swap_note:'TicketSwap is a fan-to-fan marketplace with buyer protection. The link shows all listings for this club, pick your date there. Not every event is traded on TicketSwap. We are not affiliated with TicketSwap.',scam_t:'Watch out for ticket scams',scam_1:'Never pay strangers via PayPal “Friends & Family”, bank transfer or gift cards. That money is gone.',scam_2:'Screenshots or PDFs of tickets can be sold many times. Only an official name transfer to you is safe.',scam_3:'Pressure (“today only”, “pay fast”) is usually a scam.',scam_4:'Buy through official shops or platforms with buyer protection.',rr6:'Ticket scam',f_price:'Price (e.g. €15–20)',f_tstatus:'Ticket status',share_more:'',login_why:'Afterwards you continue right where you were.',no_rating:'No rating yet',route:'Directions',close:'Close',map_fail:'The map cannot be loaded on this device. All places are listed below.',rev_t:'Ratings',rev_none:'No ratings yet. Be the first!',rev_write:'Rate this club',rev_edit:'Edit your rating',rev_overall:'Overall',rev_sound:'Sound',rev_crowd:'Crowd',rev_door:'Door & entry',rev_safety:'Awareness & safety',rev_body:'What should others know? (optional)',rev_send:'Save rating',rev_saved:'Thanks for your rating!',rev_need_star:'Please give at least an overall rating.',rev_login:'Log in to rate this club.',rev_n:'{n} ratings',rev_one:'1 rating',rev_rules:'Rate fairly and from your own experience. No names of door staff or guests.',pop_hint:'Tap for details',gcal:'Add to Google Calendar',share:'Share',copied:'Link copied',tickets:'Tickets & info',show_map:'Show on map',
     nophone_t:'No photos or video',nophone_d:'The organiser states a no-photo, no-video rule. Phones stay in your pocket. Connect before and after.',
     source_t:'Source',source_note:'Please check time, line-up and price with the organiser.',report_ev:'Report wrong details',
     aware_t:'Awareness & safety',aware_d:'If you or someone else is not okay: talk to the awareness team, security or bar staff. In an emergency call 112.',aware_team:'Awareness on site: {x}',
@@ -140,18 +126,18 @@ var T={
     rules_t:'Rules & info',r_phone:'Phones & photos',r_door:'Door',r_age:'Age',r_access:'Accessibility',r_aware:'Awareness',not_set:'Not provided by the club yet',photo_ban:'No photos, phone cameras get taped at the door',
     upcoming:'Upcoming events',open_club:'Club page',no_club:'This club does not exist.',
     map_title:'Map',map_sub:'All clubs and events at a glance. Hover a dot with the mouse or tap it on your phone for a preview.',
-    only_events:'Only places with events',venues_t:'All places',ev_one:'1 event',ev_many:'{n} events',
+    only_events:'Only places with events',venues_t:'All places',ev_one:'1 event',ev_many:'{n} events',pick_marker:'Tap a marker to see events and details.',
     summary_map:'{v} places with {e} events in the chosen period.',no_ev_here:'No events at this place in the chosen period.',
     approx:'Approximate position',zoom_in:'Zoom in',zoom_out:'Zoom out',zoom_reset:'All of Germany',loc_me:'My location',leg_ev:'With events',leg_none:'No events',zero:'no events',
     artists_title:'Artists',artists_sub:'All DJs and live acts from the line-ups of our events. The red tick means verified profile.',
-    verified:'Verified artist',
-    m_search:'Search',m_search_l:'Search chats, people and messages',m_new:'New message',m_req:'Requests',m_req_t:'Message requests',m_req_sub:'Messages from people you do not follow. They only see that you have read them once you accept.',m_req_none:'No requests.',m_req_banner:'{n} wants to message you. You do not follow them.',m_req_hint:'Only after you accept will they see that you have read their messages.',m_accept:'Accept',m_decline:'Delete',m_arch:'Archive',m_arch_n:'Archive ({n})',m_arch_none:'Nothing archived.',m_pin:'Pin',m_pin_sub:'Stays at the top of your chat list.',m_unpin:'Unpin',m_mute:'Mute',m_mute_sub:'No alerts and no counter for this chat.',m_unmute:'Unmute',m_archive:'Archive',m_unarchive:'Unarchive',m_archived:'Archived',m_delete:'Delete chat',m_delete_q:'Delete chat? The history only disappears for you.',m_deleted:'Chat deleted',m_markread:'Mark as read',m_opts:'Options for {n}',m_pinned:'Pinned',m_muted:'Muted',m_online:'Active now',m_active:'Active {t} ago',m_typing:'typing …',m_typing_n:'{n} is typing …',m_reply:'Reply',m_reply_to:'Replying to {n}',m_you_self:'yourself',m_copy:'Copy',m_fwd:'Forward',m_fwd_t:'Forward to',m_fwded:'Forwarded',m_edit:'Edit',m_editing:'Edit message',m_edited:'Edited',m_unsend:'Unsend',m_unsend_q:'Unsend this message for everyone?',m_unsent:'Message unsent',m_report:'Report',m_report_grp:'Report group',m_sent:'Sent',m_sending:'Sending …',m_img:'Photo',m_img_send:'Send photo',m_img_open:'View photo',m_img_err:'The photo could not be sent.',m_voice:'Voice message',m_voice_rec:'Record voice message',m_rec_del:'Delete recording',m_cam:'Camera',m_voice_play:'Play',m_voice_pause:'Pause',m_voice_no:'Recording does not work here: the browser cannot do it or the microphone is blocked.',m_rec_on:'Recording',m_cancel:'Cancel',m_info:'Chat details',m_media:'Shared photos',m_find:'Search in chat',m_find_none:'Nothing found.',m_people:'People',m_msgs:'Messages',m_sugg:'Suggested', m_empty_t:'No chats yet', m_empty_p:'This is where you message ravers, for example people going to the same event as you.', m_find_ravers:'Find ravers',m_find_short:'Find ravers',m_req_short:'Requests', m_sugg_ev:'Also going to your events', m_goes_too:'also going to {e}', m_say_hi:'Say hi', m_hint:'Tip: press and hold a chat to pin, mute or archive it.', m_hint_ok:'Got it',m_events:'Events',m_ev_none:'Save events or say “I am going” and you can share them here.',m_notif_t:'Browser notifications',m_notif_on:'Turn on',m_notif_sub:'So you also see new messages while Rave Strngrs is open in the background.',m_notif_ok:'Notifications are on.',m_notif_denied:'Notifications are blocked in your browser. You can allow them in the site settings.',m_new_photo:'sent a photo',m_new_voice:'sent a voice message',m_crew:'Your crew',m_jump:'Go to the original message',m_quote_gone:'Message no longer available',m_msg_opts:'Message options',m_more:'More',
+    no_artists:'No verified artists yet. You play? Request verification in your profile.',verified:'Verified artist',
+    m_search:'Search',m_search_l:'Search chats, people and messages',m_new:'New message',m_req:'Requests',m_req_n:'Requests ({n})',m_req_t:'Message requests',m_req_sub:'Messages from people you do not follow. They only see that you have read them once you accept.',m_req_none:'No requests.',m_req_banner:'{n} wants to message you. You do not follow them.',m_req_hint:'Only after you accept will they see that you have read their messages.',m_accept:'Accept',m_decline:'Delete',m_arch:'Archive',m_arch_n:'Archive ({n})',m_arch_none:'Nothing archived.',m_f_all:'All',m_f_groups:'Groups',m_f_empty:'Nothing here right now.',m_filter:'Filter chats',m_pin:'Pin',m_pin_sub:'Stays at the top of your chat list.',m_unpin:'Unpin',m_mute:'Mute',m_mute_sub:'No alerts and no counter for this chat.',m_unmute:'Unmute',m_archive:'Archive',m_unarchive:'Unarchive',m_archived:'Archived',m_delete:'Delete chat',m_delete_q:'Delete chat? The history only disappears for you.',m_deleted:'Chat deleted',m_markread:'Mark as read',m_opts:'Options for {n}',m_pinned:'Pinned',m_muted:'Muted',m_online:'Active now',m_active:'Active {t} ago',m_typing:'typing …',m_typing_n:'{n} is typing …',m_reply:'Reply',m_reply_to:'Replying to {n}',m_you_self:'yourself',m_copy:'Copy',m_fwd:'Forward',m_fwd_t:'Forward to',m_fwded:'Forwarded',m_edit:'Edit',m_editing:'Edit message',m_edited:'Edited',m_unsend:'Unsend',m_unsend_q:'Unsend this message for everyone?',m_unsent:'Message unsent',m_report:'Report',m_report_grp:'Report group',m_sent:'Sent',m_sending:'Sending …',m_img:'Photo',m_img_send:'Send photo',m_img_open:'View photo',m_img_err:'The photo could not be sent.',m_voice:'Voice message',m_voice_rec:'Record voice message',m_rec_del:'Delete recording',m_cam:'Camera',m_voice_play:'Play',m_voice_pause:'Pause',m_voice_no:'Recording does not work here: the browser cannot do it or the microphone is blocked.',m_rec_on:'Recording',m_cancel:'Cancel',m_info:'Chat details',m_media:'Shared photos',m_find:'Search in chat',m_find_none:'Nothing found.',m_people:'People',m_msgs:'Messages',m_sugg:'Suggested', m_empty_t:'No chats yet', m_empty_p:'This is where you message ravers, for example people going to the same event as you.', m_find_ravers:'Find ravers',m_find_short:'Find ravers',m_req_short:'Requests', m_sugg_ev:'Also going to your events', m_goes_too:'also going to {e}', m_say_hi:'Say hi', m_hint:'Tip: press and hold a chat to pin, mute or archive it.', m_hint_ok:'Got it',m_events:'Events',m_ev_none:'Save events or say “I am going” and you can share them here.',m_notif_t:'Browser notifications',m_notif_on:'Turn on',m_notif_sub:'So you also see new messages while Rave Strngrs is open in the background.',m_notif_ok:'Notifications are on.',m_notif_denied:'Notifications are blocked in your browser. You can allow them in the site settings.',m_new_photo:'sent a photo',m_new_voice:'sent a voice message',m_crew:'Your crew',m_jump:'Go to the original message',m_quote_gone:'Message no longer available',m_msg_opts:'Message options',m_more:'More',
     set_notify_messages:'New messages',set_notify_messages_sub:'Alert for new messages. Muted chats and requests stay quiet.',set_show_activity:'Show activity status',set_show_activity_sub:'People you chat with can see when you are active. If it is off, you will not see theirs either.',set_read_receipts:'Send read receipts',set_read_receipts_sub:'Others see “Seen” when you have read their message.',
-    connect_title:'Chats',connect_sub:'Find ravers, follow them and message them.',conn_fol_none:'You are not following anyone yet. Search above or follow people from your events.',conn_grp:'Event group',conn_toev:'Discover events',msg_hi:'👋 Say hi',news_t:'News',read_all:'Mark all as read',news_empty:'Nothing new yet. New messages, new followers and updates about your events land here.',note_follow:'{n} started following you',news_dm:'{p} sent you a message',news_dm_n:'{p} sent you {n} messages',news_grp:'{n} new messages in {g}',someone:'Someone',unread:'Unread',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
-    goes_to:'going to',
-    
-    email:'Email',password:'Password',pw_hint:'At least 8 characters',display_name:'Display name',
-    login_btn:'Log in',signup_btn:'Create account',forgot:'Forgot password?',reset_send_err:'We couldn’t send the email right now. That’s on us, not you. Please try again later.',reset_t:'Reset password',reset_intro:'No problem. Enter the email of your account and we will send you a link.',reset_s1:'Enter your email and request the link',reset_s2:'Open the email and tap the newest link',reset_s3:'Set a new password, done',reset_btn:'Send link',reset_sent_t:'Email is on its way',reset_sent_d:'If an account with {mail} exists, an email is coming. Check your spam folder too. Only open the newest link, older ones stop working.',reset_again:'Send again',reset_wait:'Send again in {n} s',reset_limit:'Too many emails were sent just now. Please try again in about an hour.',reset_back:'Back to login',reset_open:'Forgot password?',link_bad_t:'Link invalid or expired',link_bad_d:'This link does not work any more. That happens when it is older or a newer one was sent. Just request a new one.',link_new:'Request a new link',newpw_t:'Set a new password',newpw_l:'New password (min. 8 characters)',newpw_l2:'Repeat password',newpw_btn:'Save password',newpw_ok:'Password changed. You are logged in.',newpw_mismatch:'The passwords do not match.',newpw_need:'Open the link from the reset password email to set a new password.',change_pw:'Change password',
+    connect_title:'Chats',connect_sub:'Find ravers, follow them and message them.',conn_ev_t:'Going to your events',conn_fol_t:'You follow',conn_fol_none:'You are not following anyone yet. Search above or follow people from your events.',conn_all:'See all',conn_next_t:'Your next events',conn_n:'{n} others are going. Say hi!',conn_n1:'{n} is going too. Say hi!',conn_n0:'Nobody else yet. Start the event group and invite people!',conn_grp:'Event group',conn_noev:'Mark events with “I am going”. Then you will see who else is going and can say hi right away.',conn_toev:'Discover events',msg_hi:'👋 Say hi',news_t:'News',read_all:'Mark all as read',news_empty:'Nothing new yet. New messages, new followers and updates about your events land here.',note_follow:'{n} started following you',news_dm:'{p} sent you a message',news_dm_n:'{p} sent you {n} messages',news_grp:'{n} new messages in {g}',someone:'Someone',unread:'Unread',connect_login:'Log in and mark events with "I\'m going" to see who else is going.',
+    connect_none:'Nobody else at your events yet. Mark more events or invite friends.',goes_to:'going to',
+    chat_soon:'Ride shares are listed on each event.',
+    login_t:'Log in',signup_t:'Sign up',email:'Email',password:'Password',pw_hint:'At least 8 characters',display_name:'Display name',
+    login_btn:'Log in',signup_btn:'Create account',forgot:'Forgot password?',reset_send_err:'We couldn’t send the email right now. That’s on us, not you. Please try again later.',reset_t:'Reset password',reset_intro:'No problem. Enter the email of your account and we will send you a link.',reset_s1:'Enter your email and request the link',reset_s2:'Open the email and tap the newest link',reset_s3:'Set a new password, done',reset_btn:'Send link',reset_sent_t:'Email is on its way',reset_sent_d:'If an account with {mail} exists, an email is coming. Check your spam folder too. Only open the newest link, older ones stop working.',reset_again:'Send again',reset_wait:'Send again in {n} s',reset_limit:'Too many emails were sent just now. Please try again in about an hour.',reset_back:'Back to login',reset_open:'Forgot password?',link_bad_t:'Link invalid or expired',link_bad_d:'This link does not work any more. That happens when it is older or a newer one was sent. Just request a new one.',link_new:'Request a new link',newpw_t:'Set a new password',newpw_l:'New password (min. 8 characters)',newpw_l2:'Repeat password',newpw_btn:'Save password',newpw_ok:'Password changed. You are logged in.',newpw_mismatch:'The passwords do not match.',newpw_need:'Open the link from the reset password email to set a new password.',change_pw:'Change password',reset_sent:'If an account with this email exists, a reset link is on its way.',
     signup_done:'Almost there: we sent you an email. Click the link in it and you are logged in.',
     login_need:'You need to be logged in for this.',to_login:'Log in or sign up',logout:'Log out',
     terms:'By signing up you confirm that you are at least 18 years old.',age_ok:'I am at least 18 years old.',
@@ -232,7 +218,7 @@ function fmtShort(d){ return d.toLocaleDateString(locale(),{weekday:'short',day:
 function hue(n){ var h=0; for(var i=0;i<n.length;i++){ h=(h*31+n.charCodeAt(i))%360; } return h; }
 function initials(n){ var p=String(n||'?').trim().split(/\s+/); return (p[0][0]+(p[1]?p[1][0]:'')).toUpperCase(); }
 function av(p,size){ var name=p&&typeof p==='object'?p.display_name:p, url=p&&typeof p==='object'?p.avatar_url:null;
-  return '<span class="av" style="--h:'+hue(name||'?')+';--s:'+(size||40)+'px" aria-hidden="true">'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy" decoding="async">':'')+esc(initials(name))+'</span>'; }
+  return '<span class="av" style="--h:'+hue(name||'?')+';--s:'+(size||40)+'px" aria-hidden="true">'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy">':'')+esc(initials(name))+'</span>'; }
 var VB='<svg class="vb" viewBox="0 0 24 24" role="img" aria-label="verified"><circle cx="12" cy="12" r="11" fill="#e4262e"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function host(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
 function safeUrl(u){ return /^https?:\/\//i.test(u||'')?u:null; }
@@ -254,14 +240,7 @@ function needLogin(){ if(S.user) return false; if(!AUTHED) return true; /* sessi
 function after(){ try{ return sessionStorage.getItem('rs-after'); }catch(e){ return null; } }
 function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} }
 function followsP(id){ for(var i=0;i<S.follow.length;i++){ if(S.follow[i].id===id) return S.follow[i]; } return null; }
-/* Freunde je Event: einmal pro Datenstand berechnen statt bei jeder Karte alle Zeilen zu durchsuchen */
-var FRC={a:null,f:null,k:'',m:{}};
-function friendsAt(eid){ if(!S.user||!S.follow.length) return [];
-  var k=S.attRows.length+':'+S.follow.length;
-  if(FRC.a!==S.attRows||FRC.f!==S.follow||FRC.k!==k){ var fm={}, m={}; S.follow.forEach(function(p){ fm[p.id]=p; });
-    S.attRows.forEach(function(r){ var f=fm[r.profile_id]; if(f) (m[r.event_id]=m[r.event_id]||[]).push(f); });
-    FRC={a:S.attRows,f:S.follow,k:k,m:m}; }
-  return FRC.m[eid]||[]; }
+function friendsAt(eid){ if(!S.user||!S.follow.length) return []; var out=[]; S.attRows.forEach(function(a){ if(a.event_id===eid){ var f=followsP(a.profile_id); if(f) out.push(f); } }); return out; }
 function forYou(e){
   if(!S.user) return false;
   if(has(S.vfollow,e.v)) return true;
@@ -321,8 +300,7 @@ function loadOrgs(){
     ORGS=(r[0]&&r[0].data)||[]; EVORG={}; ((r[1]&&r[1].data)||[]).forEach(function(x){ (EVORG[x.event_id]=EVORG[x.event_id]||[]).push(x.organizer_id); });
     if(S.ready) render(false); }).catch(function(){});
 }
-var ORGIX={n:-1,id:{}};
-function orgById(id){ if(ORGIX.n!==ORGS){ ORGIX={n:ORGS,id:{}}; ORGS.forEach(function(o){ ORGIX.id[o.id]=o; }); } return ORGIX.id[id]||null; }
+function orgById(id){ for(var i=0;i<ORGS.length;i++) if(ORGS[i].id===id) return ORGS[i]; return null; }
 function orgBySlug(sl){ for(var i=0;i<ORGS.length;i++) if(ORGS[i].slug===sl) return ORGS[i]; return null; }
 function orgsOf(eid){ return (EVORG[eid]||[]).map(orgById).filter(Boolean); }
 function orgIgBtn(e){ /* Instagram vom Veranstalter (DB 035 organizers.socials) */
@@ -468,8 +446,7 @@ function unreadNotes(){ return S.notes.filter(function(n){ return !n.read_at; })
    Nichts doppelt gespeichert: Chat-Hinweise kommen direkt aus den vorhandenen Ungelesen-Zählern. */
 function unreadChats(){ return Array.isArray(cache.chats)?cache.chats.filter(function(c){ return c.unread>0&&!c.muted&&!c.is_request; }):[]; }
 function newsCount(){ return unreadNotes()+unreadChats().length; }
-function badgeSet(el,n,label){ if(!el) return; el.hidden=!S.user; var c=el.querySelector('b'); c.textContent=n>9?'9+':String(n); c.hidden=!n; el.setAttribute('aria-label',label+(n?' ('+n+')':'')); }
-function updateBell(){ badgeSet(document.getElementById('bell'),unreadNotes(),t('news_t')); badgeSet(document.getElementById('chatb'),badgeCount(),t('chats')); }
+function updateBell(){ var b=document.getElementById('bell'); if(!b) return; b.hidden=!S.user; var n=newsCount(), c=b.querySelector('b'); c.textContent=n>9?'9+':String(n); c.hidden=!n; b.setAttribute('aria-label',t('news_t')+(n?' ('+n+')':'')); }
 var NOTE_ACTOR=true, NOTESIG='';
 function loadInbox(){ if(!S.user) return Promise.resolve();
   var cols='id,kind,event_id,venue_id,organizer_id,created_at,read_at';
@@ -506,6 +483,12 @@ function viewInbox(){
     '<div class="sec">'+(items.length?newsHTML(items):emptyBox(t('news_empty')))+'</div><p class="sub" style="font-size:0.8125rem">'+t('inbox_note')+'</p>';
 }
 /* Kompakt oben auf Connect: die neuesten Neuigkeiten */
+function newsBoxHTML(){
+  var items=newsItems(), n=newsCount(); if(!items.length) return '';
+  return '<div class="sec newsbox"><div class="newsh"><h2>🔔 '+t('news_t')+(n?' <span class="tag hot">'+n+'</span>':'')+'</h2>'+
+    (n?'<button type="button" class="btn small" data-act="readall">✓ '+t('read_all')+'</button>':'')+'</div>'+
+    newsHTML(items.slice(0,4))+(items.length>4?'<div class="row" style="margin-top:8px"><a class="btn small" href="#inbox">'+t('conn_all')+'</a></div>':'')+'</div>';
+}
 function markNoteRead(id){ var n=S.notes.filter(function(x){ return x.id===id; })[0]; if(!n||n.read_at) return; n.read_at=new Date().toISOString(); updateBell();
   sb.from('notifications').update({read_at:n.read_at}).eq('id',id).then(function(){},function(){}); }
 /* Alles gelesen: Benachrichtigungen + alle Chats (last_read_at, eigene Zeilen, cm_update) */
@@ -624,6 +607,10 @@ var REF=(function(){
   return lsGet('rs-ref');
 })();
 var MON=['JAN','FEB','MÄR','APR','MAI','JUN','JUL','AUG','SEP','OKT','NOV','DEZ'];
+function flyerHTML(e){ var v=venue(e.v), d=new Date(e.date+'T12:00:00'), c=CREWN[e.id];
+  return '<a class="flyer" href="#event-'+e.id+'"><div class="fd"><b>'+d.getDate()+'</b><span>'+esc(fmtDow(d).toUpperCase())+' · '+MON[d.getMonth()]+'</span></div>'+
+    '<div class="fb"><small>'+t('highlight')+'</small><strong>'+esc(e.title)+'</strong><div class="fm"><span>'+esc(v.name)+(e.time?' · '+esc(e.time):'')+'</span>'+(e.price?'<span>'+esc(priceTxt(e.price))+'</span>':'')+'</div>'+
+    (c&&c.c?'<em>'+t('crew_cnt',{n:c.c})+'</em>':'')+'</div></a>'; }
 function eventCard(e){
   var d=dayOf(e.off), v=venue(e.v), n=S.counts[e.id]||0, fr=friendsAt(e.id);
   var tag=tixTag(e)+(e.status==='pending'?' <span class="tag hot">'+t('pending')+'</span>':'')+(e.type==='festival'?' <span class="tag">'+t('fest_tag')+'</span>':'')+(has(S.saved,e.id)?' <span class="stars" title="'+t('saved_ev')+'">★</span>':'');
@@ -755,18 +742,71 @@ function relTime(iso){
   var h=Math.round(m/60); if(h<24) return t('ago_h',{n:h});
   var d=Math.round(h/24); return d===1?t('ago_1d'):t('ago_d',{n:d});
 }
+function weekendRange(){ var wd=dayOf(0).getDay(); var start=(wd===5||wd===6||wd===0)?0:5-wd; var end=(7-wd)%7; if(end<start) end=start+2; return [start,end]; }
 function loadHome(){
   cache.home='loading';
   Promise.all([
     data(sb.from('posts').select('id,kind,title,body,link,created_at,author,profiles!posts_author_fkey(handle,display_name,avatar_url,verified)').eq('published',true).order('created_at',{ascending:false}).limit(10)),
     data(sb.from('headlines').select('url,source,title,published_at,lang').order('published_at',{ascending:false}).limit(40))
-  ]).then(function(r){ cache.home={posts:r[0],headlines:r[1]}; if(location.hash===''||location.hash==='#home') render(false); })
+  ]).then(function(r){ cache.home={posts:r[0],headlines:r[1]}; if(route().tab==='home') render(false); })
     .catch(function(err){ cache.home={posts:[],headlines:[]}; fail(err); });
+}
+function postHTML(p){
+  var a=p.profiles||{};
+  return '<article class="card" style="margin-bottom:10px"><p class="sub" style="margin:0 0 6px;font-size:0.8125rem"><span class="tag'+(p.kind==='news'?' hot':'')+'">'+t('kind_'+p.kind)+'</span> '+
+    (a.handle?'<a class="link" href="#u-'+esc(a.handle)+'">'+esc(a.display_name)+'</a>'+(a.verified?VB:''):'')+' · '+esc(relTime(p.created_at))+'</p>'+
+    '<h3 style="margin:0 0 6px">'+esc(p.title)+'</h3>'+(p.body?'<p style="color:var(--text);white-space:pre-line;margin:0">'+esc(p.body)+'</p>':'')+
+    (safeUrl(p.link)?'<p style="margin:8px 0 0"><a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener nofollow">'+esc(host(p.link))+' ↗</a></p>':'')+'</article>';
 }
 function headlinesFor(h){
   var all=(h&&h!=='loading')?h.headlines:[], mine=all.filter(function(x){ return x.lang===S.lang; }).slice(0,8);
   if(mine.length<5) mine=mine.concat(all.filter(function(x){ return x.lang!==S.lang; }).slice(0,5-mine.length));
   return mine;
+}
+function viewHome(){
+  if(cache.home===null) loadHome();
+  var city=S.homeCity!==null?S.homeCity:((S.me&&S.me.city)||'');
+  var cities={}; EVENTS.forEach(function(e){ var v=venue(e.v); if(upcoming(e)) cities[v.city]=(cities[v.city]||0)+1; });
+  var top=Object.keys(cities).sort(function(a,b){ return cities[b]-cities[a]; }).slice(0,8);
+  if(city&&top.indexOf(city)<0) top.unshift(city);
+  var needPick=S.homeCity===null&&!(S.me&&S.me.city);
+  var allCities=Object.keys(cities).sort(function(a,b){ return a.localeCompare(b,'de'); });
+  var picker=needPick?'<div class="citypick"><p class="kicker">'+t('pick_kicker')+'</p><h2>'+t('pick_t')+'</h2><p class="sub">'+t('pick_sub')+'</p><div class="cpgrid">'+
+    top.slice(0,8).map(function(c){ return '<button type="button" class="btn" data-act="homecity" data-id="'+esc(c)+'">'+esc(c)+'<em>'+cities[c]+'</em></button>'; }).join('')+
+    '<button type="button" class="btn" data-act="homecity" data-id="">'+t('pick_all')+'</button></div>'+
+    '<div class="row" style="margin-top:12px"><button type="button" class="btn primary" data-act="locate">📍 '+t('loc_btn')+'</button></div>'+
+    '<label class="sr" for="cp-other">'+t('pick_other')+'</label><select id="cp-other"><option value="">'+t('pick_other')+' …</option>'+allCities.map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('')+'</select></div>':'';
+  var chips='<button type="button" class="chip" data-act="locate" aria-label="'+esc(t('loc_btn'))+'">📍</button><button type="button" class="chip" data-act="homecity" data-id="" aria-pressed="'+(city==='')+'">'+t('home_all')+'</button>'+top.map(function(c){ return '<button type="button" class="chip" data-act="homecity" data-id="'+esc(c)+'" aria-pressed="'+(city===c)+'">'+esc(c)+'</button>'; }).join('');
+  function inCity(e){ return !city||venue(e.v).city===city; }
+  var rg=weekendRange();
+  var wk=sortedEvents().filter(function(e){ return upcoming(e)&&inCity(e)&&e.off>=rg[0]&&e.off<=rg[1]; })
+    .sort(function(a,b){ return (S.counts[b.id]||0)-(S.counts[a.id]||0)||a.off-b.off||(a.time||'').localeCompare(b.time||''); }).slice(0,8);
+  var soon=S.user?S.going.map(evt).filter(function(e){ return e&&e.off>=0&&e.off<=1; }):[];
+  var fresh=EVENTS.filter(function(e){ return upcoming(e)&&inCity(e)&&e.createdAt; }).sort(function(a,b){ return b.createdAt.localeCompare(a.createdAt)||a.off-b.off; }).slice(0,4);
+  var friendEv=S.user?sortedEvents().filter(function(e){ return upcoming(e)&&friendsAt(e.id).length; }).slice(0,6):[];
+  var fy=S.user?sortedEvents().filter(function(e){ return upcoming(e)&&forYou(e); }):[], fyNew=fy.filter(isNew).length;
+  fy.sort(function(a,b){ return (isNew(b)?1:0)-(isNew(a)?1:0)||a.off-b.off; }); fy=fy.slice(0,6);
+  var h=cache.home, isAdmin=S.me&&S.me.role==='admin', canPost=isAdmin||(S.me&&S.me.role==='artist'&&S.me.verified);
+  var news=h==='loading'||!h?loadingBox():(h.posts.length?h.posts.map(postHTML).join(''):emptyBox(t('no_posts')));
+  var ticker=h==='loading'||!h?'':(headlinesFor(h).length?'<div class="people">'+headlinesFor(h).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div><p class="sub" style="font-size:0.8125rem">'+t('ticker_note')+'</p>':'');
+  var form=canPost?'<details class="more"><summary>+ '+t('post_write')+'</summary><form class="form" data-form="post" style="margin-top:8px">'+
+    '<div class="field"><label for="p-title">'+t('post_title')+'</label><input id="p-title" name="title" type="text" maxlength="140" required></div>'+
+    '<div class="field"><label for="p-body">'+t('post_body')+'</label><textarea id="p-body" name="body" maxlength="4000"></textarea></div>'+
+    '<div class="field"><label for="p-link">'+t('post_link')+'</label><input id="p-link" name="link" type="url" placeholder="https://"></div>'+
+    '<div><button class="btn primary" type="submit">'+t('post_publish')+'</button></div></form></details>':'';
+  var marq=(h&&h!=='loading'&&headlinesFor(h).length)?(function(){ var items=headlinesFor(h).map(function(x){ return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><b>'+esc(x.source)+'</b>'+esc(x.title)+'</a>'; }).join(''); return '<div class="marquee" aria-label="'+esc(t('home_ticker'))+'"><div class="track">'+items+'<span aria-hidden="true" style="display:inline-flex;gap:40px">'+items.replace(/<a /g,'<a tabindex="-1" ')+'</span></div></div>'; })():'';
+  return marq+picker+installHTML()+'<p class="kicker">'+esc(t('home_kicker'))+'</p><h1>'+(S.me?esc(t('home_hi_name',{n:S.me.display_name})):t('home_hi'))+'</h1><p class="sub">'+t('home_sub')+'</p>'+
+    '<div class="chips" style="margin-top:14px">'+chips+'</div>'+
+    (wk.length?flyerHTML(wk[0]):'')+
+    (soon.length?'<div class="sec"><h2>'+t('home_remind')+'</h2><div class="list" style="margin-top:0">'+soon.map(eventCard).join('')+'</div></div>':'')+
+    (friendEv.length?'<div class="sec"><h2>'+t('home_friends')+'</h2><div class="list" style="margin-top:0">'+friendEv.map(eventCard).join('')+'</div></div>':'')+
+    (S.user?'<div class="sec"><h2>'+t('home_foryou')+'</h2>'+(fy.length?(fyNew?'<p class="kicker">● '+t('n_new',{n:fyNew})+'</p>':'<p class="sub" style="margin:0 0 10px">'+t('foryou_note')+'</p>')+'<div class="list" style="margin-top:0">'+fy.map(eventCard).join('')+'</div>':emptyBox(t('foryou_empty')+' <a class="link" href="#artists">'+t('home_artists')+'</a>'))+'</div>':'')+
+    '<div class="sec"><h2>'+(rg[0]===0?t('home_today'):t('home_weekend'))+'</h2>'+(wk.length?'<div class="list" style="margin-top:0">'+wk.map(eventCard).join('')+'</div>':emptyBox(t('home_weekend_none')))+
+      '<div class="row" style="margin-top:10px"><a class="btn small" href="#events">'+t('home_all_events')+' →</a><a class="btn small" href="#map">'+t('nav_map')+' →</a></div></div>'+
+    '<div class="sec"><h2>'+t('home_news')+'</h2>'+form+'<div style="margin-top:10px">'+news+'</div></div>'+
+    (ticker?'<div class="sec"><h2>'+t('home_ticker')+'</h2>'+ticker+'</div>':'')+
+    (fresh.length?'<div class="sec"><h2>'+t('home_new')+'</h2><div class="list" style="margin-top:0">'+fresh.map(eventCard).join('')+'</div></div>':'')+
+    '<div class="sec"><a class="btn" href="#artists">'+t('home_artists')+' →</a></div>';
 }
 
 /* ---------- Views: club ---------- */
@@ -1035,7 +1075,7 @@ function actText(uid){ var a=ACT[uid]; if(!a) return ''; var m=Math.round((Date.
   var d=Math.round(h/24); return d<7?t('m_active',{t:d+(de?(d===1?' Tag':' Tagen'):(d===1?' day':' days'))}):''; }
 function avDot(p,size,uid){ return '<span class="avw">'+av(p,size)+(uid&&isOnline(uid)?'<i class="odot"></i>':'')+'</span>'; }
 function paintStatus(){ var cid=chatCid(); if(cid){ var st=document.getElementById('chstat'); if(st) st.textContent=chStatusText(cid); return; }
-  if(isListHash()||location.hash==='#newmsg'||location.hash==='#crew') render(false); }
+  if(isListHash()||location.hash==='#newmsg') render(false); }
 setInterval(function(){ if(S.user&&V36===true&&!document.hidden) sb.rpc('touch_active').then(noop,noop); },60000);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden&&S.user&&V36===true){ sb.rpc('touch_active').then(noop,noop); loadActivity([],true); var cid=chatCid(); if(cid) loadChat(cid,true).catch(noop); } });
 
@@ -1049,7 +1089,7 @@ function ensureConnect(){
     var by={};
     rows.forEach(function(r){ if(!r.profiles||r.profile_id===S.user.id) return; var k=r.profile_id; (by[k]=by[k]||{p:r.profiles,ev:[],id:k}).ev.push(r.event_id); });
     cache.connect=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return b.ev.length-a.ev.length; });
-    if(location.hash==='#connect'||location.hash==='#newmsg'||location.hash==='#crew') render(false);
+    if(location.hash==='#connect'||location.hash==='#newmsg') render(false);
   }).catch(function(err){ cache.connect=[]; fail(err); });
 }
 function crewPeople(){
@@ -1072,6 +1112,20 @@ function crewRowIG(){
       return '<button type="button" class="crew" data-act="dm" data-id="'+esc(p.id)+'"'+(ev&&!hasDm(p.id)?' data-t="'+esc(t('ice_ev',{e:ev.title}))+'"':'')+' aria-label="'+esc(t('msg_btn')+': '+(p.display_name||p.handle)+(on?' · '+t('m_online'):''))+'">'+note(ev?ev.title:'')+avDot(p,64,p.id)+'<span class="cn">'+esc(firstName(p))+'</span></button>'; }));
   var anyNote=evs.length||ppl.some(function(x){ return x.ev.map(evt).filter(Boolean).length; });
   return '<div class="crewrow ig'+(anyNote?'':' nonotes')+'" role="list" aria-label="'+esc(t('m_crew'))+'">'+items.map(function(h){ return '<div role="listitem">'+h+'</div>'; }).join('')+'</div>';
+}
+function crewRowHTML(){
+  var evs=S.going.map(evt).filter(function(e){ return e&&upcoming(e); }).sort(function(a,b){ return a.off-b.off; }).slice(0,4);
+  var ppl=crewPeople(); loadActivity(ppl.map(function(x){ return x.p.id; }));
+  if(!evs.length&&!ppl.length) return '<div class="card nextev empty-cta"><p>'+t('conn_noev')+'</p><div class="row"><a class="btn primary" href="#events">'+t('conn_toev')+'</a></div></div>';
+  var items=evs.map(function(e){ var d=dayOf(e.off);
+    return '<button type="button" class="crew" data-act="joingrp" data-id="'+e.id+'" aria-label="'+esc(t('conn_grp')+': '+e.title)+'"><span class="evav" style="--s:58px"><b>'+d.getDate()+'</b><small>'+esc(fmtMonth(d))+'</small></span><span class="cn">'+esc(e.title)+'</span></button>'; })
+    .concat(ppl.map(function(x){ var p=x.p, ev=x.ev.map(evt).filter(Boolean)[0], on=isOnline(p.id);
+      return '<button type="button" class="crew" data-act="dm" data-id="'+esc(p.id)+'"'+(ev&&!hasDm(p.id)?' data-t="'+esc(t('ice_ev',{e:ev.title}))+'"':'')+' aria-label="'+esc(t('msg_btn')+': '+(p.display_name||p.handle)+(on?' · '+t('m_online'):''))+'">'+avDot(p,58,p.id)+'<span class="cn">'+esc(firstName(p))+'</span></button>'; }));
+  return '<div class="crewrow" role="list" aria-label="'+esc(t('m_crew'))+'">'+items.map(function(h){ return '<div role="listitem">'+h+'</div>'; }).join('')+'</div>';
+}
+function notifAsk(){
+  if(!('Notification' in window)||Notification.permission!=='default'||lsGet('rs-notif-ask')||!Array.isArray(cache.chats)||!cache.chats.length) return '';
+  return '<div class="card nask"><div class="grow"><strong>'+t('m_notif_t')+'</strong><p class="sub" style="margin:2px 0 0">'+t('m_notif_sub')+'</p></div><div class="row"><button type="button" class="btn small primary" data-act="c-notif">'+t('m_notif_on')+'</button><button type="button" class="btn small" data-act="c-notifx">'+t('inst_x')+'</button></div></div>';
 }
 function chatsEmptyHTML(){
   var ppl=crewPeople().filter(function(x){ return x.ev.length; }).slice(0,5);
@@ -1521,7 +1575,9 @@ function rtStart(){
   refreshUnread(function(){ if(V36===true) sb.rpc('touch_active').then(noop,noop); });
 }
 function rtStop(){ if(RT){ try{ sb.removeChannel(RT); }catch(e){} RT=null; } if(RTN){ try{ sb.removeChannel(RTN); }catch(e){} RTN=null; } leaveTyping(); S.unread=0; V36=null; ACT={}; ACTIDS={}; TYPING={}; }
-function updateTabDot(){ updateBell(); } /* Ungelesene Chats stehen jetzt am ✈-Knopf oben rechts (wie bei Instagram) */
+function updateTabDot(){ var a=document.querySelector('#tabs a[href="#connect"]'); if(!a) return; var d=a.querySelector('.tdot');
+  if(S.unread&&!d){ d=document.createElement('b'); d.className='tdot'; a.appendChild(d); }
+  if(d){ if(S.unread){ d.textContent=S.unread>9?'9+':String(S.unread); d.setAttribute('aria-label',t('unread_n',{n:S.unread})); } else d.remove(); } }
 /* Emoji-Reaktionen: eine pro Person und Nachricht (wie bei Instagram), Doppelklick = ❤️, mehr im Menü (⋯ / lang drücken) */
 var REACTS=['❤️','🔥','😂','😮','🙌','👍'];
 function reactHTML(m,rs){
@@ -1955,36 +2011,6 @@ function showQr(){ var box=document.getElementById('qrbox'); if(!box) return;
 /* Login / welcome: big logo first, then it glides up and the options slide in one by one (CSS). */
 function hasSession(){ try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^sb-.*-auth-token$/.test(k)) return true; } }catch(e){} return false; }
 function showWelcomeGate(){ return !S.user&&!hasSession()&&lsGet('rs-welcome')!=='1'&&(location.hash===''||location.hash==='#home'); }
-/* Anmelden mit Google / Apple. Ob ein Anbieter in Supabase schon eingeschaltet ist, steht in /auth/v1/settings.
-   Solange er aus ist, sagt der Knopf nur „kommt bald“ statt auf eine Fehlerseite zu leiten. */
-var OAUTH=null;
-function loadOAuth(){ if(OAUTH!==null) return; OAUTH={};
-  fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(function(r){ return r.json(); }).then(function(j){ OAUTH=(j&&j.external)||{}; }).catch(function(){}); }
-var OA_IC={
-  google:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>',
-  apple:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>'
-};
-function oauthHTML(){ loadOAuth();
-  return '<div class="oauth">'+['google','apple'].map(function(p){
-    return '<button type="button" class="btn wbig oa-'+p+'" data-act="oauth" data-id="'+p+'">'+OA_IC[p]+'<span>'+t('oa_'+p)+'</span></button>'; }).join('')+
-    '<p class="sub oanote">'+t('oa_age')+'</p><div class="oaor" aria-hidden="true"><span>'+t('oa_or')+'</span></div></div>'; }
-function oauthGo(p){
-  if(!OAUTH||!OAUTH[p]){ toast(t('oa_soon')); return; }
-  try{ sessionStorage.setItem('rs-after',after()||'#home'); }catch(e){}
-  sb.auth.signInWithOAuth({provider:p,options:{redirectTo:authBack()}}).then(function(r){ if(r&&r.error) throw r.error; }).catch(function(err){ if(window.console) console.error(err); toast(t('oa_soon')); });
-}
-/* Erster Login über Google/Apple: Konto hat nur einen automatischen Nutzernamen (u_…). Einmal fragen, wie bei Instagram. */
-function needsHandle(){ return !!(S.user&&S.me&&/^u_[0-9a-f]{16}$/.test(S.me.handle||'')&&lsGet('rs-handle-later')!==S.user.id); }
-function handleSuggest(n){ var b=normQ(n||'').replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'').slice(0,24); return b.length>=3?b:''; }
-function viewPickHandle(){ var m=S.me||{};
-  return '<div class="pickh"><h1>'+t('ph_t')+'</h1><p class="sub">'+t('ph_sub')+'</p>'+
-    '<form class="form" data-form="pickhandle" novalidate>'+
-    '<div class="field"><label for="ph-name">'+t('display_name')+'</label><input id="ph-name" name="name" type="text" maxlength="60" autocomplete="nickname" value="'+esc(m.display_name&&m.display_name!=='Raver'?m.display_name:'')+'" required></div>'+
-    '<div class="field"><label for="ph-handle">'+t('handle')+'</label><input id="ph-handle" name="handle" type="text" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(handleSuggest(m.display_name))+'" placeholder="dein.name" required></div>'+
-    '<p class="sub" style="margin:0;font-size:.8125rem">'+t('err_handle_fmt')+'</p>'+
-    '<div id="ph-err" class="sub" style="color:var(--accent);margin:0" role="alert"></div>'+
-    '<div class="row"><button class="btn primary" type="submit">'+t('ph_save')+'</button><button type="button" class="btn" data-act="handlelater">'+t('ph_later')+'</button></div></form></div>';
-}
 function viewLogin(gate){
   if(S.user){ setTimeout(function(){ location.hash='#me'; },0); return loadingBox(); }
   var login=S.authTab==='login', n=0;
@@ -1994,7 +2020,6 @@ function viewLogin(gate){
     '<p class="wtag">'+t('tagline')+'</p>'+
     (S.authMsg?wi('<div class="nophone"><div>'+esc(S.authMsg)+'</div></div>'):'')+
     (after()?wi('<p class="sub">'+t('login_why')+'</p>'):'')+
-    wi(oauthHTML())+
     '<form class="form wform" data-form="'+(login?'login':'signup')+'" novalidate>'+
     (login?'':wi('<label class="sr" for="a-name">'+t('display_name')+'</label><input id="a-name" name="name" type="text" maxlength="60" autocomplete="nickname" required placeholder="'+esc(t('display_name'))+'">'))+
     wi('<label class="sr" for="a-mail">'+t('email')+'</label><input id="a-mail" name="email" type="email" autocomplete="email" required placeholder="'+esc(t('email'))+'">')+
@@ -2028,7 +2053,7 @@ function viewMe(){
   if(cache.subs===null){
     cache.subs='loading';
     data(sb.from('events').select('id,title,starts_at,status').eq('created_by',S.user.id).order('created_at',{ascending:false}).limit(20))
-      .then(function(r){ cache.subs=r; if(location.hash==='#me-all') render(false); }).catch(function(err){ cache.subs='error'; if(location.hash==='#me-all') render(false); fail(err); });
+      .then(function(r){ cache.subs=r; if(location.hash==='#me') render(false); }).catch(function(err){ cache.subs='error'; if(location.hash==='#me') render(false); fail(err); });
   }
   var subs=cache.subs==='loading'?loadingBox():cache.subs==='error'?errBox():(cache.subs.length?'<div class="people">'+cache.subs.map(function(s){ var p=berlinParts(new Date(s.starts_at));
     return '<div class="person"><div class="grow"><strong>'+esc(s.title)+'</strong><p>'+esc(p.date)+'</p></div><span class="tag'+(s.status==='pending'?' hot':'')+'">'+(s.status==='pending'?t('pending'):esc(s.status))+'</span></div>'; }).join('')+'</div>':emptyBox(t('none_yet')));
@@ -2394,6 +2419,11 @@ function showPopup(id,pinned){
   pe.addEventListener('mouseleave',function(){ if(!MLPINNED){ clearTimeout(MLHOVERT); MLHOVERT=setTimeout(closePop,250); } });
   MLPOP.on('close',function(){ MLPINNED=false; MLPOP=null; S.mapSel=null; markSel(); });
 }
+function setSheet(){ if(!S.mapSel) closePop();
+  return;
+  var s=document.getElementById('sheet'); if(!s) return;
+  var h=sheetHTML(); s.innerHTML=h; s.classList.toggle('open',!!h);
+}
 function venueListHTML(){
   var list=mapEvents();
   var vs=VENUES.slice().sort(function(a,b){ return a.city.localeCompare(b.city,'de')||a.name.localeCompare(b.name,'de'); });
@@ -2546,232 +2576,53 @@ function selectVenue(id,center){
 function focusVenueFromHash(id){ S.mapSel=id; MLWANT=id; }
 
 /* ---------- Router ---------- */
-/* ---------- Instagram-Aufbau: Feed, Entdecken, Neu, Crew, Profil ----------
-   Unten 5 Tabs wie bei Instagram. Mitteilungen und Chats oben rechts im Kopf.
-   Beispiel-Beiträge gibt es nur in der Vorschau (/dev/ oder lokal) und sind als „Beispiel“ markiert, nie live und nie in der Datenbank. */
-function isPreview(){ return /\/dev\//.test(location.pathname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
-var DEMO_POSTS=[
-  {id:'d1',name:'Beispiel-Kollektiv',de:['Timetable ist raus','So kann ein Beitrag von Veranstaltern aussehen: Timetable, Lineup oder Infos zum Einlass. Alles hier ist ein Beispiel.'],en:['Timetable is out','This is how a post from an organizer can look: timetable, line-up or door info. Everything here is an example.']},
-  {id:'d2',name:'Beispiel-Club',de:['Einlass ab 23 Uhr','Kurzer Hinweis an alle: Garderobe nur mit Bargeld, Awareness-Team am Eingang. (Beispiel)'],en:['Doors at 11 pm','Quick note: cloakroom is cash only, awareness team at the entrance. (Example)']},
-  {id:'d3',name:'Beispiel-Eventreihe',de:['Wer sucht noch Leute?','Schreib im Crew-Chat vom Event, wer mitkommen will. So finden sich Leute schon vorher. (Beispiel)'],en:['Still looking for people?','Post in the event crew chat who wants to join. People find each other before the night. (Example)']}
-];
-var FEEDN=12, EXN=30;
-function feedCity(){ return S.homeCity!==null?S.homeCity:((S.me&&S.me.city)||''); }
-function inFeedCity(e){ var c=feedCity(), v=venue(e.v); return !c||(v&&v.city===c); }
-function evScore(e){ return (has(S.going,e.id)?1000:0)+friendsAt(e.id).length*100+(S.user&&forYou(e)?50:0)+(S.counts[e.id]||0)*3+(CREWN[e.id]&&CREWN[e.id].c||0)*2-e.off; }
-/* Story-Leiste: Events der nächsten 7 Tage. Roter Ring = du oder deine Leute gehen hin. */
-function storyRowHTML(){
-  var evs=sortedEvents().filter(function(e){ return upcoming(e)&&e.off>=0&&e.off<=7&&inFeedCity(e); })
-    .sort(function(a,b){ return evScore(b)-evScore(a)||a.off-b.off; }).slice(0,15);
-  if(!evs.length) return '';
-  return '<div class="stories" role="list" aria-label="'+esc(t('feed_stories'))+'">'+evs.map(function(e){
-    var d=dayOf(e.off), hot=has(S.going,e.id)||friendsAt(e.id).length>0, lbl=e.off===0?t('chat_today'):fmtDow(d)+' '+d.getDate()+'.';
-    var face=e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':'<span class="sdate"><b>'+d.getDate()+'</b><small>'+esc(fmtMonth(d))+'</small></span>';
-    return '<a role="listitem" class="story'+(hot?' hot':'')+'" href="#event-'+e.id+'" aria-label="'+esc(e.title+', '+fmtLong(d))+'"><span class="sring">'+face+'</span><span class="sn">'+esc(e.title)+'</span><span class="sd">'+esc(lbl)+'</span></a>';
-  }).join('')+'</div>';
-}
-function posterHTML(e){ var d=dayOf(e.off), v=venue(e.v);
-  return '<div class="poster" style="--h:'+hue(e.title)+'"><span class="pd">'+esc(fmtDow(d).toUpperCase())+' '+d.getDate()+' '+MON[d.getMonth()]+'</span><strong>'+esc(e.title)+'</strong><span class="pv">'+esc(v?v.name:'')+'</span></div>'; }
-var IG={
-  heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>',
-  chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.5A8.5 8.5 0 1 1 20.5 11.5z"/></svg>',
-  send:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
-  save:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
-  dots:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>',
-  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-  grid:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>'
-};
-function feedEvHTML(e){
-  var v=venue(e.v), d=dayOf(e.off), go=has(S.going,e.id), sv=has(S.saved,e.id), n=S.counts[e.id]||0, fr=friendsAt(e.id), o=orgsOf(e.id)[0];
-  var who=o?o.name:(v?v.name:''), sub=(v?v.name+' · '+cityCC(v.city).city:'');
-  var head='<div class="phead"><a class="pwho" href="'+(o?'#org-'+esc(o.slug):(v?'#club-'+v.id:'#event-'+e.id))+'">'+av(who,34)+'<span><strong>'+esc(who)+'</strong><em>'+esc(sub)+'</em></span></a>'+(isNew(e)&&forYou(e)?'<span class="newb">'+t('new_badge')+'</span>':'')+'</div>';
-  var media='<a class="pmedia'+(e.img?'':' sq')+'" href="#event-'+e.id+'" aria-label="'+esc(e.title)+'">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':posterHTML(e))+'</a>';
-  var acts='<div class="pacts"><button type="button" class="pa'+(go?' on':'')+'" data-act="go" data-id="'+e.id+'" aria-pressed="'+go+'" aria-label="'+esc(go?t('going'):t('go'))+'">'+IG.heart+'</button>'+
-    '<button type="button" class="pa" data-act="joingrp" data-id="'+e.id+'" aria-label="'+esc(t('feed_crewchat'))+'">'+IG.chat+'</button>'+
-    '<button type="button" class="pa" data-act="share" data-id="'+e.id+'" aria-label="'+esc(t('share'))+'">'+IG.send+'</button>'+
-    '<button type="button" class="pa sv'+(sv?' on':'')+'" data-act="save" data-id="'+e.id+'" aria-pressed="'+sv+'" aria-label="'+esc(t('saved_ev'))+'">'+IG.save+'</button></div>';
-  var social=fr.length?t('fr_n',{n:fr.length})+(n>fr.length?' · '+t('going_n',{n:n}):''):(n?t('going_n',{n:n}):'');
-  var cap='<div class="pcap">'+(social?'<p class="psoc">'+esc(social)+'</p>':'')+'<p><a href="#event-'+e.id+'"><b>'+esc(e.title)+'</b></a> '+esc(fmtShort(d))+(e.time?' · '+esc(e.time):'')+tixTag(e)+'</p>'+
-    (e.genres.length?'<p class="pgen">'+esc(e.genres.map(function(g){ return '#'+g.replace(/\s+/g,''); }).join(' '))+'</p>':'')+'</div>';
-  return '<article class="post">'+head+media+acts+cap+'</article>';
-}
-function feedPostHTML(p,demo){
-  var a=demo?{display_name:p.name}:(p.profiles||{}), title=demo?p[S.lang][0]:p.title, body=demo?p[S.lang][1]:p.body;
-  var who=a.display_name||'Rave Strngrs';
-  return '<article class="post txt">'+
-    '<div class="phead"><'+(a.handle?'a class="pwho" href="#u-'+esc(a.handle)+'"':'span class="pwho"')+'>'+av(demo?who:(a.avatar_url?a:who),34)+'<span><strong>'+esc(who)+(a.verified?VB:'')+'</strong><em>'+(demo?'':esc(relTime(p.created_at)))+'</em></span></'+(a.handle?'a':'span')+'>'+
-    (demo?'<span class="tag hot">'+t('feed_demo')+'</span>':'')+'</div>'+
-    '<div class="ptext" style="--h:'+hue(title)+'"><strong>'+esc(title)+'</strong></div>'+
-    '<div class="pcap">'+(body?'<p><b>'+esc(who)+'</b> '+esc(body)+'</p>':'')+
-    (!demo&&safeUrl(p.link)?'<p><a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener nofollow">'+esc(host(p.link))+' ↗</a></p>':'')+'</div></article>';
-}
-function viewFeed(){
-  if(cache.home===null) loadHome();
-  var city=feedCity(), cities={};
-  EVENTS.forEach(function(e){ var v=venue(e.v); if(v&&upcoming(e)) cities[v.city]=(cities[v.city]||0)+1; });
-  var top=Object.keys(cities).sort(function(a,b){ return cities[b]-cities[a]; }).slice(0,6);
-  if(city&&top.indexOf(city)<0) top.unshift(city);
-  var chips='<div class="chips fcity"><button type="button" class="chip" data-act="locate" aria-label="'+esc(t('loc_btn'))+'">📍</button><button type="button" class="chip" data-act="homecity" data-id="" aria-pressed="'+(city==='')+'">'+t('home_all')+'</button>'+
-    top.map(function(c){ return '<button type="button" class="chip" data-act="homecity" data-id="'+esc(c)+'" aria-pressed="'+(city===c)+'">'+esc(c)+'</button>'; }).join('')+'</div>';
-  var evs=sortedEvents().filter(function(e){ return upcoming(e)&&inFeedCity(e); });
-  /* Zuerst was dich betrifft (du/deine Leute/für dich), dann nach Datum */
-  var mine=evs.filter(function(e){ return evScore(e)>=50; }).sort(function(a,b){ return evScore(b)-evScore(a); }), seen={};
-  mine.forEach(function(e){ seen[e.id]=1; });
-  var list=mine.concat(evs.filter(function(e){ return !seen[e.id]; }));
-  var h=cache.home, posts=(h&&h!=='loading')?h.posts.map(function(p){ return feedPostHTML(p,false); }):[];
-  if(isPreview()) posts=posts.concat(DEMO_POSTS.map(function(p){ return feedPostHTML(p,true); }));
-  var items=[], pi=0;
-  list.slice(0,FEEDN).forEach(function(e,i){ items.push(feedEvHTML(e)); if(i%3===1&&pi<posts.length) items.push(posts[pi++]); });
-  while(pi<posts.length&&items.length<FEEDN+posts.length) items.push(posts[pi++]);
-  var more=list.length>FEEDN?'<div class="fmore"><button type="button" class="btn" data-act="feedmore">'+t('feed_more')+'</button></div>':
-    '<div class="fend"><p>'+t('feed_end')+'</p><a class="btn small" href="#explore">'+t('nav_explore')+' →</a></div>';
-  var heads=(h&&h!=='loading')?headlinesFor(h):[];
-  var news=heads.length?'<div class="sec fnews"><h2>'+t('home_ticker')+'</h2><div class="people">'+heads.slice(0,5).map(function(x){ return '<a class="person" href="'+esc(x.url)+'" target="_blank" rel="noopener nofollow"><div class="grow"><strong>'+esc(x.title)+'</strong><p>'+esc(x.source)+(x.published_at?' · '+esc(relTime(x.published_at)):'')+'</p></div><span aria-hidden="true">↗</span></a>'; }).join('')+'</div></div>':'';
-  var needPick=S.homeCity===null&&!(S.me&&S.me.city);
-  var picker=needPick&&top.length?'<div class="citypick"><p class="kicker">'+t('pick_kicker')+'</p><h2>'+t('pick_t')+'</h2><div class="cpgrid">'+
-    top.map(function(c){ return '<button type="button" class="btn" data-act="homecity" data-id="'+esc(c)+'">'+esc(c)+'<em>'+cities[c]+'</em></button>'; }).join('')+
-    '<button type="button" class="btn" data-act="homecity" data-id="">'+t('pick_all')+'</button></div></div>':'';
-  var demoNote=isPreview()?'<p class="sub fdemo">'+t('feed_demo_note')+'</p>':'';
-  return '<div class="feed">'+storyRowHTML()+chips+picker+installHTML()+demoNote+
-    (items.length?items.join(''):emptyBox(t('home_weekend_none')))+more+news+'</div>';
-}
-/* Entdecken: Suche oben, darunter Bereiche und ein Kachel-Raster wie bei Instagram */
-function exploreBar(cur){
-  return '<nav class="exbar" aria-label="'+esc(t('nav_explore'))+'">'+[['explore','ex_all'],['events','nav_events'],['map','nav_map'],['orgs','ex_clubs'],['artists','nav_artists']].map(function(x){
-    return '<a class="chip" href="#'+x[0]+'"'+(cur===x[0]?' aria-current="page" aria-pressed="true"':' aria-pressed="false"')+'>'+t(x[1])+'</a>'; }).join('')+'</nav>';
-}
-function exResHTML(){
-  var q=normQ((S.exq||'').trim()); if(q.length<2) return '<p class="sub">'+t('rv_min')+'</p>';
-  var evs=sortedEvents().filter(function(e){ var v=venue(e.v); return upcoming(e)&&normQ(e.title+' '+(v?v.name+' '+v.city:'')+' '+(e.lineup||[]).join(' ')).indexOf(q)>=0; }).slice(0,8);
-  var vs=VENUES.filter(function(v){ return normQ(v.name+' '+v.city).indexOf(q)>=0; }).slice(0,5);
-  var os=ORGS.filter(function(o){ return normQ(o.name).indexOf(q)>=0; }).slice(0,5);
-  var out='';
-  if(evs.length) out+='<div class="sec"><h2>'+t('nav_events')+'</h2><div class="list" style="margin-top:0">'+evs.map(eventCard).join('')+'</div></div>';
-  if(vs.length||os.length) out+='<div class="sec"><h2>'+t('ex_clubs')+'</h2><div class="people">'+
-    vs.map(function(v){ return '<a class="person" href="#club-'+v.id+'">'+av(v.name,40)+'<div class="grow"><strong>'+esc(v.name)+'</strong><p>'+esc(v.city)+'</p></div></a>'; }).join('')+
-    os.map(function(o){ return '<a class="person" href="#org-'+esc(o.slug)+'">'+av(o.name,40)+'<div class="grow"><strong>'+esc(o.name)+'</strong><p>'+esc(t('org_'+o.kind)||'')+'</p></div></a>'; }).join('')+'</div></div>';
-  if(S.user) out+='<div class="sec"><h2>'+t('ex_people')+'</h2><div id="ex-ppl">'+loadingBox()+'</div></div>';
-  out+='<p class="sub"><a class="link" href="#artists">'+t('nav_artists')+' →</a></p>';
-  return out||emptyBox(t('ex_nohit'));
-}
-function paintExRes(){ var r=document.getElementById('ex-res'); if(!r) return; r.innerHTML=exResHTML();
-  if(S.user&&(S.exq||'').trim().length>=2) searchPeople(S.exq,function(list){ var p=document.getElementById('ex-ppl'); if(p) p.innerHTML=peopleResHTML(list,'');  }); }
-function viewExplore(){
-  var q=(S.exq||'').trim();
-  var search='<div class="exsearch" role="search"><label class="sr" for="ex-q">'+t('ex_search')+'</label><input id="ex-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(t('ex_search'))+'" value="'+esc(S.exq||'')+'"></div>';
-  if(q.length){ setTimeout(paintExRes,0); return search+exploreBar('explore')+'<div id="ex-res" aria-live="polite">'+loadingBox()+'</div>'; }
-  var evs=sortedEvents().filter(function(e){ return upcoming(e)&&inFeedCity(e); });
-  if(evs.length<9) evs=sortedEvents().filter(upcoming);
-  var tiles=evs.slice(0,EXN).map(function(e,i){ var d=dayOf(e.off), big=i%10===3;
-    return '<a class="tile'+(big?' big':'')+'" href="#event-'+e.id+'" aria-label="'+esc(e.title+', '+fmtShort(d))+'">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':posterHTML(e))+
-      (has(S.going,e.id)?'<i class="tgo" aria-hidden="true">✓</i>':'')+'</a>'; }).join('');
-  return search+exploreBar('explore')+(tiles?'<div class="grid3">'+tiles+'</div>':emptyBox(t('none_found')))+
-    (evs.length>EXN?'<div class="fmore"><button type="button" class="btn" data-act="exmore">'+t('feed_more')+'</button></div>':'');
-}
-/* ➕ Neu: was man anlegen kann, als Liste wie das Erstellen-Menü bei Instagram */
-function viewCreate(){
-  var isAdmin=S.me&&S.me.role==='admin', canPost=isAdmin||(S.me&&S.me.role==='artist'&&S.me.verified);
-  var row=function(href,ic,ti,d){ return '<a class="crrow" href="'+href+'"><span class="cric" aria-hidden="true">'+ic+'</span><span class="grow"><strong>'+t(ti)+'</strong><em>'+t(d)+'</em></span><span aria-hidden="true">›</span></a>'; };
-  var form=canPost?'<div class="sec"><h2>'+t('cr_post')+'</h2><form class="form" data-form="post">'+
-    '<div class="field"><label for="p-title">'+t('post_title')+'</label><input id="p-title" name="title" type="text" maxlength="140" required></div>'+
-    '<div class="field"><label for="p-body">'+t('post_body')+'</label><textarea id="p-body" name="body" maxlength="4000"></textarea></div>'+
-    '<div class="field"><label for="p-link">'+t('post_link')+'</label><input id="p-link" name="link" type="url" placeholder="https://"></div>'+
-    '<div><button class="btn primary" type="submit">'+t('post_publish')+'</button></div></form></div>':'';
-  return '<h1>'+t('cr_t')+'</h1><div class="crlist">'+
-    row('#newmsg','👥','cr_crew','cr_crew_d')+
-    row('#newgroup','💬','cr_group','cr_group_d')+
-    row(canAddEvents()?'#new-event':'#promoter','📅','cr_event','cr_event_d')+
-    '</div>'+form;
-}
-/* Crew: Leute finden, die zu den gleichen Events gehen (Prio 1: Connection) */
-function viewCrew(){
-  if(!S.user) return '<h1>'+t('nav_crew')+'</h1><p class="sub">'+t('crew_sub')+'</p><div class="empty">'+t('connect_login')+'<div class="row" style="justify-content:center;margin-top:12px"><a class="btn primary" href="#login" data-act="loginhere">'+t('to_login')+'</a></div></div>';
-  ensureConnect(); if(cache.chats===null) loadChats();
-  var ppl=crewPeople().filter(function(x){ return x.ev.length; });
-  loadActivity(ppl.map(function(x){ return x.p.id; }));
-  var sugg=ppl.length?'<div class="sec"><h2>'+t('crew_sugg')+'</h2><div class="chatl">'+ppl.map(function(x){
-    var p=x.p, ev=x.ev.map(evt).filter(Boolean)[0];
-    return '<div class="crow msr"><a class="cmain" href="#u-'+esc(p.handle||'')+'">'+avDot(p,48,p.id)+'<div class="grow"><strong>'+esc(p.display_name||('@'+p.handle))+'</strong>'+
-      (ev?'<span class="cl">'+esc(t('m_goes_too',{e:ev.title}))+'</span>':'')+'</div></a>'+
-      '<button type="button" class="btn small primary" data-act="dm" data-id="'+esc(p.id)+'"'+(ev&&!hasDm(p.id)?' data-t="'+esc(t('ice_ev',{e:ev.title}))+'"':'')+'>'+t('m_say_hi')+'</button></div>'; }).join('')+'</div></div>'
-    :'<div class="card nextev empty-cta"><p>'+t('crew_none')+'</p><div class="row"><a class="btn primary" href="#explore">'+t('nav_explore')+'</a></div></div>';
-  return '<h1>'+t('nav_crew')+'</h1><p class="sub">'+t('crew_sub')+'</p>'+crewRowIG()+sugg+
-    '<div class="sec"><h2>'+t('crew_find')+'</h2>'+peopleSearchBox('rv-q','',S.rvQ||'')+'</div>';
-}
-/* Profil wie bei Instagram: Bild links, Zahlen rechts, Knöpfe, darunter Raster. ☰ oben rechts = Einstellungen */
-var PRTAB='going';
-function viewMeIG(){
-  if(!S.user) return viewLogin();
-  var m=S.me; if(!m) return loadingBox();
-  var going=S.going.map(evt).filter(Boolean).sort(function(a,b){ return a.off-b.off; });
-  var saved=S.saved.map(evt).filter(Boolean).sort(function(a,b){ return a.off-b.off; });
-  var list=PRTAB==='saved'?saved:going;
-  var tiles=list.map(function(e){ return '<a class="tile" href="#event-'+e.id+'" aria-label="'+esc(e.title)+'">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" decoding="async">':posterHTML(e))+'</a>'; }).join('');
-  var st=FSTATS[m.id]; fstatsHTML(m.id); st=FSTATS[m.id]||{a:'–',b:'–'};
-  var head='<div class="prtop"><h1 class="prh">'+esc(m.handle)+(m.verified?VB:'')+'</h1>'+
-    '<a class="ibtn2" href="#settings" aria-label="'+esc(t('settings'))+'">'+IG.menu+'</a></div>';
-  var stats='<div class="prstats"><div><b>'+going.length+'</b><span>'+t('pr_events')+'</span></div><a href="#followers-'+esc(m.id)+'"><b>'+st.a+'</b><span>'+t('followers_l')+'</span></a><a href="#following-'+esc(m.id)+'"><b>'+st.b+'</b><span>'+t('following_l')+'</span></a></div>';
-  var hero='<div class="prhero"><a href="#settings-profile" class="avlink" aria-label="'+esc(t(m.avatar_url?'av_change':'av_add'))+'">'+av(m,84)+(m.avatar_url?'':'<b class="avplus">+</b>')+'</a>'+stats+'</div>'+
-    '<p class="prname"><b>'+esc(m.display_name)+'</b>'+(m.city?'<br><span>'+esc(m.city)+'</span>':'')+'</p>'+
-    '<div class="prbtns"><a class="btn small" href="#settings-profile">'+t('edit_profile')+'</a><button type="button" class="btn small" data-act="invshare">'+t('pr_share')+'</button></div>';
-  var tabs='<div class="prtabs" role="tablist"><button type="button" role="tab" data-act="prtab" data-id="going" aria-selected="'+(PRTAB==='going')+'">'+IG.grid+'<span>'+t('pr_going')+'</span></button>'+
-    '<button type="button" role="tab" data-act="prtab" data-id="saved" aria-selected="'+(PRTAB==='saved')+'">'+IG.save+'<span>'+t('pr_saved')+'</span></button></div>';
-  var more='<details class="more prmore"><summary>'+t('pr_more')+'</summary>'+
-    (m.role==='admin'?'<div class="row" style="margin-top:12px"><a class="btn primary" href="#admin">'+t('admin_open')+'</a></div>':'')+
-    inviteHTML()+
-    '<div class="sec"><h2>'+t('tier_t')+'</h2><div class="card"><p><b style="color:var(--text)">'+esc(tierLine())+'</b></p><div class="row">'+(canAddEvents()?'<a class="btn primary" href="#new-event">+ '+t('add_event')+'</a>':'<a class="btn" href="#promoter">'+t('pro_t')+'</a>')+'</div></div></div><div class="row" style="margin-top:16px"><a class="btn" href="#me-all">'+t('pr_all')+' →</a></div></details>';
-  return head+hero+toRateHTML()+tabs+(tiles?'<div class="grid3">'+tiles+'</div>':emptyBox(PRTAB==='saved'?t('none_yet'):t('crew_none')))+more;
-}
 var ICONS={
   home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-  explore:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
-  create:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
-  crew:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c3 .2 5 1.9 5 4.9"/></svg>',
-  me:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
-  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'
+  events:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  artists:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  connect:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  me:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'
 };
 function route(){
   var h=decodeURIComponent((location.hash||'#home').slice(1));
   if(/(^|[#&])error_code=|^error=/.test(h)) return {tab:'me',html:viewLinkBad()};
-  if(h==='new-event') return {tab:'create',html:viewNew()};
-  if(h==='promoter') return {tab:'create',html:viewPromoter()};
+  if(h==='new-event') return {tab:'events',html:viewNew()};
+  if(h==='promoter') return {tab:'me',html:viewPromoter()};
   var i=h.indexOf('-'), name=i<0?h:h.slice(0,i), arg=i<0?'':h.slice(i+1);
   switch(name){
-    case 'event': return {tab:'explore',html:viewEvent(parseInt(arg,10))};
+    case 'event': return {tab:'events',html:viewEvent(parseInt(arg,10))};
     case 'map':
       if(arg){ if(S.mapHash!==h){ S.mapHash=h; focusVenueFromHash(+arg); } } else S.mapHash=null;
       return {tab:'map',html:viewMap(),map:true};
     case 'club': return {tab:'map',html:viewClub(+arg)};
-    case 'artists': return {tab:'explore',html:exploreBar('artists')+viewArtists()};
-    case 'artist': return {tab:'explore',html:viewArtist(arg)};
-    case 'u': return {tab:'crew',html:viewProfile(arg)};
-    case 'orgs': return {tab:'explore',html:exploreBar('orgs')+viewOrgs()};
-    case 'org': return {tab:'explore',html:viewOrg(arg)};
+    case 'artists': return {tab:'home',html:viewArtists()};
+    case 'artist': return {tab:'home',html:viewArtist(arg)};
+    case 'u': return {tab:'home',html:viewProfile(arg)};
+    case 'orgs': return {tab:'events',html:viewOrgs()};
+    case 'org': return {tab:'events',html:viewOrg(arg)};
     case 'followers': return {tab:'me',html:viewFollowList(arg,true)};
     case 'following': return {tab:'me',html:viewFollowList(arg,false)};
-    case 'connect': return {tab:'home',html:viewConnect()};
-    case 'chats': return {tab:'home',html:viewChats()};
-    case 'requests': return {tab:'home',html:viewRequests()};
-    case 'archive': return {tab:'home',html:viewArchive()};
-    case 'newmsg': return {tab:'crew',html:viewNewMsg()};
-    case 'chatinfo': return {tab:'home',html:viewChatInfo(+arg)};
-    case 'fwd': return {tab:'home',html:viewForward()};
-    case 'newgroup': return {tab:'create',html:viewNewGroup()};
-    case 'addgrp': return {tab:'home',html:viewAddGroup(+arg)};
-    case 'chat': return {tab:'home',html:viewChat(+arg)};
-    case 'sendev': return {tab:'home',html:viewSendEv(+arg)};
-    case 'me': return {tab:'me',html:arg==='all'?viewMe():viewMeIG()};
-    case 'inbox': return {tab:'home',html:viewInbox()};
+    case 'connect': return {tab:'connect',html:viewConnect()};
+    case 'chats': return {tab:'connect',html:viewChats()};
+    case 'requests': return {tab:'connect',html:viewRequests()};
+    case 'archive': return {tab:'connect',html:viewArchive()};
+    case 'newmsg': return {tab:'connect',html:viewNewMsg()};
+    case 'chatinfo': return {tab:'connect',html:viewChatInfo(+arg)};
+    case 'fwd': return {tab:'connect',html:viewForward()};
+    case 'newgroup': return {tab:'connect',html:viewNewGroup()};
+    case 'addgrp': return {tab:'connect',html:viewAddGroup(+arg)};
+    case 'chat': return {tab:'connect',html:viewChat(+arg)};
+    case 'sendev': return {tab:'connect',html:viewSendEv(+arg)};
+    case 'me': return {tab:'me',html:viewMe()};
+    case 'inbox': return {tab:'connect',html:viewInbox()};
     case 'settings': return {tab:'me',html:viewSettings(arg)};
     case 'login': return {tab:'me',html:viewLogin()};
     case 'newpw': return {tab:'me',html:viewNewPw()};
     case 'reset': return {tab:'me',html:viewReset()};
     case 'admin': return {tab:'me',html:viewAdmin()};
-    case 'events': return {tab:'explore',html:exploreBar('events')+viewEvents()};
-    case 'explore': return {tab:'explore',html:viewExplore()};
-    case 'create': return {tab:'create',html:viewCreate()};
-    case 'crew': return {tab:'crew',html:viewCrew()};
-    default: return {tab:'home',html:viewFeed()};
+    case 'events': return {tab:'events',html:viewEvents()};
+    default: return {tab:'home',html:viewHome()};
   }
 }
 /* Datenschutz, Nutzungsbedingungen, Impressum: von jeder Seite mit einem Klick erreichbar */
@@ -2792,12 +2643,10 @@ function render(scroll){
   if(!S.ready){ view.innerHTML=loadingBox(); return; }
   var r=route();
   if(r.tab==='home'&&showWelcomeGate()) r={tab:'home',html:viewLogin(true)};
-  if(needsHandle()&&!/^#(settings|newpw|reset)/.test(location.hash)) r={tab:'me',html:viewPickHandle()};
   document.body.classList.toggle('gated',r.html.indexOf('welcome gate')>=0);
   document.body.classList.toggle('chatpage',r.html.indexOf('<div class="chatwrap')===0);
-  document.getElementById('tabs').innerHTML=[['home','nav_feed'],['explore','nav_explore'],['map','nav_map'],['create','nav_create'],['crew','nav_crew'],['me','nav_me']].map(function(k){
-    var ic=k[0]==='me'&&S.me&&S.me.avatar_url?'<span class="tav">'+av(S.me,26)+'</span>':ICONS[k[0]];
-    return '<a href="#'+k[0]+'"'+(r.tab===k[0]?' aria-current="page"':'')+' aria-label="'+esc(t(k[1]))+'">'+ic+'<span>'+t(k[1])+'</span></a>'; }).join('');
+  document.getElementById('tabs').innerHTML=['home','events','map','connect','me'].map(function(k){
+    return '<a href="#'+k+'"'+(r.tab===k?' aria-current="page"':'')+'>'+ICONS[k]+'<span>'+t('nav_'+k)+'</span></a>'; }).join('');
   /* Gleiche Seite neu gezeichnet (Chat-Update, Menü auf): nicht wieder einblenden, sonst springen Sheet und Vollbild mit */
   var hk=location.hash; view.classList.toggle('same',hk===LASTH); LASTH=hk;
   view.innerHTML=r.html+'<footer>'+legalLinks()+t('footer')+'</footer>';
@@ -2854,11 +2703,6 @@ document.addEventListener('click',function(ev){
   if(act==='orgfollow'){ if(needLogin()) return; var oid=+id, on2=has(S.orgFollow,oid); buzz();
     if(on2) S.orgFollow.splice(S.orgFollow.indexOf(oid),1); else { S.orgFollow.push(oid); toast(t('org_follow_toast')); } render(false);
     data(on2?sb.from('organizer_follows').delete().eq('profile_id',S.user.id).eq('organizer_id',oid):sb.from('organizer_follows').insert({profile_id:S.user.id,organizer_id:oid})).catch(fail); return; }
-  if(act==='feedmore'){ FEEDN+=12; render(false); return; }
-  if(act==='exmore'){ EXN+=30; render(false); return; }
-  if(act==='prtab'){ PRTAB=id==='saved'?'saved':'going'; render(false); return; }
-  if(act==='handlelater'){ if(S.user) lsSet('rs-handle-later',S.user.id); render(false); return; }
-  if(act==='oauth'){ oauthGo(id==='apple'?'apple':'google'); return; }
   if(act==='locate'){ locateCity(); return; }
   if(act==='joingrp'){ if(needLogin()) return; data(sb.rpc('join_event_chat',{p_event:+id})).then(function(cid){ cache.chats=null; location.hash='#chat-'+cid; }).catch(fail); return; }
   if(act==='leavegrp'){ data(sb.rpc('leave_chat',{p_conv:+id})).then(function(){ cache.chats=null; location.hash='#chats'; }).catch(fail); return; }
@@ -2982,7 +2826,6 @@ document.addEventListener('input',function(ev){
   if(ev.target.id==='n-venue-q'){ document.getElementById('n-venue').value=''; vpickRender(ev.target); }
   if(ev.target.id==='f-q'){ S.q=ev.target.value; var l=document.getElementById('evlist'); if(l) l.innerHTML=eventsListHTML(); }
   if(ev.target.id==='dir-q'){ S.dir.q=ev.target.value; render(false); }
-  if(ev.target.id==='ex-q'){ var hadQ=!!(S.exq||'').trim(); S.exq=ev.target.value; if(hadQ!==!!S.exq.trim()) render(false); else { clearTimeout(CQT); CQT=setTimeout(paintExRes,220); } }
   if(ev.target.id==='set-q'){ SETQ=ev.target.value; var sr=document.getElementById('set-res'); if(sr) sr.innerHTML=setSearchHTML(); }
   if(ev.target.id==='art-q'){ S.art.q=ev.target.value; render(false); }
 });
@@ -3150,15 +2993,6 @@ document.addEventListener('submit',function(ev){
       busy(false);
       if(r.error){ errMe.textContent=r.error.code==='23505'?t('err_handle'):t('err_generic'); return; }
       S.me=r.data; cache.profile={}; render(false); toast(t('saved'));
-    });
-  } else if(kind==='pickhandle'){
-    var ph=String(fd.get('handle')||'').trim().toLowerCase().replace(/^@/,''), pn=String(fd.get('name')||'').trim(), phErr=document.getElementById('ph-err');
-    if(!/^[a-z0-9_.]{3,30}$/.test(ph)){ phErr.textContent=t('err_handle_fmt'); return; }
-    busy(true);
-    sb.from('profiles').update({handle:ph,display_name:pn||S.me.display_name}).eq('id',S.user.id).select().single().then(function(r){
-      busy(false);
-      if(r.error){ phErr.textContent=r.error.code==='23505'?t('err_handle'):t('err_generic'); return; }
-      S.me=r.data; cache.profile={}; toast(t('saved')); var af=after(); try{ sessionStorage.removeItem('rs-after'); }catch(e){} location.hash=af&&af!=='#login'?af:'#home'; render(false);
     });
   } else if(kind==='promoter'){
     if(needLogin()) return;
