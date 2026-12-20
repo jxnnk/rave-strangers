@@ -67,7 +67,7 @@ class EventDetail extends StatelessWidget {
                       await store.toggleSaved(e.id);
                     }),
                 RsButton(t('share'), icon: Icons.ios_share, onTap: () => shareEvent(e)),
-                if (v != null) RsButton(t('route'), onTap: () => openUrl(routeUrl(v))),
+                if (v != null) RsButton(t('route'), onTap: () => openRoute(context, v)),
               ]),
               CheckinCard(e),
               _SocialProof(e, going: n),
