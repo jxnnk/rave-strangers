@@ -33,7 +33,11 @@ Fonts are self-hosted in `app/fonts/` (no Google Fonts, so no IP goes to Google)
 - `.tag`: small label in muted Space Grotesk, no brackets. `.tag.hot` is red.
 - `.ev`: date column, title, meta line. On hover a red bar runs down the left edge.
 - `.flyer`: red highlight card for the next big event.
-- `.marquee`: red ticker band with headlines on Home. Pauses on hover.
+- `.frow`: one swipeable row for filters and tabs. Active filters are bone with black text.
+- `.evrow2` in `.daylist`: event row grouped by day (`.dayh`), time on the left, save star on the right.
+- `.evbar`: main action on the event page. Fixed at the bottom on phones, where it replaces the tab bar.
+- `.evcrew`: "Who's in?" block with people, crew posts and group, right below the event facts.
+- `.gosheet`: short question after "I'm going" (alone, room for more, already have people).
 - `.btn.primary`: red with black text. `.btn.on` is an outline in red.
 - `.vlist`: hit list of the club search in "Add event" (combobox).
 - `.upd`: small bar at the top when a new app version is ready ("reload").
@@ -44,7 +48,7 @@ Fonts are self-hosted in `app/fonts/` (no Google Fonts, so no IP goes to Google)
 - Icon-only buttons need an `aria-label` in DE + EN (strings in `app.js`).
 
 ## Motion
-Short `rise` animation when a view loads, the blinking beta square, and the marquee.
+Short `rise` animation when a view loads, and the blinking beta square.
 Everything is switched off under `prefers-reduced-motion`.
 
 ## Flutter app

@@ -1,7 +1,7 @@
 /* Rave Strangers service worker: makes the web app installable and opens the shell offline.
    Network first for our own files (so new versions arrive right away), cache as fallback.
    Requests to Supabase, map tiles and other hosts are never cached. */
-var CACHE='rs-shell-v69';
+var CACHE='rs-shell-v72';
 var SHELL=['./','./index.html','./app.js','./style.css','./vendor/supabase.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/Anton-Regular.ttf','./fonts/SpaceGrotesk-Regular.ttf','./fonts/SpaceGrotesk-Bold.ttf'];
 /* GitHub Pages lässt den Browser Dateien 10 Minuten zwischenspeichern. Damit ein Update sofort ankommt,
    holen wir unsere Dateien am Browser-Cache vorbei (no-cache = kurz beim Server nachfragen, meist nur „304 unverändert“). */

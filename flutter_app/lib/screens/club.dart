@@ -32,7 +32,7 @@ class ClubScreen extends StatelessWidget {
               if (v.approx) Text(t('approx').toUpperCase(), style: mono(10.5, color: C.amber)),
               const SizedBox(height: 16),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                RsButton(t('route'), primary: true, onTap: () => openUrl(routeUrl(v))),
+                RsButton(t('route'), primary: true, onTap: () => openRoute(context, v)),
                 RsButton(store.vfollow.contains(v.id) ? '✓ ${t('followed_club')}' : '+ ${t('follow_club')}',
                     active: store.vfollow.contains(v.id), onTap: () {
                   if (store.user == null) return askLogin(context);
@@ -123,7 +123,7 @@ class ClubPreview extends StatelessWidget {
               nav.pop();
               nav.push(MaterialPageRoute(builder: (_) => ClubScreen(v)));
             }),
-            RsButton('${t('route')} ↗', small: true, onTap: () => openUrl(routeUrl(v))),
+            RsButton('${t('route')} ↗', small: true, onTap: () => openRoute(context, v)),
           ]),
         ]),
       ),

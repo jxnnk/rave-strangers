@@ -21,14 +21,41 @@ Future<void> openUrl(String url) async {
   } catch (_) {}
 }
 
-/// Route to the venue in the phone's own maps app:
-/// iPhone/iPad -> Apple Maps, Android -> Google Maps (app if installed, else browser).
-String routeUrl(Venue v) {
-  final p = defaultTargetPlatform;
-  if (!kIsWeb && (p == TargetPlatform.iOS || p == TargetPlatform.macOS)) {
-    return 'https://maps.apple.com/?daddr=${v.lat},${v.lon}&dirflg=d';
+/// Destination: full address, else coordinates. Never approximate coordinates (then name + city).
+String _routeDest(Venue v) {
+  if (v.address.contains(RegExp(r'\d'))) {
+    return v.address.contains(v.city) ? v.address : '${v.address}, ${v.city}';
   }
-  return 'https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lon}';
+  return v.approx ? '${v.name}, ${v.city}' : '${v.lat},${v.lon}';
+}
+
+/// Route to the venue. iPhone/iPad: choose Apple Maps or Google Maps. Android: Google Maps.
+/// No fixed travel mode: car, transit or walking is chosen in the maps app.
+Future<void> openRoute(BuildContext context, Venue v) async {
+  final d = Uri.encodeComponent(_routeDest(v));
+  final google = 'https://www.google.com/maps/dir/?api=1&destination=$d';
+  final p = defaultTargetPlatform;
+  if (kIsWeb || (p != TargetPlatform.iOS && p != TargetPlatform.macOS)) return openUrl(google);
+  final url = await showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: C.surface,
+    shape: const RoundedRectangleBorder(),
+    builder: (ctx) => SafeArea(
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        const SizedBox(height: 8),
+        ListTile(
+            leading: const Icon(Icons.map_outlined),
+            title: Text(t('route_apple')),
+            onTap: () => Navigator.of(ctx).pop('https://maps.apple.com/?daddr=$d')),
+        ListTile(
+            leading: const Icon(Icons.map_outlined),
+            title: const Text('Google Maps'),
+            onTap: () => Navigator.of(ctx).pop(google)),
+        const SizedBox(height: 8),
+      ]),
+    ),
+  );
+  if (url != null) await openUrl(url);
 }
 
 void toast(BuildContext context, String msg) {
