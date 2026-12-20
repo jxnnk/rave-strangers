@@ -233,7 +233,8 @@ function venue(id){ return VIDX[id]||null; }
 function evt(id){ return EIDX[id]||null; }
 function genreTags(g){ return g.map(function(x){ return '<span class="tag">'+esc(x)+'</span>'; }).join(' '); }
 function isTemporary(e){ var v=venue(e.v); return e.type==='festival'||(v&&v.kind!=='club'); }
-function upcoming(e){ if(e.endOff<0) return false; if(isTemporary(e)&&e.off>LEAD_DAYS) return false; return true; }
+/* Clubnacht von gestern nur noch zeigen, solange sie wirklich läuft */
+function upcoming(e){ if(e.endOff<0||(e.off<0&&e.type!=='festival'&&Date.now()>new Date(e.endsAt||e.startsAt).getTime())) return false; if(isTemporary(e)&&e.off>LEAD_DAYS) return false; return true; }
 function inWhen(e,w){ if(w==='today') return e.off<=0; if(w==='weekend'){ var r=weekendRange(); return e.off<=r[1]&&Math.max(e.off,e.endOff)>=r[0]; } if(w==='nye') return e.date.slice(5)==='12-31'; return true; }
 function inWindow(e){ if(!inWhen(e,S.when)) return false;  if(!upcoming(e)&&!(S.type==='festival'&&e.endOff>=0&&isTemporary(e))) return false; if(S.when==='week'&&e.off>7) return false; if(S.when==='month'&&e.off>30) return false; return true; }
 function sortedEvents(){ return EVENTS.slice().sort(function(a,b){ return a.off-b.off||(a.time||'').localeCompare(b.time||''); }); }
@@ -804,13 +805,14 @@ function viewHome(){
   if(cache.home===null) loadHome();
   var city=curCity(), here=sortedEvents().filter(function(e){ return upcoming(e)&&(!city||venue(e.v).city===city); });
   function inTab(w){ return here.filter(function(e){ return inWhen(e,w); }); }
-  /* Nur Reiter mit Events zeigen, ohne eigene Wahl den ersten davon öffnen */
-  var tabs=[['today','w_today'],['weekend','w_weekend'],['nye','w_nye'],['all','w_all']].filter(function(x){ return inTab(x[0]).length; });
-  var when=tabs.some(function(x){ return x[0]===S.homeWhen; })?S.homeWhen:(tabs[0]||['all'])[0], list=inTab(when);
+  /* Nur Reiter mit Events zeigen. Ohne eigene Wahl: Heute oder Wochenende, wenn dort noch etwas beginnt, sonst alle */
+  var now=Date.now(), auto=['today','weekend'].filter(function(w){ return inTab(w).some(function(e){ return new Date(e.startsAt)>now; }); })[0]||'all';
+  var tabs=[['today','w_today'],['weekend','w_weekend'],['nye','w_nye'],['all','w_all']].filter(function(x){ return inTab(x[0]).length&&!(x[0]==='weekend'&&weekendRange()[1]===0); /* sonntags = Heute */ });
+  var when=tabs.some(function(x){ return x[0]===S.homeWhen; })?S.homeWhen:auto, list=inTab(when);
   var cnt=cityCounts(), pick=S.homeCity===null&&!city?'<div class="pickrow"><span>'+t('pick_t')+'</span><div class="frow"><button type="button" class="chip" data-act="locate">'+t('loc_btn')+'</button>'+
     Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; }).slice(0,6).map(function(c){ return '<button type="button" class="chip" data-act="homecity" data-id="'+esc(c)+'">'+esc(c)+'</button>'; }).join('')+'</div></div>':'';
   /* Highlight: meiste Zusagen, sonst das nächste, das noch nicht läuft */
-  var now=Date.now(), hi=list.slice().sort(function(a,b){ return (S.counts[b.id]||0)-(S.counts[a.id]||0)||(new Date(a.startsAt)<now)-(new Date(b.startsAt)<now)||a.startsAt.localeCompare(b.startsAt); })[0];
+  var hi=list.slice().sort(function(a,b){ return (S.counts[b.id]||0)-(S.counts[a.id]||0)||(new Date(a.startsAt)<now)-(new Date(b.startsAt)<now)||a.startsAt.localeCompare(b.startsAt); })[0];
   var rest=list.filter(function(e){ return e!==hi; }), seek=here.filter(function(e){ return CREWN[e.id]&&CREWN[e.id].c; }).sort(function(a,b){ return CREWN[b.id].c-CREWN[a.id].c; })[0]||hi;
   var soon=S.user?S.going.map(evt).filter(function(e){ return e&&e.off>=0&&e.off<=1; }):[];
   var fresh=EVENTS.filter(function(e){ return upcoming(e)&&(!city||venue(e.v).city===city)&&e.createdAt; }).sort(function(a,b){ return b.createdAt.localeCompare(a.createdAt)||a.off-b.off; }).slice(0,4);
