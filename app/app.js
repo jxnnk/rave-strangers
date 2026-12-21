@@ -22,6 +22,7 @@ var T={
   de:{
     org_label:'Label',org_collective:'Kollektiv',org_series:'Eventreihe',org_promoter:'Veranstalter',org_festival:'Festival',by_org:'Veranstaltet von',org_dates:'Nächste Termine',org_none:'Gerade keine Termine bei uns. Folge, dann sagen wir Bescheid.',org_next_n:'{n} Termine',org_follow_toast:'Du bekommst Bescheid, wenn neue Termine kommen.',orgs_t:'Veranstalter, Clubs & Agenturen',org_agency:'Booking-Agentur',org_ig:'Instagram vom Veranstalter',dir_sub:'Alle Veranstalter, Kollektive, Clubs, Agenturen und Labels aus unseren Events. Von A bis Z.',dir_tab_orgs:'Veranstalter & Kollektive',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking-Agenturen',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Hervorgehoben',dir_busy:'Gerade viele Termine',dir_search:'Suche',dir_search_ph:'Name oder Stadt',dir_country:'Land',dir_type:'Art',dir_all:'Alle',dir_count:'{n} Einträge',dir_next:'Nächstes Event: {d}, {c}',dir_no_next:'Gerade kein Termin bei uns',dir_agency_none:'Noch keine Booking-Agenturen eingetragen. Du bist eine? Schreib uns.',past_t:'Vergangene Events',past_none:'Noch keine vergangenen Events bei uns.',art_search_ph:'Name des Artists',art_genre:'Genre',art_plays_in:'Spielt in',art_saved_f:'Gemerkt ({n})',art_count:'{n} Artists',art_more:'Suche nutzen, um alle zu sehen',art_kicker:'Artist',art_no_genre:'Genre unbekannt',art_unclaimed:'Dieses Profil kommt aus den Line-ups unserer Events. Instagram und SoundCloud erscheinen, sobald der Artist sein Profil verifiziert.',art_save:'Merken',art_saved:'Gemerkt',art_profile:'Zum Profil',art_next:'Nächste Gigs',art_none:'Gerade keine Gigs bei uns.',orgs_search:'z. B. UNREAL, 44 Label, Teletech',note_new_org:'Neu von {o}: {e}',follow:'Folgen',following_btn:'Du folgst',
     w_today:'Heute',w_tomorrow:'Morgen',w_weekend:'Wochenende',w_nye:'Silvester',w_all:'Alle',type_all2:'Alle Arten',f_kind:'Art',f_clear:'Filter zurücksetzen',who_in:'Wer ist dabei?',who_all:'Alle {n} ansehen',who_login:'Melde dich an, dann siehst du, wer hingeht und wer noch Leute sucht.',tix_safe:'Sicher Tickets kaufen',ev_more:'Kalender, Link und mehr',home_city_none:'Hier steht gerade kein Event an.',solo_t:'Allein unterwegs?',solo_s:'Finde Leute, die auch hingehen.',ga_t:'Wie bist du unterwegs?',ga_solo:'Allein, ich suche eine Crew',ga_solo_s:'Andere können dich anschreiben',ga_room:'Wir haben noch Platz',ga_room_s:'Nehmt jemanden mit',ga_have:'Ich hab schon Leute',ga_have_s:'Nur zusagen',ga_have_ok:'Alles klar, viel Spaß!',ga_later:'Später',ga_post_sub:'So sehen es andere, die eingeloggt sind. Ändere den Text, wie du magst.',ga_solo_x:'Bin allein unterwegs und suche eine Crew. Schreib mir!',ga_room_x:'Wir haben noch Platz in unserer Gruppe. Schreib uns!',ga_posted:'Steht drin. Andere können dich jetzt anschreiben.',
+    oa_google:'Mit Google fortfahren',oa_apple:'Mit Apple fortfahren',oa_or:'oder mit E-Mail',oa_soon:'Kommt bald. Bis dahin bitte mit E-Mail anmelden.',oa_age:'Mit Google oder Apple bestätigst du, dass du mindestens 18 bist, und akzeptierst Nutzungsbedingungen und Datenschutz.',
     tagline:'Nie mehr allein raven.',new_here:'Neu hier? Konto erstellen',have_account:'Schon dabei? Einloggen',skip:'Erst mal umschauen',legal_hint:'Mit der Anmeldung akzeptierst du Nutzungsbedingungen und Datenschutz.',
     loc_btn:'Meine Stadt finden',loc_wait:'Suche deine Stadt …',loc_ok:'Stadt: {c}',loc_far:'Nächste Stadt mit Events: {c}',loc_fail:'Standort nicht gefunden. Wähl deine Stadt einfach aus.',loc_denied:'Standort nicht erlaubt. Du kannst die Stadt auch auswählen.',loc_none:'Dein Gerät kann keinen Standort liefern.',
     followers_l:'Follower',following_l:'Folgt',write_dm:'Schreiben',
@@ -93,6 +94,7 @@ var T={
   en:{
     org_label:'Label',org_collective:'Collective',org_series:'Event series',org_promoter:'Promoter',org_festival:'Festival',by_org:'Hosted by',org_dates:'Next dates',org_none:'No dates with us right now. Follow and we will let you know.',org_next_n:'{n} dates',org_follow_toast:'We will let you know when new dates come up.',orgs_t:'Promoters, clubs & agencies',org_agency:'Booking agency',org_ig:'Promoter on Instagram',dir_sub:'All promoters, collectives, clubs, agencies and labels from our events. A to Z.',dir_tab_orgs:'Promoters & collectives',dir_tab_clubs:'Clubs',dir_tab_agency:'Booking agencies',dir_tab_label:'Labels',dir_club:'Club',dir_featured:'Featured',dir_busy:'Lots of dates right now',dir_search:'Search',dir_search_ph:'Name or city',dir_country:'Country',dir_type:'Type',dir_all:'All',dir_count:'{n} entries',dir_next:'Next event: {d}, {c}',dir_no_next:'No date with us right now',dir_agency_none:'No booking agencies listed yet. You are one? Write to us.',past_t:'Past events',past_none:'No past events with us yet.',art_search_ph:'Artist name',art_genre:'Genre',art_plays_in:'Plays in',art_saved_f:'Saved ({n})',art_count:'{n} artists',art_more:'use search to see all',art_kicker:'Artist',art_no_genre:'Genre unknown',art_unclaimed:'This profile comes from the line-ups of our events. Instagram and SoundCloud show up once the artist verifies their profile.',art_save:'Save',art_saved:'Saved',art_profile:'View profile',art_next:'Next gigs',art_none:'No gigs with us right now.',orgs_search:'e.g. UNREAL, 44 Label, Teletech',note_new_org:'New from {o}: {e}',follow:'Follow',following_btn:'Following',
     w_today:'Today',w_tomorrow:'Tomorrow',w_weekend:'Weekend',w_nye:'New Year’s Eve',w_all:'All',type_all2:'All types',f_kind:'Type',f_clear:'Reset filters',who_in:'Who’s in?',who_all:'See all {n}',who_login:'Log in to see who is going and who is still looking for people.',tix_safe:'Buy tickets safely',ev_more:'Calendar, link and more',home_city_none:'No events coming up here right now.',solo_t:'Going alone?',solo_s:'Find people who are going too.',ga_t:'Who are you going with?',ga_solo:'Alone, looking for a crew',ga_solo_s:'Others can message you',ga_room:'We have room for more',ga_room_s:'Take someone along',ga_have:'I already have people',ga_have_s:'Just say yes',ga_have_ok:'Got it, have fun!',ga_later:'Later',ga_post_sub:'Logged-in people will see this. Change the text however you like.',ga_solo_x:'Going alone and looking for a crew. Message me!',ga_room_x:'We have room in our group. Message us!',ga_posted:'Posted. Others can message you now.',
+    oa_google:'Continue with Google',oa_apple:'Continue with Apple',oa_or:'or with email',oa_soon:'Coming soon. Please use email for now.',oa_age:'By continuing with Google or Apple you confirm you are at least 18 and accept the terms and privacy policy.',
     tagline:'Never rave alone again.',new_here:'New here? Create account',have_account:'Already in? Log in',skip:'Look around first',legal_hint:'By signing up you accept the terms and privacy policy.',
     loc_btn:'Find my city',loc_wait:'Finding your city …',loc_ok:'City: {c}',loc_far:'Nearest city with events: {c}',loc_fail:'Could not get your location. Just pick your city.',loc_denied:'Location not allowed. You can pick the city instead.',loc_none:'Your device cannot provide a location.',
     followers_l:'Followers',following_l:'Following',write_dm:'Message',
@@ -2043,6 +2045,24 @@ function showQr(){ var box=document.getElementById('qrbox'); if(!box) return;
 /* ---------- Views: auth ---------- */
 /* Login / welcome: big logo first, then it glides up and the options slide in one by one (CSS). */
 function hasSession(){ try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^sb-.*-auth-token$/.test(k)) return true; } }catch(e){} return false; }
+/* Anmelden mit Google / Apple. Ob ein Anbieter in Supabase schon eingeschaltet ist, steht in /auth/v1/settings.
+   Solange er aus ist, sagt der Knopf nur „kommt bald“ statt auf eine Fehlerseite zu leiten. */
+var OAUTH=null;
+function loadOAuth(){ if(OAUTH!==null) return; OAUTH={};
+  fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(function(r){ return r.json(); }).then(function(j){ OAUTH=(j&&j.external)||{}; }).catch(function(){}); }
+var OA_IC={
+  google:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>',
+  apple:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>'
+};
+function oauthHTML(){ loadOAuth();
+  return '<div class="oauth">'+['google','apple'].map(function(p){
+    return '<button type="button" class="btn wbig oa-'+p+'" data-act="oauth" data-id="'+p+'">'+OA_IC[p]+'<span>'+t('oa_'+p)+'</span></button>'; }).join('')+
+    '<p class="sub oanote">'+t('oa_age')+'</p><div class="oaor" aria-hidden="true"><span>'+t('oa_or')+'</span></div></div>'; }
+function oauthGo(p){
+  if(!OAUTH||!OAUTH[p]){ toast(t('oa_soon')); return; }
+  try{ sessionStorage.setItem('rs-after',after()||'#home'); sessionStorage.setItem('rs-oauth','1'); }catch(e){}
+  sb.auth.signInWithOAuth({provider:p,options:{redirectTo:authBack()}}).then(function(r){ if(r&&r.error) throw r.error; }).catch(function(err){ if(window.console) console.error(err); toast(t('oa_soon')); });
+}
 function viewLogin(){
   if(S.user){ setTimeout(function(){ location.hash='#me'; },0); return loadingBox(); }
   var login=S.authTab==='login', n=0;
@@ -2052,6 +2072,7 @@ function viewLogin(){
     '<p class="wtag">'+t('tagline')+'</p>'+
     (S.authMsg?wi('<div class="nophone"><div>'+esc(S.authMsg)+'</div></div>'):'')+
     (after()?wi('<p class="sub">'+t('login_why')+'</p>'):'')+
+    wi(oauthHTML())+
     '<form class="form wform" data-form="'+(login?'login':'signup')+'" novalidate>'+
     (login?'':wi('<label class="sr" for="a-name">'+t('display_name')+'</label><input id="a-name" name="name" type="text" maxlength="60" autocomplete="nickname" required placeholder="'+esc(t('display_name'))+'">'))+
     wi('<label class="sr" for="a-mail">'+t('email')+'</label><input id="a-mail" name="email" type="email" autocomplete="email" required placeholder="'+esc(t('email'))+'">')+
@@ -2789,6 +2810,7 @@ document.addEventListener('click',function(ev){
       });
     },function(){ toast(t('ci_denied')); },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
   }
+  else if(act==='oauth'){ oauthGo(id==='apple'?'apple':'google'); }
   else if(act==='route'){ openRoute(venue(+id),el); }
   else if(act==='routeclose'){ closeRoute(); }
   else if(act==='goclose'){ S.goAsk=null; render(false); }
@@ -3168,7 +3190,8 @@ sb.auth.onAuthStateChange(function(evName,session){
   resetCaches();
   rtStop(); COMMON={}; PEOPLEQ={}; S.draft={};
   /* supabase-js: do not call the client synchronously inside this callback */
-  setTimeout(function(){ loadMine().then(function(){ if(S.user) rtStart(); if(S.user&&location.hash==='#login'){ var a=after(); try{ sessionStorage.removeItem('rs-after'); }catch(e){} location.hash=a&&a!=='#login'?a:'#me'; } else render(false); }); },0);
+  setTimeout(function(){ loadMine().then(function(){ if(S.user) rtStart(); var oa=null; try{ oa=sessionStorage.getItem('rs-oauth'); sessionStorage.removeItem('rs-oauth'); }catch(e){} /* zurück von Google/Apple: dorthin, wo man vorher war */
+    if(S.user&&(location.hash==='#login'||oa)){ var a=after(); try{ sessionStorage.removeItem('rs-after'); }catch(e){} location.hash=a&&a!=='#login'?a:'#me'; } else render(false); }); },0);
 });
 loadBase().then(function(){ render(false); });
 })();
